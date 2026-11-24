@@ -2,7 +2,7 @@
  * One narrative symbol drawn as a small picture, in the same shapes as on the dice
  * (see faceTexture.ts):
  *   success = a check mark in a ring       failure = a cross in a ring
- *   advantage = a solid triangle           threat = a hollow triangle
+ *   advantage = a solid triangle pointing up     threat = a hollow triangle pointing down
  *   triumph = a solid star                 despair = a hollow star
  *
  * It is drawn in the current text color and scales with its `size`.
@@ -31,8 +31,11 @@ function buildStarPoints(): string {
 
 const STAR_POINTS = buildStarPoints();
 
-/** The three corners of the triangle. */
-const TRIANGLE_POINTS = `${MIDDLE},${MIDDLE - RADIUS * 0.9} ${MIDDLE + RADIUS * 0.9},${MIDDLE + RADIUS * 0.7} ${MIDDLE - RADIUS * 0.9},${MIDDLE + RADIUS * 0.7}`;
+/** The three corners of the triangle pointing up (advantage). */
+const UP_TRIANGLE_POINTS = `${MIDDLE},${MIDDLE - RADIUS * 0.9} ${MIDDLE + RADIUS * 0.9},${MIDDLE + RADIUS * 0.7} ${MIDDLE - RADIUS * 0.9},${MIDDLE + RADIUS * 0.7}`;
+
+/** The three corners of the triangle pointing down (threat). It is the up triangle turned upside down. */
+const DOWN_TRIANGLE_POINTS = `${MIDDLE},${MIDDLE + RADIUS * 0.9} ${MIDDLE + RADIUS * 0.9},${MIDDLE - RADIUS * 0.7} ${MIDDLE - RADIUS * 0.9},${MIDDLE - RADIUS * 0.7}`;
 
 interface SymbolIconProps {
   symbol: ResultSymbol;
@@ -70,7 +73,8 @@ export function SymbolIcon({ symbol, size = 22 }: SymbolIconProps) {
           fill="none"
         />
       )}
-      {(symbol === 'advantage' || symbol === 'threat') && <polygon points={TRIANGLE_POINTS} />}
+      {symbol === 'advantage' && <polygon points={UP_TRIANGLE_POINTS} />}
+      {symbol === 'threat' && <polygon points={DOWN_TRIANGLE_POINTS} />}
       {(symbol === 'triumph' || symbol === 'despair') && <polygon points={STAR_POINTS} />}
     </svg>
   );
