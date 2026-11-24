@@ -10,7 +10,7 @@ GM tools and the story point pool are still to come. See [DESIGN.md](DESIGN.md) 
 
 ## Running it
 
-You need Node.js 20 or newer.
+You need Node.js 22.13 or newer. If you use nvm, run `nvm use` in the project folder (it reads `.nvmrc`).
 
 ```bash
 npm install        # install dependencies

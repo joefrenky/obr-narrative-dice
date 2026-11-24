@@ -9,10 +9,10 @@
  */
 
 /** What a die can hit. */
-export type SoundSurface = 'dice' | 'wood' | 'leather';
+type SoundSurface = 'dice' | 'wood' | 'leather';
 
 /** How one kind of hit sounds. */
-export interface ImpactSoundRecipe {
+interface ImpactSoundRecipe {
   /** The kind of filter shaping the noise. */
   filterType: BiquadFilterType;
   /** The filter's middle pitch in hertz: higher sounds sharper. */

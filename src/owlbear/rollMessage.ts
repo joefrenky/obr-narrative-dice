@@ -10,7 +10,7 @@ import type { DieKind, RollSummary, SingleDieRoll } from '../dice/dieTypes';
 import { summarizeRoll } from '../dice/summarizeRoll';
 
 /** What is sent over the network. Only the die kinds and the face that landed up. */
-export interface RollMessage {
+interface RollMessage {
   /** A name that is different for every roll, so the same roll is never listed twice. */
   rollId: string;
   /** When the roll finished, in milliseconds since 1970. */
@@ -51,7 +51,7 @@ const LONGEST_PLAYER_NAME = 40;
 const FALLBACK_PLAYER_COLOR = '#888888';
 
 /** How many rolls the shared log keeps. */
-export const MOST_ROLLS_IN_LOG = 50;
+const MOST_ROLLS_IN_LOG = 50;
 
 /** Makes a name that is different every time. */
 function createRollId(): string {

@@ -1,6 +1,8 @@
 /**
  * The shared roll log: who rolled what, newest first. Everyone in the room
  * sees the same list (hidden rolls are never sent, so they are not in it).
+ *
+ * Not shown on the page yet: where the log goes is still to be decided.
  */
 import { describePool } from '../dice/formatPool';
 import { createEmptyPool } from '../dice/dieFaces';
@@ -13,7 +15,7 @@ function countDice(roll: SharedRoll) {
   return pool;
 }
 
-/** A short outcome such as "Success ✓2 ▲1", using the same symbols as the result bar. */
+/** A short outcome such as "Success ✓2 ▲1", using the same symbols as the result display. */
 function describeOutcome(roll: SharedRoll): string {
   const { summary } = roll;
   const parts = [summary.isSuccessful ? 'Success' : 'Failure'];

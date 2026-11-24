@@ -12,7 +12,7 @@ import { ROLL_CHANNEL } from './pluginId';
 import { addRollToLog, createRollMessage, readRollMessage } from './rollMessage';
 import type { RollingPlayer, SharedRoll } from './rollMessage';
 
-export interface SharedRolls {
+interface SharedRolls {
   /** The newest roll first. */
   log: SharedRoll[];
   /** Sends a finished roll to everyone, including you. */

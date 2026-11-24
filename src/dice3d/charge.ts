@@ -3,7 +3,7 @@
  * are thrown. These numbers match the Savage Worlds Dice roller.
  */
 
-/** Holding for this long (in seconds) throws the dice at the slowest speed multiplier. */
+/** Every this many seconds of holding adds one to the throw speed multiplier. */
 const SECONDS_PER_EXTRA_SPEED = 0.5;
 
 /** A quick tap throws at normal speed (1). Holding never goes above this. */
@@ -11,7 +11,7 @@ const SLOWEST_THROW_MULTIPLIER = 1;
 const FASTEST_THROW_MULTIPLIER = 10;
 
 /** After this many seconds of holding, the dice shake as hard as they ever will. */
-export const SECONDS_TO_FULL_CHARGE = 5;
+const SECONDS_TO_FULL_CHARGE = 5;
 
 /** The shake sound only starts after holding this long, so a quick tap stays quiet. */
 export const SHAKE_SOUND_DELAY_SECONDS = 0.3;

@@ -23,7 +23,7 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 - Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and hidden-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log (`SharedRollLog`) is built but not shown yet; where it goes is still to be planned.
 - Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
-- Result summary: net successes or failures, advantage or threat, triumph, despair.
+- Result summary: a large "Success" or "Failure" headline over a row of the symbols left after cancelling (drawn like the die symbols; only symbols that apply show). Roll-again is top left and close (clears the tray) top right. It fades in once every die has stopped. Tapping the headline shows what each die rolled. After a throw, blank dice dim and triumph and despair dice glow. A hidden roll shows a crossed-out eye next to the headline. The result is announced to screen readers.
 
 ### Roll log
 

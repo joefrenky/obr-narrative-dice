@@ -48,3 +48,12 @@ export function CloseIcon() {
     </svg>
   );
 }
+
+/** An arrow pointing right: the Roll button. */
+export function RollArrowIcon() {
+  return (
+    <svg {...ICON_PROPS} strokeWidth={2.2}>
+      <path d="M4 12h16M14 6l6 6-6 6" />
+    </svg>
+  );
+}

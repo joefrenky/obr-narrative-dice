@@ -15,7 +15,7 @@ const STAND_IN_PLAYER: RollingPlayer = {
   playerColor: '#888888',
 };
 
-export interface OwlbearPlayerInfo {
+interface OwlbearPlayerInfo {
   /** True once the page has loaded inside Owlbear and Owlbear is ready. */
   isInOwlbear: boolean;
   player: RollingPlayer;

@@ -9,7 +9,7 @@
 const EXTENSION_ID = 'rodeo.owlbear.narrative-dice';
 
 /** Builds a full name for a channel or key, for example "rodeo.owlbear.narrative-dice/roll". */
-export function getPluginId(shortName: string): string {
+function getPluginId(shortName: string): string {
   return `${EXTENSION_ID}/${shortName}`;
 }
 
