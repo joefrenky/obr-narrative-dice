@@ -2,7 +2,7 @@
  * The standard difficulty levels, and how many difficulty (purple) dice each one uses.
  */
 
-export interface DifficultyPreset {
+interface DifficultyPreset {
   /** The name of the level. */
   label: string;
   /** How many difficulty dice the level uses. */

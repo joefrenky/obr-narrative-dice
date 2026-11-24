@@ -7,7 +7,7 @@
  */
 import type { DieKind } from '../dice/dieTypes';
 
-export interface DieAppearance {
+interface DieAppearance {
   /** Human-readable name, shown on the pool buttons. */
   label: string;
   /** Color of the die body. */

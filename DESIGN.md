@@ -12,13 +12,15 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 
 ### Dice and rolling
 
-- 3D dice tumble in a toolbar popover and are synced live for everyone in the room.
+- 3D dice tumble in a toolbar popover and are synced live for everyone in the room (the dice page, tray, preview and hold-to-charge throw work now; syncing is still to come).
+- The look, physics and throw are ported from Savage Worlds Dice. The dice faces show our own symbols.
+- Hold the Roll button to charge: the waiting dice shake and the throw gets harder (up to 10 times faster).
 - Standard Genesys colors (ability green, proficiency yellow, boost blue,
   difficulty purple, challenge red, setback black). Symbols are our own drawings.
 - Symbols must read at any angle, because a die lands any way up. So good and bad
   symbols differ by solid versus hollow (solid triangle = advantage, hollow triangle
   = threat, solid star = triumph, hollow star = despair), not by pointing up or down.
-- Pool builder: tap to add dice, with upgrade and downgrade buttons.
+- Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
 - Result summary: net successes or failures, advantage or threat, triumph, despair.
 
@@ -46,7 +48,7 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 
 ### Sound
 
-- Dice clatter. Only sounds with a clear license, or simple ones we generate.
+- Recorded dice, wood, leather and shake sounds from Savage Worlds Dice (GPL-3.0; the original source of the recordings is not stated there, so ask the author). Generated sounds play until the recordings load. A sound on/off toggle is in the sidebar.
 
 ## Not in version 1
 
@@ -54,12 +56,12 @@ Saved pools, probability preview, character sheets, token conditions.
 
 ## Devices
 
-Desktop first, phones usable (simpler layout, 2D fallback on weak devices).
+Desktop first, phones usable (touch-friendly hold to roll; no 2D fallback yet).
 
 ## Technology
 
 TypeScript (strict), React, Vite, Three.js (react-three-fiber), Rapier physics,
-Zustand for state, Owlbear Rodeo SDK, Vitest for tests, ESLint and Prettier.
+Owlbear Rodeo SDK, Vitest for tests, ESLint and Prettier.
 Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on the GPL-3.0 Savage Worlds Dice roller).
 
 ## Code standards

@@ -15,7 +15,7 @@ import { calculateSymbolTurn } from './symbolTurn';
 const SYMBOL_LIFT = 0.012;
 
 /** One face's symbol picture. */
-export interface SymbolPlate {
+interface SymbolPlate {
   /** The picture, or null if the face is blank. */
   texture: CanvasTexture | null;
   /** Where the picture sits, in model units. */
