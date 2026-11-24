@@ -1,0 +1,107 @@
+# Design decisions (version 1)
+
+This file records what we decided before writing any code, so the reasons
+are not lost. Change it when a decision changes.
+
+## What this is
+
+A 3D narrative dice roller, shared roll log, initiative tracker and story
+point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
+
+## Version 1 scope
+
+### Dice and rolling
+
+- 3D dice tumble in a toolbar popover and are synced live for everyone in the room.
+- Standard Genesys colors (ability green, proficiency yellow, boost blue,
+  difficulty purple, challenge red, setback black). Symbols are our own drawings.
+- Symbols must read at any angle, because a die lands any way up. So good and bad
+  symbols differ by solid versus hollow (solid triangle = advantage, hollow triangle
+  = threat, solid star = triumph, hollow star = despair), not by pointing up or down.
+- Pool builder: tap to add dice, with upgrade and downgrade buttons.
+- Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
+- Result summary: net successes or failures, advantage or threat, triumph, despair.
+
+### Roll log
+
+- Shared by the room. Shows who rolled, the pool, the result and an optional label.
+- GM hidden rolls are hidden completely from players. The GM can reveal them later.
+
+### GM and permissions
+
+- "Roll as": a dropdown (players or a typed NPC name) plus a token context menu item.
+- The log always shows the real roller, marked "rolled by GM" when the GM rolls for someone.
+- Players can roll as their own tokens only. All rolls are logged.
+
+### Initiative
+
+- Genesys slots: rolls sort into slots, each marked PC or NPC, and the acting
+  character picks who uses the next slot. Shared view for players.
+- TO CHECK against the rulebook once there is a first version.
+
+### Story points
+
+- Shared light and dark counters, visible to everyone.
+- Spending flips a point to the other side, as in the core rules.
+
+### Sound
+
+- Dice clatter. Only sounds with a clear license, or simple ones we generate.
+
+## Not in version 1
+
+Saved pools, probability preview, character sheets, token conditions.
+
+## Devices
+
+Desktop first, phones usable (simpler layout, 2D fallback on weak devices).
+
+## Technology
+
+TypeScript (strict), React, Vite, Three.js (react-three-fiber), Rapier physics,
+Zustand for state, Owlbear Rodeo SDK, Vitest for tests, ESLint and Prettier.
+Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on the GPL-3.0 Savage Worlds Dice roller).
+
+## Code standards
+
+- Variable and function names are plain, full words (`netSuccessCount`, not `ns`).
+- Every file starts with a short header saying what it is for.
+- Every function has a plain-language comment, with the game rule noted where it matters.
+- Linting and formatting run before every commit.
+- Dice logic is separate from rendering and from Owlbear integration, and has tests,
+  including a statistical test that each die lands on every face with the right odds.
+- Our own die faces and icons. Do not use Fantasy Flight artwork or logos.
+
+## Known follow-ups (found while building the 3D dice)
+
+- The production bundle is large (about 1.2 MB compressed), mostly three.js and the
+  physics engine. Load the 3D part lazily and split the code before release.
+- A die can occasionally rest leaning against another die. Add a check that flags a
+  die that is not lying flat, and offer to re-roll just that die.
+- The tray is wide, so on a narrow phone screen the camera needs to pull back.
+- Library warnings in the browser console (a deprecated clock in three.js, an old
+  initialization style in the physics engine) come from the libraries, not our code.
+- Rolls are decided by physics on one computer. To show the same roll to everyone in the
+  room, we will send the result (and the dice movement) over Owlbear's messaging.
+
+## Based on Savage Worlds Dice (GPL-3.0)
+
+The 3D look comes from https://github.com/ervwalter/swade-dice: the rounded d6, d8 and d12
+models, the wooden tray model and its textures, the lighting file, the physics settings for the
+tray and dice, and the collision shapes. Our code puts the Genesys symbols on the faces
+(`src/dice3d/ThrownDie.tsx`) and keeps the Genesys rules in `src/dice/`.
+
+Not brought over yet: its sound effects, dice styles, roll history, Owlbear Rodeo sync and
+popovers. The extension pieces will be added following its `src/plugin/` folder.
+
+Known: the page cannot be hosted as a Claude artifact because model (.glb) and lighting (.hdr)
+files are not served there. Run it locally with `npm run dev`.
+
+## Sounds, hidden rolls and settled dice
+
+- Sounds are generated in code (`src/audio/diceSounds.ts`), not played from recordings, so there
+  are no audio files to license. We did not copy the Savage Worlds Dice sound files because the
+  repo gives no credit or license note for them.
+- The eye switch marks a roll as hidden and shows a "Hidden" chip. It is local for now; once rolls
+  are shared through Owlbear Rodeo, hidden rolls will simply not be sent.
+- A die is frozen in place once its result is read, so nothing can turn it afterwards.
