@@ -11,6 +11,7 @@ import trayColorUrl from '../assets/tray/albedo.jpg';
 import trayRoughnessUrl from '../assets/tray/orm.jpg';
 import trayNormalUrl from '../assets/tray/normal.jpg';
 import { TRAY_INNER_HALF_DEPTH, TRAY_INNER_HALF_WIDTH } from './trayLayout';
+import { useTrayWidthStretch } from './useTrayWidthStretch';
 
 /** The model is drawn this many times smaller than its own units. */
 const TRAY_MODEL_SCALE = 0.1;
@@ -41,8 +42,8 @@ function prepareModelTexture(textures: Texture[]) {
   }
 }
 
-/** The tray you see. */
-function TrayLook() {
+/** The tray you see, stretched sideways by `widthStretch` (1 is the normal width). */
+function TrayLook({ widthStretch }: { widthStretch: number }) {
   const { nodes } = useGLTF(trayModelUrl);
   const trayMesh = nodes['Cube'] as Mesh;
   const [colorMap, roughnessMap, normalMap] = useTexture(
@@ -51,7 +52,7 @@ function TrayLook() {
   );
 
   return (
-    <group scale={TRAY_MODEL_SCALE}>
+    <group scale={[TRAY_MODEL_SCALE * widthStretch, TRAY_MODEL_SCALE, TRAY_MODEL_SCALE]}>
       {/* The model is shifted so that the inside floor of the tray sits at height zero. */}
       <mesh geometry={trayMesh.geometry} position={[0, -0.33, 0]} receiveShadow>
         <meshStandardMaterial
@@ -66,10 +67,10 @@ function TrayLook() {
   );
 }
 
-/** The invisible floor, walls and lid. */
-function TrayColliders() {
+/** The invisible floor, walls and lid. The side walls move out when the tray is stretched. */
+function TrayColliders({ widthStretch }: { widthStretch: number }) {
   // The walls sit a little inside the model's wooden edge.
-  const wallX = WALL_THICKNESS + TRAY_INNER_HALF_WIDTH;
+  const wallX = WALL_THICKNESS + TRAY_INNER_HALF_WIDTH * widthStretch;
   const wallZ = WALL_THICKNESS + TRAY_INNER_HALF_DEPTH;
 
   return (
@@ -127,10 +128,12 @@ function TrayColliders() {
 
 /** The tray with its physics floor and walls. */
 export function TrayModel() {
+  const widthStretch = useTrayWidthStretch();
+
   return (
     <>
-      <TrayLook />
-      <TrayColliders />
+      <TrayLook widthStretch={widthStretch} />
+      <TrayColliders widthStretch={widthStretch} />
     </>
   );
 }

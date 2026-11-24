@@ -9,6 +9,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { ContactShadows, Environment } from '@react-three/drei';
 import { MathUtils, PerspectiveCamera } from 'three';
+import type { DieHighlight } from '../dice/describeResult';
 import type { DicePool, SingleDieRoll } from '../dice/dieTypes';
 import type { ThrownDieSpec } from './diceThrow';
 import { PreviewDice } from './PreviewDice';
@@ -20,6 +21,7 @@ import {
   TRAY_OUTER_HALF_DEPTH,
   TRAY_OUTER_HALF_WIDTH,
   TRAY_VIEW_MARGIN,
+  calculateTrayWidthStretch,
 } from './trayLayout';
 
 interface DiceTrayProps {
@@ -29,6 +31,8 @@ interface DiceTrayProps {
   chargeStartedAt: number | null;
   /** The dice to show. Changing this list starts a new throw. */
   thrownDice: readonly ThrownDieSpec[];
+  /** Dice to point out once the throw is over, by die id: blank dice fade back, triumph and despair dice glow. */
+  dieHighlights: Readonly<Record<string, DieHighlight>>;
   /** Called once per throw, with one result per die, in the same order as `thrownDice`. */
   onAllDiceSettled: (rolls: SingleDieRoll[]) => void;
 }
@@ -47,12 +51,20 @@ function TopDownCamera() {
     const screenShape = size.width / size.height; // width divided by height
     const halfViewAngle = Math.tan(MathUtils.degToRad(CAMERA_FIELD_OF_VIEW / 2));
 
+    // The tray is stretched sideways to match the area (see calculateTrayWidthStretch),
+    // so the width and the length usually need the same camera height.
+    const widthStretch = calculateTrayWidthStretch(size.width, size.height);
+
     // The height needed to fit the tray's length, and the height needed to fit its width.
     const heightToFitDepth = (TRAY_OUTER_HALF_DEPTH + TRAY_VIEW_MARGIN) / halfViewAngle;
     const heightToFitWidth =
-      (TRAY_OUTER_HALF_WIDTH + TRAY_VIEW_MARGIN) / (halfViewAngle * screenShape);
+      (TRAY_OUTER_HALF_WIDTH * widthStretch + TRAY_VIEW_MARGIN) / (halfViewAngle * screenShape);
 
-    camera.position.set(0, Math.max(heightToFitDepth, heightToFitWidth), 0);
+    // Keep the whole tray in view. If the area is too wide or narrow for the tray to
+    // stretch to it, this leaves an empty strip at the sides, or above and below.
+    const cameraHeight = Math.max(heightToFitDepth, heightToFitWidth);
+
+    camera.position.set(0, cameraHeight, 0);
     camera.up.set(0, 0, -1);
     camera.lookAt(0, 0, 0);
   });
@@ -71,6 +83,7 @@ export function DiceTray({
   previewPool,
   chargeStartedAt,
   thrownDice,
+  dieHighlights,
   onAllDiceSettled,
 }: DiceTrayProps) {
   // Results that have come in so far for the current throw, by die id.
@@ -115,6 +128,7 @@ export function DiceTray({
             <ThrownDie
               key={thrownDie.id}
               spec={thrownDie}
+              highlight={dieHighlights[thrownDie.id] ?? null}
               onSettled={(roll) => handleDieSettled(thrownDie.id, roll)}
             />
           ))}

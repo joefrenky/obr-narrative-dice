@@ -12,7 +12,7 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 
 ### Dice and rolling
 
-- 3D dice tumble in a toolbar popover and are synced live for everyone in the room (the dice page, tray, preview and hold-to-charge throw work now; syncing is still to come).
+- 3D dice tumble in a toolbar popover and are synced live for everyone in the room (the dice page, tray, preview and hold-to-charge throw work now; each finished roll is shared with the room, but other players do not yet watch the dice tumble).
 - The look, physics and throw are ported from Savage Worlds Dice. The dice faces show our own symbols.
 - Hold the Roll button to charge: the waiting dice shake and the throw gets harder (up to 10 times faster).
 - Standard Genesys colors (ability green, proficiency yellow, boost blue,
@@ -20,13 +20,15 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 - Symbols must read at any angle, because a die lands any way up. So good and bad
   symbols differ by solid versus hollow (solid triangle = advantage, hollow triangle
   = threat, solid star = triumph, hollow star = despair), not by pointing up or down.
+- Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and hidden-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log (`SharedRollLog`) is built but not shown yet; where it goes is still to be planned.
 - Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
 - Result summary: net successes or failures, advantage or threat, triumph, despair.
 
 ### Roll log
 
-- Shared by the room. Shows who rolled, the pool, the result and an optional label.
+- Shared by the room (works now: who rolled, the pool and the result; the optional label is still to come). Messages from other players are checked, and the faces and summary are rebuilt on each page, never trusted.
+- Not built yet: a persistent background page (so history and notifications work when the popover is closed) and keeping the log for people who join later.
 - GM hidden rolls are hidden completely from players. The GM can reveal them later.
 
 ### GM and permissions

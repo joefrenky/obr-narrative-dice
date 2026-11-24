@@ -1,0 +1,113 @@
+/** Checks that rolls survive the trip over the network, and that bad messages are thrown away. */
+import { describe, expect, it } from 'vitest';
+import { DIE_FACES } from '../dice/dieFaces';
+import type { SingleDieRoll } from '../dice/dieTypes';
+import { addRollToLog, createRollMessage, readRollMessage } from './rollMessage';
+import type { RollingPlayer } from './rollMessage';
+
+const PLAYER: RollingPlayer = { playerId: 'abc', playerName: 'Frank', playerColor: '#ff8800' };
+
+/** A roll of one ability die that landed on the given face. */
+function rollAbilityDie(faceIndex: number): SingleDieRoll {
+  const face = DIE_FACES.ability[faceIndex];
+  if (!face) throw new Error('Test used a face that does not exist');
+  return { dieKind: 'ability', faceIndex, face };
+}
+
+describe('createRollMessage and readRollMessage', () => {
+  it('give back the same roll that was sent', () => {
+    const rolls = [rollAbilityDie(0), rollAbilityDie(3)];
+    const message = createRollMessage(PLAYER, rolls, 1000);
+    // Sending goes through JSON, so test that as well.
+    const received = readRollMessage(JSON.parse(JSON.stringify(message)));
+    expect(received?.rolls).toEqual(rolls);
+    expect(received?.playerName).toBe('Frank');
+    expect(received?.rolledAt).toBe(1000);
+  });
+
+  it('works out the summary itself', () => {
+    const message = createRollMessage(PLAYER, [rollAbilityDie(0)]);
+    const received = readRollMessage({ ...message, summary: { isSuccessful: 'yes' } });
+    expect(received?.summary.netSuccessCount).toBeTypeOf('number');
+  });
+
+  it('gives every roll a different id', () => {
+    const first = createRollMessage(PLAYER, [rollAbilityDie(0)]);
+    const second = createRollMessage(PLAYER, [rollAbilityDie(0)]);
+    expect(first.rollId).not.toBe(second.rollId);
+  });
+});
+
+describe('readRollMessage throws away bad messages', () => {
+  const goodMessage = createRollMessage(PLAYER, [rollAbilityDie(1)]);
+
+  it('rejects things that are not messages', () => {
+    expect(readRollMessage(null)).toBeNull();
+    expect(readRollMessage('hello')).toBeNull();
+    expect(readRollMessage([1, 2])).toBeNull();
+    expect(readRollMessage({})).toBeNull();
+  });
+
+  it('rejects an unknown kind of die', () => {
+    expect(
+      readRollMessage({ ...goodMessage, dice: [{ dieKind: 'd20', faceIndex: 0 }] }),
+    ).toBeNull();
+  });
+
+  it('rejects a face that does not exist', () => {
+    expect(
+      readRollMessage({ ...goodMessage, dice: [{ dieKind: 'ability', faceIndex: 99 }] }),
+    ).toBeNull();
+    expect(
+      readRollMessage({ ...goodMessage, dice: [{ dieKind: 'ability', faceIndex: -1 }] }),
+    ).toBeNull();
+    expect(
+      readRollMessage({ ...goodMessage, dice: [{ dieKind: 'ability', faceIndex: 1.5 }] }),
+    ).toBeNull();
+  });
+
+  it('rejects no dice, and far too many dice', () => {
+    expect(readRollMessage({ ...goodMessage, dice: [] })).toBeNull();
+    const manyDice = Array.from({ length: 100 }, () => ({ dieKind: 'ability', faceIndex: 0 }));
+    expect(readRollMessage({ ...goodMessage, dice: manyDice })).toBeNull();
+  });
+
+  it('cuts long names short and replaces a bad color', () => {
+    const received = readRollMessage({
+      ...goodMessage,
+      playerName: 'x'.repeat(500),
+      playerColor: 'url(javascript:alert(1))',
+    });
+    expect(received?.playerName).toHaveLength(40);
+    expect(received?.playerColor).toBe('#888888');
+  });
+
+  it('gives an empty name a plain one', () => {
+    expect(readRollMessage({ ...goodMessage, playerName: '   ' })?.playerName).toBe('Player');
+  });
+});
+
+describe('addRollToLog', () => {
+  function makeRoll(rollId: string) {
+    const roll = readRollMessage({ ...createRollMessage(PLAYER, [rollAbilityDie(0)]), rollId });
+    if (!roll) throw new Error('Test roll was rejected');
+    return roll;
+  }
+
+  it('puts the newest roll first', () => {
+    const log = addRollToLog([makeRoll('a')], makeRoll('b'));
+    expect(log.map((roll) => roll.rollId)).toEqual(['b', 'a']);
+  });
+
+  it('ignores a roll that is already there', () => {
+    const log = addRollToLog([makeRoll('a')], makeRoll('a'));
+    expect(log).toHaveLength(1);
+  });
+
+  it('keeps only the newest rolls', () => {
+    let log = [makeRoll('a')];
+    log = addRollToLog(log, makeRoll('b'), 2);
+    log = addRollToLog(log, makeRoll('c'), 2);
+    expect(log.map((roll) => roll.rollId)).toEqual(['c', 'b']);
+  });
+});

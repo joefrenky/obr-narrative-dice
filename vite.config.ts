@@ -8,6 +8,8 @@ import react from '@vitejs/plugin-react';
 // page reads their contents directly, so the ending makes no difference to it.
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // Owlbear Rodeo loads the extension from another address, so it must be allowed to.
+  server: { cors: true },
   // 3D model and lighting files are served as plain files and imported as URLs.
   assetsInclude: ['**/*.glb', '**/*.hdr'],
   build: {

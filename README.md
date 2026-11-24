@@ -5,8 +5,8 @@ A 3D narrative dice roller, shared roll log, initiative tracker and story point 
 Not affiliated with Fantasy Flight Games or Edge Studio. The dice symbols are original drawings.
 The 3D dice, tray, lighting and sounds come from Savage Worlds Dice (see License and credits below).
 
-**Status: early development.** The dice rules and a standalone 3D dice page work. The roll log,
-initiative and Owlbear integration are still to come. See [DESIGN.md](DESIGN.md) for the plan.
+**Status: early development.** The dice rules, the 3D dice page and the shared roll log work. Initiative,
+GM tools and the story point pool are still to come. See [DESIGN.md](DESIGN.md) for the plan.
 
 ## Running it
 
@@ -20,6 +20,16 @@ npm run check      # typecheck, lint, formatting check and tests, all in one
 
 Other commands: `npm test` (tests only), `npm run format` (tidy all files), `npm run build`.
 
+## Trying it in Owlbear Rodeo
+
+1. Run `npm run dev` and note the address it prints (for example `http://localhost:5173`).
+2. In Owlbear Rodeo, open your profile menu, choose **Add Extension**, and paste
+   `http://localhost:5173/manifest.json`.
+3. Open the Narrative Dice button in the toolbar. Rolls are sent to everyone in the room and
+   appear in the roll log. Hidden rolls are never sent.
+
+Outside Owlbear the page still works on its own, and your rolls go into your own log.
+
 ## How to change things
 
 All the dice rules live in `src/dice/`, and the 3D parts live in `src/dice3d/`. Each file has a
@@ -32,6 +42,7 @@ comment at the top saying what it is for.
 | Change the upgrade and downgrade rules           | `adjustPool.ts`                   |
 | Change the sounds                                | `diceSounds.ts`, `assets/sounds/` |
 | Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`       |
+| Change what is sent between players              | `owlbear/rollMessage.ts`          |
 | Add or rename a kind of die                      | `dieTypes.ts`, then `dieFaces.ts` |
 
 Every file has a matching `.test.ts` next to it. After a change, run `npm test`. If a test

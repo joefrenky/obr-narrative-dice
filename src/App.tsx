@@ -6,12 +6,11 @@
  * The Owlbear parts (shared log, GM tools, and so on) will be added later.
  */
 import { useEffect, useRef, useState } from 'react';
+import { classifyDieFace } from './dice/describeResult';
+import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
 import type { DicePool, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
-import { formatFace } from './dice/formatFace';
-import { describePool } from './dice/formatPool';
 import { summarizeRoll } from './dice/summarizeRoll';
-import { DIE_APPEARANCE } from './dice3d/dieAppearance';
 import {
   prepareDiceSounds,
   setDiceSoundOn,
@@ -29,37 +28,15 @@ import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { DiceTray } from './dice3d/DiceTray';
 import { DiceBar } from './ui/DiceBar';
 import { DifficultyChips } from './ui/DifficultyChips';
-import { ResultBar } from './ui/ResultBar';
+import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
+import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
+import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
+import { useSharedRolls } from './owlbear/useSharedRolls';
 import './App.css';
 
 /** The pool shown when the page first opens. */
 const STARTING_POOL: DicePool = { ...createEmptyPool(), ability: 2, difficulty: 2 };
-
-/** Picks the singular or plural form of a word to match a count. */
-function pluralize(count: number, singular: string, plural: string): string {
-  return count === 1 ? singular : plural;
-}
-
-/**
- * Describes a net result in plain words, for example "2 net successes" or "1 net threat".
- * A net count of zero means the two sides cancelled out completely.
- */
-function describeNet(
-  netCount: number,
-  positive: { singular: string; plural: string },
-  negative: { singular: string; plural: string },
-): string {
-  if (netCount === 0) return `no net ${positive.plural} or ${negative.plural}`;
-  const count = Math.abs(netCount);
-  const words = netCount > 0 ? positive : negative;
-  return `${count} net ${pluralize(count, words.singular, words.plural)}`;
-}
-
-const SUCCESS_WORDS = { singular: 'success', plural: 'successes' };
-const FAILURE_WORDS = { singular: 'failure', plural: 'failures' };
-const ADVANTAGE_WORDS = { singular: 'advantage', plural: 'advantages' };
-const THREAT_WORDS = { singular: 'threat', plural: 'threats' };
 
 export function App() {
   // The dice you picked.
@@ -69,7 +46,9 @@ export function App() {
   const [isRolling, setIsRolling] = useState(false);
   const [rolls, setRolls] = useState<SingleDieRoll[]>([]);
   const [summary, setSummary] = useState<RollSummary | null>(null);
-  // Hidden rolls are only shown to you. (Sharing rolls with other players comes later.)
+  // Which settled dice stand out in the tray (blank ones fade, triumph and despair glow), by die id.
+  const [dieHighlights, setDieHighlights] = useState<Record<string, DieHighlight>>({});
+  // Hidden rolls are only shown to you and are not sent to the other players.
   const [isRollHidden, setIsRollHidden] = useState(false);
   const [isSoundOn, setIsSoundOn] = useState(true);
   // While the Roll button is held down, this is when it was pressed (from performance.now()).
@@ -77,6 +56,13 @@ export function App() {
   // The same value, for the handlers that must see it right away. Also the timers for the shake sound.
   const chargeStartedAtRef = useRef<number | null>(null);
   const shakeSoundTimers = useRef<{ start: number; update: number } | null>(null);
+
+  // Who you are in Owlbear, and sending your finished rolls to everyone in the room.
+  const { isInOwlbear, player } = useOwlbearPlayer();
+  const { shareRoll } = useSharedRolls(isInOwlbear);
+
+  // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
+  useFitWindowToHeight(isInOwlbear);
 
   const isPreviewing = thrownDice.length === 0;
   const totalDiceInPool = DIE_KINDS_IN_ORDER.reduce((total, dieKind) => total + pool[dieKind], 0);
@@ -86,6 +72,7 @@ export function App() {
     setThrownDice([]);
     setRolls([]);
     setSummary(null);
+    setDieHighlights({});
   }
 
   /** Hides or shows your next roll. Changing it clears the tray, like picking different dice does. */
@@ -183,6 +170,7 @@ export function App() {
     setThrowNumber(nextThrowNumber);
     setSummary(null);
     setRolls([]);
+    setDieHighlights({});
     setIsRolling(true);
     setThrownDice(createDiceThrow(pool, nextThrowNumber, Math.random, speedMultiplier));
   }
@@ -191,20 +179,21 @@ export function App() {
   function showResult(settledRolls: SingleDieRoll[]) {
     setRolls(settledRolls);
     setSummary(summarizeRoll(settledRolls));
+    // The results come back in the same order the dice were thrown.
+    const highlights: Record<string, DieHighlight> = {};
+    settledRolls.forEach((roll, rollNumber) => {
+      const thrownDie = thrownDice[rollNumber];
+      const highlight = classifyDieFace(roll.face);
+      if (thrownDie && highlight) highlights[thrownDie.id] = highlight;
+    });
+    setDieHighlights(highlights);
     setIsRolling(false);
+    // Hidden rolls are never sent, so only you see them.
+    if (!isRollHidden) shareRoll(player, settledRolls);
   }
 
   return (
     <main className="page">
-      <DifficultyChips
-        currentDifficultyDiceCount={pool.difficulty}
-        disabled={isRolling}
-        onChoose={(difficultyDiceCount) => {
-          clearTray();
-          setPool((currentPool) => ({ ...currentPool, difficulty: difficultyDiceCount }));
-        }}
-      />
-
       <div className="tray-row">
         <DiceBar
           pool={pool}
@@ -221,80 +210,109 @@ export function App() {
           />
         </DiceBar>
 
-        <section className="tray" aria-label="Dice tray">
-          <DiceTray
-            previewPool={isPreviewing ? pool : createEmptyPool()}
-            chargeStartedAt={chargeStartedAt}
-            thrownDice={thrownDice}
-            onAllDiceSettled={showResult}
-          />
+        <div className="tray-column">
+          {/* The difficulty chips have their own panel above the tray, so the tray never goes under them. */}
+          <div className="chips-panel">
+            <DifficultyChips
+              currentDifficultyDiceCount={pool.difficulty}
+              disabled={isRolling}
+              onChoose={(difficultyDiceCount) => {
+                clearTray();
+                setPool((currentPool) => ({ ...currentPool, difficulty: difficultyDiceCount }));
+              }}
+            />
+          </div>
 
-          {/* Press anywhere on the tray to start charging, and let go to throw. Hold longer to throw harder. */}
-          <button
-            type="button"
-            className={isPreviewing ? 'tray-tap-area tray-tap-area-dimmed' : 'tray-tap-area'}
-            onPointerDown={startCharging}
-            onPointerUp={releaseCharge}
-            onClick={rollFromKeyboard}
-            onContextMenu={(event) => event.preventDefault()}
-            disabled={isRolling || totalDiceInPool === 0}
-            aria-label="Roll dice"
-            title="Hold to throw harder"
-          />
+          <section className="tray" aria-label="Dice tray">
+            <DiceTray
+              previewPool={isPreviewing ? pool : createEmptyPool()}
+              chargeStartedAt={chargeStartedAt}
+              thrownDice={thrownDice}
+              dieHighlights={dieHighlights}
+              onAllDiceSettled={showResult}
+            />
 
-          {/* The Roll button floats over the dice waiting in the tray. */}
-          {isPreviewing && totalDiceInPool > 0 && (
+            {/* The shade only shows while at least one die waits to be rolled. */}
+            <div
+              className={
+                isPreviewing && totalDiceInPool > 0 ? 'tray-shade' : 'tray-shade tray-shade-hidden'
+              }
+            />
+
+            {/* Press anywhere on the tray to start charging, and let go to throw. Hold longer to throw harder. */}
             <button
               type="button"
-              className={
-                chargeStartedAt === null
-                  ? 'roll-button tray-roll-button'
-                  : 'roll-button tray-roll-button tray-roll-button-charging'
-              }
+              className="tray-tap-area"
               onPointerDown={startCharging}
               onPointerUp={releaseCharge}
               onClick={rollFromKeyboard}
               onContextMenu={(event) => event.preventDefault()}
+              disabled={isRolling || totalDiceInPool === 0}
+              aria-label="Roll dice"
               title="Hold to throw harder"
-            >
-              Roll
-            </button>
-          )}
+            />
 
-          {totalDiceInPool > 0 && (
-            <button
-              type="button"
-              className="clear-button"
-              onClick={clearEverything}
-              disabled={isRolling}
-              aria-label="Clear dice"
-              title="Clear"
-            >
-              ×
-            </button>
-          )}
+            {/* The Roll button floats over the dice waiting in the tray. */}
+            {isPreviewing && totalDiceInPool > 0 && (
+              <button
+                type="button"
+                className={
+                  chargeStartedAt === null
+                    ? 'roll-button tray-roll-button'
+                    : 'roll-button tray-roll-button tray-roll-button-charging'
+                }
+                onPointerDown={startCharging}
+                onPointerUp={releaseCharge}
+                onClick={rollFromKeyboard}
+                onContextMenu={(event) => event.preventDefault()}
+                aria-label="Roll"
+                title="Hold to throw harder"
+              >
+                {/* Only the arrow shows until the pointer is over the button, then "Roll" slides out. */}
+                <span className="roll-button-label">Roll</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                </svg>
+              </button>
+            )}
 
-          {summary && <ResultBar summary={summary} isHidden={isRollHidden} />}
-        </section>
+            {/* While the dice wait, a cross clears the pool. Once they are thrown it goes away, and the result has its own buttons. */}
+            {isPreviewing && totalDiceInPool > 0 && (
+              <button
+                type="button"
+                className="clear-button"
+                onClick={clearEverything}
+                disabled={isRolling}
+                aria-label="Clear dice"
+                title="Clear"
+              >
+                ×
+              </button>
+            )}
+
+            {/* The result sits at the top of the tray, over the dice. */}
+            {summary && (
+              <ResultDisplay
+                summary={summary}
+                rolls={rolls}
+                isHidden={isRollHidden}
+                onRollAgain={() => rollPoolInTray(1)}
+                onClose={clearEverything}
+              />
+            )}
+          </section>
+        </div>
       </div>
-
-      <p className="pool-preview">{describePool(pool)}</p>
-
-      {summary && (
-        <details className="result-details">
-          <summary>Details</summary>
-          <p>{describeNet(summary.netSuccessCount, SUCCESS_WORDS, FAILURE_WORDS)}</p>
-          <p>{describeNet(summary.netAdvantageCount, ADVANTAGE_WORDS, THREAT_WORDS)}</p>
-          <h3>Each die</h3>
-          <ul>
-            {rolls.map((roll, rollNumber) => (
-              <li key={rollNumber}>
-                {DIE_APPEARANCE[roll.dieKind].label}: {formatFace(roll.face)}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
     </main>
   );
 }

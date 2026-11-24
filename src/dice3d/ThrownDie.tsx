@@ -13,6 +13,7 @@ import type { CollisionEnterPayload } from '@react-three/rapier';
 import type { RapierRigidBody } from '@react-three/rapier';
 import { Quaternion } from 'three';
 import { playImpactSound, readSoundSurface } from '../audio/diceSounds';
+import type { DieHighlight } from '../dice/describeResult';
 import { DIE_FACES } from '../dice/dieFaces';
 import type { SingleDieRoll } from '../dice/dieTypes';
 import type { ThrownDieSpec } from './diceThrow';
@@ -35,6 +36,8 @@ const DIE_BODY_TAG = { material: 'dice' };
 
 interface ThrownDieProps {
   spec: ThrownDieSpec;
+  /** How to point this die out once the throw is over, or null for no change. */
+  highlight: DieHighlight | null;
   /** Called once, when the die has stopped, with the face that is on top. */
   onSettled: (roll: SingleDieRoll) => void;
 }
@@ -56,7 +59,7 @@ function freezeBody(body: RapierRigidBody) {
   body.setLinvel({ x: 0, y: 0, z: 0 }, false);
 }
 
-export function ThrownDie({ spec, onSettled }: ThrownDieProps) {
+export function ThrownDie({ spec, highlight, onSettled }: ThrownDieProps) {
   const { dieKind } = spec;
   const shapeModel = DIE_SHAPE_MODELS[SHAPE_OF_DIE_KIND[dieKind]];
 
@@ -128,7 +131,7 @@ export function ThrownDie({ spec, onSettled }: ThrownDieProps) {
     >
       <ConvexHullCollider args={[colliderCorners]} />
 
-      <DieModel dieKind={dieKind} />
+      <DieModel dieKind={dieKind} highlight={highlight} />
     </RigidBody>
   );
 }
