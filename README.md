@@ -28,7 +28,17 @@ Other commands: `npm test` (tests only), `npm run format` (tidy all files), `npm
 3. Open the Narrative Dice button in the toolbar. Rolls are sent to everyone in the room and
    appear in the roll log. Hidden rolls are never sent.
 
-Outside Owlbear the page still works on its own, and your rolls go into your own log.
+Outside Owlbear the page still works on its own for rolling dice. Rolls are only shared (and logged) inside Owlbear, by a background page that Owlbear keeps loaded while the room is open.
+
+## Deploying it (Cloudflare Pages)
+
+The build output is plain static files, so any static host works. On Cloudflare Pages:
+
+1. Connect the repository, with the build command `npm run build` and the output folder `dist`.
+2. Set the Node version to 22.13 or newer (Pages reads `.nvmrc`).
+3. In Owlbear Rodeo, add the extension with the address `https://<your-site>/manifest.json`.
+
+`public/_headers` is copied into the build. It lets Owlbear Rodeo load the files from your site (without it Owlbear cannot reach the extension) and lets browsers keep the hashed files in `/assets` for a long time.
 
 ## How to change things
 
@@ -69,3 +79,8 @@ are the recordings from [Savage Worlds Dice](https://github.com/ervwalter/swade-
 used under that project's GPL-3.0 license. If you know where those recordings originally came
 from, please tell us so this credit can be made exact.
 The generated sounds in `src/audio/diceSounds.ts` play while the recordings load.
+
+## Font credits
+
+The whole extension uses the Roboto font (the same one Owlbear Rodeo uses), through the
+[`@fontsource/roboto`](https://fontsource.org/fonts/roboto) package. The font is licensed under the SIL Open Font License 1.1.

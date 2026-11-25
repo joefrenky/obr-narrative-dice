@@ -15,3 +15,28 @@ function getPluginId(shortName: string): string {
 
 /** The broadcast channel that every finished roll is sent on. */
 export const ROLL_CHANNEL = getPluginId('roll');
+
+/** Asks the background page to send the log, for a page that has just opened. Only used on one player's own pages. */
+export const LOG_REQUEST_CHANNEL = getPluginId('log-request');
+
+/** The background page sends the whole log on this channel. Only used on one player's own pages. */
+export const LOG_STATE_CHANNEL = getPluginId('log-state');
+
+/** A GM sends this to everyone to empty the roll log. Each background page checks that the sender really is a GM. */
+export const LOG_CLEAR_CHANNEL = getPluginId('log-clear');
+
+/** The log asks for a pool to be rolled again. The background page gets it. Only used on one player's own pages. */
+export const ROLL_AGAIN_CHANNEL = getPluginId('roll-again');
+
+/** The background page hands a pool to the dice popover to roll. Only used on one player's own pages. */
+export const ROLL_POOL_CHANNEL = getPluginId('roll-pool');
+
+/** The dice popover asks for a pool that was requested before it was open. Only used on one player's own pages. */
+export const ROLL_POOL_REQUEST_CHANNEL = getPluginId('roll-pool-request');
+
+/** The id of the roll log popover, which Owlbear uses to find it again when the popover resizes itself. */
+export const LOG_POPOVER_ID = getPluginId('log-popover');
+
+/** Where the log popover remembers (in this browser only) whether it is open and the newest roll you have seen. */
+export const LOG_OPEN_STORAGE_KEY = getPluginId('log-open');
+export const LOG_SEEN_STORAGE_KEY = getPluginId('log-seen');

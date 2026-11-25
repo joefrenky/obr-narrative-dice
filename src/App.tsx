@@ -23,7 +23,8 @@ import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
-import { useSharedRolls } from './owlbear/useSharedRolls';
+import { useRollPoolRequests } from './owlbear/useRollPoolRequests';
+import { useShareRoll } from './owlbear/useShareRoll';
 import './App.css';
 
 /** The pool shown when the page first opens. */
@@ -44,10 +45,18 @@ export function App() {
   const [isSoundOn, setIsSoundOn] = useState(true);
   // Who you are in Owlbear, and sending your finished rolls to everyone in the room.
   const { isInOwlbear, player } = useOwlbearPlayer();
-  const { shareRoll } = useSharedRolls(isInOwlbear);
+  const shareRoll = useShareRoll(isInOwlbear);
 
   // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
   useFitWindowToHeight(isInOwlbear);
+
+  // A "roll again" from the roll log: put that pool in the tray and throw it.
+  useRollPoolRequests(isInOwlbear, (requestedPool) => {
+    if (isRolling) return;
+    setPool(requestedPool);
+    clearTray();
+    rollPoolInTray(1, requestedPool);
+  });
 
   const isPreviewing = thrownDice.length === 0;
   const totalDiceInPool = DIE_KINDS_IN_ORDER.reduce((total, dieKind) => total + pool[dieKind], 0);
@@ -98,8 +107,8 @@ export function App() {
     }));
   }
 
-  /** Throws the final pool into the tray. */
-  function rollPoolInTray(speedMultiplier = 1) {
+  /** Throws a pool into the tray: the pool you picked, unless another one is given. */
+  function rollPoolInTray(speedMultiplier = 1, poolToRoll: DicePool = pool) {
     // Browsers only allow sound after a tap, so the audio is made ready here.
     prepareDiceSounds();
     const nextThrowNumber = throwNumber + 1;
@@ -108,7 +117,7 @@ export function App() {
     setRolls([]);
     setDieHighlights({});
     setIsRolling(true);
-    setThrownDice(createDiceThrow(pool, nextThrowNumber, Math.random, speedMultiplier));
+    setThrownDice(createDiceThrow(poolToRoll, nextThrowNumber, Math.random, speedMultiplier));
   }
 
   /** Called when every die has stopped. Adds up the result. */

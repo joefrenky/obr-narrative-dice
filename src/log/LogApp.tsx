@@ -1,0 +1,83 @@
+/**
+ * The roll log popover: gets the log from the background page, remembers whether you closed
+ * it, and sends your button presses (clear, roll again) to where they are handled.
+ */
+import OBR from '@owlbear-rodeo/sdk';
+import { useEffect, useRef, useState } from 'react';
+import type { DicePool } from '../dice/dieTypes';
+import {
+  LOG_CLEAR_CHANNEL,
+  LOG_OPEN_STORAGE_KEY,
+  LOG_POPOVER_ID,
+  LOG_SEEN_STORAGE_KEY,
+  ROLL_AGAIN_CHANNEL,
+} from '../owlbear/pluginId';
+import { useIsGameMaster } from '../owlbear/useIsGameMaster';
+import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
+import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
+import { LogPanel } from './LogPanel';
+import { countUnseenRolls } from './unseenRolls';
+import { useFitPopoverToContent } from './useFitPopoverToContent';
+import { useRollLog } from './useRollLog';
+import { useStoredValue } from './useStoredValue';
+
+/** How often the "5m ago" wording is brought up to date, in milliseconds. */
+const CLOCK_UPDATE_MILLISECONDS = 30_000;
+
+export function LogApp() {
+  const { isInOwlbear } = useOwlbearPlayer();
+  // The colors follow Owlbear's theme.
+  useOwlbearTheme(isInOwlbear);
+  const isGameMaster = useIsGameMaster(isInOwlbear);
+  const rolls = useRollLog(isInOwlbear);
+
+  // Open or closed, and the newest roll you had seen when you closed it, are remembered.
+  const [isOpen, setIsOpen] = useStoredValue(LOG_OPEN_STORAGE_KEY, true);
+  const [lastSeenRollId, setLastSeenRollId] = useStoredValue<string | null>(
+    LOG_SEEN_STORAGE_KEY,
+    null,
+  );
+  const unseenCount = isOpen ? 0 : countUnseenRolls(rolls, lastSeenRollId);
+
+  // The current time, brought up to date now and then so "just now" turns into "1m ago".
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(Date.now()), CLOCK_UPDATE_MILLISECONDS);
+    return () => window.clearInterval(clock);
+  }, []);
+
+  // The popover is only as tall as the log.
+  const contentRef = useRef<HTMLDivElement>(null);
+  useFitPopoverToContent(isInOwlbear, LOG_POPOVER_ID, contentRef);
+
+  /** Closing the log counts every roll so far as seen. Opening it shows them. */
+  function toggleOpen() {
+    if (isOpen) setLastSeenRollId(rolls[0]?.rollId ?? null);
+    setIsOpen(!isOpen);
+  }
+
+  /** Asks every background page to empty the log. Each one checks that the sender is a GM. */
+  function clearLog() {
+    void OBR.broadcast.sendMessage(LOG_CLEAR_CHANNEL, null, { destination: 'ALL' });
+  }
+
+  /** Asks the dice popover (on this player's side only) to roll the pool again. */
+  function rollAgain(pool: DicePool) {
+    void OBR.broadcast.sendMessage(ROLL_AGAIN_CHANNEL, pool, { destination: 'LOCAL' });
+  }
+
+  return (
+    <div ref={contentRef}>
+      <LogPanel
+        rolls={rolls}
+        now={now}
+        isOpen={isOpen}
+        unseenCount={unseenCount}
+        canClear={isGameMaster}
+        onToggleOpen={toggleOpen}
+        onClear={clearLog}
+        onRollAgain={rollAgain}
+      />
+    </div>
+  );
+}

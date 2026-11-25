@@ -1,0 +1,9 @@
+# Cloudflare Pages reads this file. Owlbear Rodeo loads the extension from another
+# website, so every file must allow requests from other origins.
+/*
+  Access-Control-Allow-Origin: *
+
+# Vite puts a hash in these file names, so a changed file always gets a new name
+# and the old one can be kept by the browser for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

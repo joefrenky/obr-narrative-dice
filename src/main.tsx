@@ -1,6 +1,7 @@
 // Entry point: attaches the React app to the page.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import './fonts';
 import { App } from './App';
 
 const rootElement = document.getElementById('root');

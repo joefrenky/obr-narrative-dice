@@ -6,6 +6,7 @@
   "description": "A 3D narrative dice roller for Genesys-compatible games. Unofficial.",
   "homepage_url": "https://github.com/",
   "icon": "/icon.svg",
+  "background_url": "/background.html",
   "action": {
     "title": "Narrative Dice",
     "icon": "/icon.svg",

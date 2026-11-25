@@ -1,0 +1,135 @@
+/* A roll in the roll log (see RollCard.tsx). */
+.roll-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  border-left: 0.3rem solid #888;
+  border-radius: 1rem;
+  /* Owlbear's paper color with a faint lighter layer on top, like Owlbear's own cards. */
+  background-color: var(--obr-paper, #1e2231);
+  background-image: linear-gradient(
+    var(--obr-overlay, rgba(255, 255, 255, 0.05)),
+    var(--obr-overlay, rgba(255, 255, 255, 0.05))
+  );
+  color: var(--obr-text, #fff);
+  font-size: 0.85rem;
+}
+
+/* The latest roll is bigger and a little lighter. */
+.roll-card-large {
+  background-image: linear-gradient(
+    var(--obr-overlay-strong, rgba(255, 255, 255, 0.1)),
+    var(--obr-overlay-strong, rgba(255, 255, 255, 0.1))
+  );
+}
+
+/* The whole card is one button, so a tap anywhere on it opens the breakdown. */
+.roll-card-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 2.8rem 0.6rem 0.8rem;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.roll-card-header {
+  opacity: 0.75;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.roll-card-result {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.roll-card-verdict {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.roll-card-large .roll-card-verdict {
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+
+/* A faint green or red tint. The word itself always says which it is. */
+.roll-card-success {
+  color: var(--obr-success, #c9f5d2);
+}
+
+.roll-card-failure {
+  color: var(--obr-failure, #f7c3bf);
+}
+
+.roll-card-symbols {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.roll-card-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 500;
+}
+
+/* The pool, as one small colored square per kind of die with how many there are. */
+.roll-card-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.roll-card-die {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.15rem;
+  box-sizing: border-box;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.roll-card-reroll {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--obr-text, #fff);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.roll-card-reroll:hover {
+  background: var(--obr-hover, rgba(255, 255, 255, 0.08));
+  opacity: 1;
+}
+
+.roll-card-reroll svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.roll-card-breakdown {
+  padding: 0.2rem 0.8rem 0.7rem;
+}

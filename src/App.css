@@ -3,7 +3,8 @@
   /* The color of the whole panel: the page, the dice bar and the chips band. */
   --panel-color: #272a38;
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
+  /* Roboto is what Owlbear uses. It is loaded in fonts.ts, and the system font is the fallback. */
+  font-family: Roboto, system-ui, sans-serif;
 }
 
 body {
@@ -141,6 +142,14 @@ body,
   color: #fff;
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+/* Buttons and form controls do not pick up the page font by themselves, so they are told to. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 button:disabled {
@@ -290,41 +299,13 @@ button:disabled {
 
 /* What each die rolled, opened by tapping the headline. */
 .result-breakdown {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
   box-sizing: border-box;
   width: 100%;
   margin: 0.3rem 0 0;
   padding: 0.5rem 0.7rem;
   border-radius: 0.7rem;
   background: #000b;
-  font-size: 0.85rem;
-  list-style: none;
   pointer-events: auto;
-}
-
-.result-breakdown li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.result-die-dot {
-  flex: none;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-}
-
-.result-die-name {
-  flex: 1;
-}
-
-.result-die-symbols {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
 }
 
 /* ---- Roll button ---- */

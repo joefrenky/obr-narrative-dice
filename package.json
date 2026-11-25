@@ -20,6 +20,7 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.0",
     "@owlbear-rodeo/sdk": "^3.1.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",

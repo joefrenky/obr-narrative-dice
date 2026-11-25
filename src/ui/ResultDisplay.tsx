@@ -10,15 +10,10 @@
  * lets presses through to the tray underneath.
  */
 import { useState } from 'react';
-import {
-  describeResult,
-  describeSymbolCount,
-  listFaceSymbols,
-  listResultSymbols,
-} from '../dice/describeResult';
+import { describeResult, describeSymbolCount, listResultSymbols } from '../dice/describeResult';
 import type { RollSummary, SingleDieRoll } from '../dice/dieTypes';
-import { DIE_APPEARANCE } from '../dice3d/dieAppearance';
 import { CloseIcon, EyeClosedIcon, RerollIcon } from './icons';
+import { RollBreakdown } from './RollBreakdown';
 import { SymbolIcon } from './SymbolIcon';
 
 interface ResultDisplayProps {
@@ -102,35 +97,7 @@ export function ResultDisplay({
         )}
       </div>
 
-      {isBreakdownOpen && (
-        <ul className="result-breakdown" aria-label="What each die rolled">
-          {rolls.map((roll, rollNumber) => {
-            const faceSymbols = listFaceSymbols(roll.face);
-            return (
-              <li key={rollNumber}>
-                <span
-                  className="result-die-dot"
-                  style={{ background: DIE_APPEARANCE[roll.dieKind].bodyColor }}
-                />
-                <span className="result-die-name">{DIE_APPEARANCE[roll.dieKind].label}</span>
-                <span className="result-die-symbols">
-                  {faceSymbols.length === 0 ? (
-                    <span className="result-nothing">blank</span>
-                  ) : (
-                    faceSymbols.map(({ symbol, count }) => (
-                      <span key={symbol} title={describeSymbolCount({ symbol, count })}>
-                        {Array.from({ length: count }, (_unused, copy) => (
-                          <SymbolIcon key={copy} symbol={symbol} size={16} />
-                        ))}
-                      </span>
-                    ))
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      {isBreakdownOpen && <RollBreakdown rolls={rolls} className="result-breakdown" />}
     </div>
   );
 }

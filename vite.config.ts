@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => ({
   assetsInclude: ['**/*.glb', '**/*.hdr'],
   build: {
     rollupOptions: {
+      // Three pages: the dice popover, the background page that keeps the roll log, and the log popover.
+      input: { main: 'index.html', background: 'background.html', log: 'log.html' },
       output: {
         assetFileNames: (assetInfo) => {
           const fileName = assetInfo.names[0] ?? '';

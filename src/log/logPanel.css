@@ -1,0 +1,153 @@
+/* The roll log (see LogPanel.tsx). The page behind it is see-through, so only the cards and buttons show. */
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /*
+   * More room on top, because the badge on the round button sticks out above it and the popover
+   * cuts off anything outside it. With the log closed, the popover is this 12px, the 40px
+   * buttons and their 12px of padding underneath: 64px in all, which must not be more than 72px.
+   */
+  /* Nothing on the right, so the cards and buttons reach the edge of the popover. */
+  padding: 12px 0 0 0.4rem;
+}
+
+/*
+ * Room for four small cards. With more older rolls than that the list scrolls, so the log
+ * never takes more than four small cards and the latest roll.
+ */
+.log-older-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  /* The space between the older rolls and the latest roll. */
+  margin-bottom: 0.4rem;
+  max-height: 15.6rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--obr-text, #fff) 35%, transparent) transparent;
+}
+
+/* Cards keep their size while the list scrolls. */
+.log-older-rolls > * {
+  flex: none;
+}
+
+.log-panel > .roll-card + .log-buttons {
+  /* With the log open, the latest roll is this far above the buttons. */
+  margin-top: 18px;
+}
+
+.log-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  /* Room under the buttons, in place of the panel's own bottom padding. */
+  padding: 0 0 12px 8px;
+  background-color: transparent;
+  pointer-events: auto;
+}
+
+/*
+ * The two buttons share the look of Owlbear's own buttons: a frosted, slightly lighter dark
+ * glass with a soft shadow. The round one is as wide as it is tall.
+ */
+.log-toggle-button,
+.log-clear-button {
+  --log-button-hover-background: var(--obr-hover, rgba(255, 255, 255, 0.08));
+  --log-button-overlay: var(--obr-overlay, rgba(255, 255, 255, 0.05));
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  outline: 0;
+  border-radius: 20px;
+  /* Owlbear's paper color, 60% see-through, with a faint lighter layer on top. */
+  background-color: color-mix(in srgb, var(--obr-paper, #1e2231) 60%, transparent);
+  background-image: linear-gradient(var(--log-button-overlay), var(--log-button-overlay));
+  box-shadow:
+    rgba(0, 0, 0, 0.2) 0 2px 1px -1px,
+    rgba(0, 0, 0, 0.14) 0 1px 1px 0,
+    rgba(0, 0, 0, 0.12) 0 1px 3px 0;
+  backdrop-filter: blur(10px);
+  color: var(--obr-text, #fff);
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.log-toggle-button {
+  /* As wide as it is tall, so it is a circle. */
+  width: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Only this one cuts off what sticks out. The round button must not, or its badge would be cut off. */
+.log-clear-button {
+  overflow: hidden;
+}
+
+/* The text and the cross of "Clear all", styled like Owlbear's own buttons. */
+.log-clear-label {
+  margin: 0 4px 0 0;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.03333em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.log-clear-button svg {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  font-size: 1.25rem;
+  transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+/* The hover shade is laid over the glass. */
+.log-toggle-button:hover,
+.log-clear-button:hover {
+  background-image:
+    linear-gradient(var(--log-button-hover-background), var(--log-button-hover-background)),
+    linear-gradient(var(--log-button-overlay), var(--log-button-overlay));
+}
+
+/* The count of new rolls, on the corner of the round button. */
+.log-unseen-badge {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.2rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--obr-primary, #b99dfb);
+  color: var(--obr-primary-contrast, #1d1b24);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}

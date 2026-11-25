@@ -1,0 +1,24 @@
+/*
+ * The log popover has no panel of its own, so the page behind the cards is see-through.
+ * There is deliberately no `color-scheme` here: a page that asks for a different color scheme
+ * than the page around it gets an opaque background from the browser, which would bring the
+ * dark panel back.
+ */
+:root {
+  /* Roboto is what Owlbear uses. It is loaded in fonts.ts, and the system font is the fallback. */
+  font-family: Roboto, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--obr-text, #eee);
+}
+
+/* Buttons and form controls do not pick up the page font by themselves, so they are told to. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

@@ -1,0 +1,17 @@
+// Entry point of the roll log popover: attaches the log to the page.
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '../fonts';
+import { LogApp } from './LogApp';
+import './logPage.css';
+
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('Could not find the #root element in log.html');
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
+    <LogApp />
+  </StrictMode>,
+);

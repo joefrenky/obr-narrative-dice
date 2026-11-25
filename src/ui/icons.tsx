@@ -57,3 +57,25 @@ export function RollArrowIcon() {
     </svg>
   );
 }
+
+/** A chevron pointing up or down: open or close the roll log. */
+export function ChevronIcon({ direction }: { direction: 'up' | 'down' }) {
+  return (
+    <svg {...ICON_PROPS} strokeWidth={2.4}>
+      <path d={direction === 'up' ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
+    </svg>
+  );
+}
+
+/**
+ * A filled cross, drawn like Material Design's "Close" icon (Apache-2.0), so it matches the
+ * icons in Owlbear's own buttons. It takes its size from the CSS around it and is filled with
+ * the text color.
+ */
+export function SolidCloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+    </svg>
+  );
+}

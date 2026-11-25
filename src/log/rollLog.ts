@@ -1,0 +1,48 @@
+/**
+ * The roll log: the rolls everyone in the room has made, newest first.
+ *
+ * It is a small store that lives in the background page (see src/background). The page keeps
+ * running for as long as the room is open, so the log survives the dice popover being closed.
+ * Anything that wants to show the log asks the store, or subscribes to hear about changes.
+ */
+import { addRollToLog } from '../owlbear/rollMessage';
+import type { SharedRoll } from '../owlbear/rollMessage';
+
+interface RollLog {
+  /** The rolls so far, newest first. */
+  getRolls: () => SharedRoll[];
+  /** Adds a roll. A roll that is already in the log is ignored and nobody is told. */
+  addRoll: (roll: SharedRoll) => void;
+  /** Empties the log. Nobody is told if it was already empty. */
+  clear: () => void;
+  /** Calls the listener after every change. Returns a function that stops listening. */
+  subscribe: (listener: () => void) => () => void;
+}
+
+export function createRollLog(): RollLog {
+  let rolls: SharedRoll[] = [];
+  const listeners = new Set<() => void>();
+
+  return {
+    getRolls: () => rolls,
+
+    addRoll(roll) {
+      const rollsWithNewOne = addRollToLog(rolls, roll);
+      // addRollToLog hands back the same list when there was nothing to add.
+      if (rollsWithNewOne === rolls) return;
+      rolls = rollsWithNewOne;
+      listeners.forEach((listener) => listener());
+    },
+
+    clear() {
+      if (rolls.length === 0) return;
+      rolls = [];
+      listeners.forEach((listener) => listener());
+    },
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+}
