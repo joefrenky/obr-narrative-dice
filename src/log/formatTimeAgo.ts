@@ -16,3 +16,20 @@ export function formatTimeAgo(thenInMilliseconds: number, nowInMilliseconds: num
   if (secondsAgo < SECONDS_PER_DAY) return `${Math.floor(secondsAgo / SECONDS_PER_HOUR)}h ago`;
   return `${Math.floor(secondsAgo / SECONDS_PER_DAY)}d ago`;
 }
+
+/**
+ * The exact time of a roll, for the tooltip on a card: just the time for a roll made today,
+ * and the date with it for an older one. For example "14:05:09" or "25 Nov, 21:40:12".
+ * Uses the language and clock style of the person's browser, unless a locale is given.
+ */
+export function formatExactTime(
+  thenInMilliseconds: number,
+  nowInMilliseconds: number,
+  locale?: string,
+): string {
+  const then = new Date(thenInMilliseconds);
+  const isToday = then.toDateString() === new Date(nowInMilliseconds).toDateString();
+  return isToday
+    ? then.toLocaleTimeString(locale)
+    : `${then.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}, ${then.toLocaleTimeString(locale)}`;
+}

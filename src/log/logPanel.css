@@ -13,8 +13,9 @@
 }
 
 /*
- * Room for four small cards. With more older rolls than that the list scrolls, so the log
- * never takes more than four small cards and the latest roll.
+ * Room for exactly four small cards (85px each) and the space between them. With more older
+ * rolls than that the list scrolls, so the log never takes more than four small cards and the
+ * latest roll.
  */
 .log-older-rolls {
   display: flex;
@@ -22,7 +23,10 @@
   gap: 0.4rem;
   /* The space between the older rolls and the latest roll. */
   margin-bottom: 0.4rem;
-  max-height: 15.6rem;
+  max-height: 22.5rem;
+  /* The older rolls are 100px narrower than the latest roll, against the right edge. */
+  width: calc(100% - 100px);
+  align-self: flex-end;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--obr-text, #fff) 35%, transparent) transparent;

@@ -1,6 +1,6 @@
 /**
  * The roll log popover: gets the log from the background page, remembers whether you closed
- * it, and sends your button presses (clear, roll again) to where they are handled.
+ * it, and sends your button presses (clear, load a pool) to where they are handled.
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { useEffect, useRef, useState } from 'react';
@@ -10,7 +10,7 @@ import {
   LOG_OPEN_STORAGE_KEY,
   LOG_POPOVER_ID,
   LOG_SEEN_STORAGE_KEY,
-  ROLL_AGAIN_CHANNEL,
+  LOAD_POOL_CHANNEL,
 } from '../owlbear/pluginId';
 import { useIsGameMaster } from '../owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
@@ -19,13 +19,14 @@ import { LogPanel } from './LogPanel';
 import { countUnseenRolls } from './unseenRolls';
 import { useFitPopoverToContent } from './useFitPopoverToContent';
 import { useRollLog } from './useRollLog';
+import { useRollSound } from './useRollSound';
 import { useStoredValue } from './useStoredValue';
 
 /** How often the "5m ago" wording is brought up to date, in milliseconds. */
 const CLOCK_UPDATE_MILLISECONDS = 30_000;
 
 export function LogApp() {
-  const { isInOwlbear } = useOwlbearPlayer();
+  const { isInOwlbear, player } = useOwlbearPlayer();
   // The colors follow Owlbear's theme.
   useOwlbearTheme(isInOwlbear);
   const isGameMaster = useIsGameMaster(isInOwlbear);
@@ -37,6 +38,7 @@ export function LogApp() {
     LOG_SEEN_STORAGE_KEY,
     null,
   );
+  useRollSound(rolls, isOpen, player.playerId);
   const unseenCount = isOpen ? 0 : countUnseenRolls(rolls, lastSeenRollId);
 
   // The current time, brought up to date now and then so "just now" turns into "1m ago".
@@ -61,9 +63,9 @@ export function LogApp() {
     void OBR.broadcast.sendMessage(LOG_CLEAR_CHANNEL, null, { destination: 'ALL' });
   }
 
-  /** Asks the dice popover (on this player's side only) to roll the pool again. */
-  function rollAgain(pool: DicePool) {
-    void OBR.broadcast.sendMessage(ROLL_AGAIN_CHANNEL, pool, { destination: 'LOCAL' });
+  /** Asks the dice popover (on this player's side only) to load the pool in the tray. */
+  function loadPool(pool: DicePool) {
+    void OBR.broadcast.sendMessage(LOAD_POOL_CHANNEL, pool, { destination: 'LOCAL' });
   }
 
   return (
@@ -76,7 +78,7 @@ export function LogApp() {
         canClear={isGameMaster}
         onToggleOpen={toggleOpen}
         onClear={clearLog}
-        onRollAgain={rollAgain}
+        onLoadPool={loadPool}
       />
     </div>
   );

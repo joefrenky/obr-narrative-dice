@@ -10,15 +10,12 @@ import { Color } from 'three';
 import type { Mesh, MeshPhysicalMaterial } from 'three';
 import type { DieHighlight } from '../dice/describeResult';
 import type { DieKind } from '../dice/dieTypes';
-import { DIE_APPEARANCE } from './dieAppearance';
+import { DIE_APPEARANCE, HIGHLIGHT_GLOW_COLORS } from './dieAppearance';
 import { DIE_SHAPE_MODELS, MODEL_SCALE, SHAPE_OF_DIE_KIND } from './dieModels';
 import { createSymbolPlates } from './symbolPlates';
 
 /** How much darker a blank die gets when it fades back. 0 is no change and 1 is black. */
 const BLANK_DIE_DARKNESS = 0.55;
-
-/** The glow of a triumph die and a despair die. */
-const HIGHLIGHT_GLOW_COLORS = { triumph: '#ffd34d', despair: '#ff4a3d' } as const;
 
 /** How bright the glow is, and how much it pulses (the brightness goes between these two ends). */
 const GLOW_BRIGHTNESS = 0.45;

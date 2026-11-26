@@ -71,6 +71,31 @@ export function listFaceSymbols(face: DieFace): SymbolCount[] {
   );
 }
 
+/** One piece of the result line, such as "1 Failure". */
+export interface ResultTextPart {
+  text: string;
+  /** True for the successes or failures, which the page colors green or red. */
+  isOutcome: boolean;
+}
+
+/**
+ * The symbols left after cancelling as pieces of a short line, such as "1 Failure" and
+ * "3 Advantages". The successes or failures always come first, even when they cancelled out
+ * ("0 Successes"), so the line always says how the roll went. The other symbols follow.
+ */
+export function listResultTextParts(summary: RollSummary): ResultTextPart[] {
+  const symbolCounts = listResultSymbols(summary);
+  const hasOutcomeSymbol =
+    symbolCounts[0]?.symbol === 'success' || symbolCounts[0]?.symbol === 'failure';
+  if (!hasOutcomeSymbol) symbolCounts.unshift({ symbol: 'success', count: 0 });
+
+  return symbolCounts.map((symbolCount, partNumber) => ({
+    // Start the word with a capital letter after its number: "1 Failure".
+    text: describeSymbolCount(symbolCount).replace(/ ./, (match) => match.toUpperCase()),
+    isOutcome: partNumber === 0,
+  }));
+}
+
 /**
  * Says if a face deserves to be pointed out in the tray: blank faces fade back,
  * and triumph and despair faces glow. Other faces return null.

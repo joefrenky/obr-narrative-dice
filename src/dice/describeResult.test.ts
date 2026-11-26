@@ -4,6 +4,7 @@ import {
   classifyDieFace,
   describeResult,
   describeSymbolCount,
+  listResultTextParts,
   listFaceSymbols,
   listResultSymbols,
 } from './describeResult';
@@ -105,5 +106,23 @@ describe('describeResult', () => {
 
   it('says so when everything cancelled out', () => {
     expect(describeResult(makeSummary({}))).toBe('Failure. Everything cancelled out.');
+  });
+});
+
+describe('listResultTextParts', () => {
+  it('lists what is left with capital letters, the failures first', () => {
+    const summary = makeSummary({ netSuccessCount: -1, netAdvantageCount: 3 });
+    expect(listResultTextParts(summary)).toEqual([
+      { text: '1 Failure', isOutcome: true },
+      { text: '3 Advantages', isOutcome: false },
+    ]);
+  });
+
+  it('still counts the successes when they cancelled out', () => {
+    const summary = makeSummary({ netAdvantageCount: -2 });
+    expect(listResultTextParts(summary)).toEqual([
+      { text: '0 Successes', isOutcome: true },
+      { text: '2 Threats', isOutcome: false },
+    ]);
   });
 });

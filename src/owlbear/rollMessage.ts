@@ -32,6 +32,10 @@ export interface SharedRoll {
   playerColor: string;
   rolls: SingleDieRoll[];
   summary: RollSummary;
+  /** True when the roller is a GM. The background page works this out, the sender cannot claim it. */
+  isFromGameMaster: boolean;
+  /** True for a GM's hidden roll, which only shows in that GM's own log. */
+  isGameMasterOnly: boolean;
 }
 
 /** Who rolled. */
@@ -117,6 +121,10 @@ export function readRollMessage(received: unknown): SharedRoll | null {
     playerColor: isHexColor(playerColor) ? playerColor : FALLBACK_PLAYER_COLOR,
     rolls,
     summary: summarizeRoll(rolls),
+    // The roller's role is not something a message can be trusted to say. The page that
+    // receives the message looks it up and fills these in.
+    isFromGameMaster: false,
+    isGameMasterOnly: false,
   };
 }
 

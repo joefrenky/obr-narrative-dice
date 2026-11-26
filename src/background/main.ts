@@ -11,19 +11,21 @@ import { createRollLog } from '../log/rollLog';
 import { readDicePool } from '../dice/readDicePool';
 import type { DicePool } from '../dice/dieTypes';
 import {
+  GM_ONLY_ROLL_CHANNEL,
   LOG_CLEAR_CHANNEL,
   LOG_POPOVER_ID,
   LOG_REQUEST_CHANNEL,
   LOG_STATE_CHANNEL,
-  ROLL_AGAIN_CHANNEL,
+  LOAD_POOL_CHANNEL,
   ROLL_CHANNEL,
-  ROLL_POOL_CHANNEL,
-  ROLL_POOL_REQUEST_CHANNEL,
+  POOL_TO_LOAD_CHANNEL,
+  POOL_TO_LOAD_REQUEST_CHANNEL,
 } from '../owlbear/pluginId';
 import { readRollMessage } from '../owlbear/rollMessage';
+import type { SharedRoll } from '../owlbear/rollMessage';
 
 /** The log popover is this wide (in pixels) and sits in the bottom right corner of the map. */
-const LOG_POPOVER_WIDTH = 340;
+const LOG_POPOVER_WIDTH = 380;
 const LOG_POPOVER_RIGHT_MARGIN = 16;
 /**
  * How far the log's bottom edge is above the bottom of the window. This includes the 12px of
@@ -40,7 +42,7 @@ const LOG_POPOVER_STARTING_HEIGHT = 120;
 
 const rollLog = createRollLog();
 
-/** A pool somebody asked to roll again, waiting for the dice popover to open. */
+/** A pool somebody asked to load into the tray, waiting for the dice popover to open. */
 let waitingPool: DicePool | null = null;
 
 /** True once the log popover has been opened (or is being opened), so it is only opened once. */
@@ -104,7 +106,7 @@ async function closeLogPopover() {
 /** Hands the waiting pool to the dice popover, if there is one waiting. */
 function deliverWaitingPool() {
   if (!waitingPool) return;
-  void OBR.broadcast.sendMessage(ROLL_POOL_CHANNEL, waitingPool, { destination: 'LOCAL' });
+  void OBR.broadcast.sendMessage(POOL_TO_LOAD_CHANNEL, waitingPool, { destination: 'LOCAL' });
   waitingPool = null;
 }
 
@@ -123,6 +125,22 @@ async function isSentByGameMaster(senderConnectionId: string): Promise<boolean> 
   );
 }
 
+/**
+ * Adds a roll that came in to the log and brings the log up if it is not showing.
+ * The roller's role is looked up here, from the connection Owlbear says the message came from.
+ */
+async function addReceivedRoll(
+  roll: SharedRoll,
+  senderConnectionId: string,
+  isGameMasterOnly: boolean,
+) {
+  const isFromGameMaster = await isSentByGameMaster(senderConnectionId).catch(() => false);
+  // Only a GM has hidden rolls to show, so anyone else sending one is ignored.
+  if (isGameMasterOnly && !isFromGameMaster) return;
+  rollLog.addRoll({ ...roll, isFromGameMaster, isGameMasterOnly });
+  void openLogPopoverOnce();
+}
+
 OBR.onReady(() => {
   // Shows in the browser console, so you can tell that Owlbear started this page.
   console.info('[Narrative Dice] The background page is ready.');
@@ -130,10 +148,13 @@ OBR.onReady(() => {
   // Rolls from everyone, this player included ("ALL" in the sender includes the sender).
   OBR.broadcast.onMessage(ROLL_CHANNEL, (event) => {
     const receivedRoll = readRollMessage(event.data);
-    if (!receivedRoll) return;
-    rollLog.addRoll(receivedRoll);
-    // A new roll brings the log up if it is not showing.
-    void openLogPopoverOnce();
+    if (receivedRoll) void addReceivedRoll(receivedRoll, event.connectionId, false);
+  });
+
+  // A GM's hidden roll. It is sent to the GM's own pages only, so only that GM's log gets it.
+  OBR.broadcast.onMessage(GM_ONLY_ROLL_CHANNEL, (event) => {
+    const receivedRoll = readRollMessage(event.data);
+    if (receivedRoll) void addReceivedRoll(receivedRoll, event.connectionId, true);
   });
 
   // A page that opens later asks for the log, since it missed the earlier updates.
@@ -148,8 +169,8 @@ OBR.onReady(() => {
     });
   });
 
-  // "Roll again" on a log card. The dice popover rolls it, and is opened first if it is closed.
-  OBR.broadcast.onMessage(ROLL_AGAIN_CHANNEL, (event) => {
+  // The reroll button on a log card. The dice popover loads the pool (it does not throw it), and is opened first if it is closed.
+  OBR.broadcast.onMessage(LOAD_POOL_CHANNEL, (event) => {
     const pool = readDicePool(event.data);
     if (!pool) return;
     waitingPool = pool;
@@ -159,7 +180,7 @@ OBR.onReady(() => {
       else void OBR.action.open();
     });
   });
-  OBR.broadcast.onMessage(ROLL_POOL_REQUEST_CHANNEL, deliverWaitingPool);
+  OBR.broadcast.onMessage(POOL_TO_LOAD_REQUEST_CHANNEL, deliverWaitingPool);
 
   // Every change goes out to the pages showing the log.
   rollLog.subscribe(publishLog);

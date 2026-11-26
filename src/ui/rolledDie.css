@@ -1,0 +1,46 @@
+/* A small rolled die: the shape fills the box and the symbols sit in the middle of it (see RolledDie.tsx). */
+.rolled-die {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.rolled-die > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rolled-die-symbols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A triumph or despair die glows softly, pulsing slowly, in gold or red. */
+.rolled-die-glowing > svg {
+  animation: rolled-die-pulse 2.1s ease-in-out infinite;
+}
+
+@keyframes rolled-die-pulse {
+  from {
+    filter: drop-shadow(0 0 2px var(--rolled-die-glow));
+  }
+  to {
+    filter: drop-shadow(0 0 6px var(--rolled-die-glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolled-die-glowing > svg {
+    animation: none;
+    filter: drop-shadow(0 0 4px var(--rolled-die-glow));
+  }
+}
+
+/* A blank die in a small card, where its face is not drawn. */
+.rolled-die-dimmed {
+  opacity: 0.45;
+}

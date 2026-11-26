@@ -5,9 +5,13 @@
  * When the log is closed only the buttons are left, and a badge on the round button counts
  * the rolls made since you closed it. Nothing is drawn when there are no rolls.
  *
+ * While the log is open, a new roll slides up into place and glows briefly, and the roll it
+ * pushes up into the list slides up with it. Rolls that come in while the log is closed, and
+ * the rolls already there when the page loads, appear without animation.
+ *
  * This only draws. LogApp decides what is in it and what the buttons do.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DicePool } from '../dice/dieTypes';
 import type { SharedRoll } from '../owlbear/rollMessage';
 import { ChevronIcon, SolidCloseIcon } from '../ui/icons';
@@ -26,7 +30,7 @@ interface LogPanelProps {
   canClear: boolean;
   onToggleOpen: () => void;
   onClear: () => void;
-  onRollAgain: (pool: DicePool) => void;
+  onLoadPool: (pool: DicePool) => void;
 }
 
 export function LogPanel({
@@ -37,9 +41,25 @@ export function LogPanel({
   canClear,
   onToggleOpen,
   onClear,
-  onRollAgain,
+  onLoadPool,
 }: LogPanelProps) {
   const [latestRoll, ...olderRolls] = rolls;
+  const latestRollId = latestRoll?.rollId;
+
+  // Which cards should play their entrance. This is worked out while drawing (not in an effect)
+  // by noticing that the latest roll is not the one we saw last time.
+  const [seenLatestRollId, setSeenLatestRollId] = useState(latestRollId);
+  const [entrance, setEntrance] = useState<{ newRollId: string; pushedRollId?: string } | null>(
+    null,
+  );
+  if (latestRollId !== seenLatestRollId) {
+    setSeenLatestRollId(latestRollId);
+    setEntrance(
+      isOpen && latestRollId !== undefined
+        ? { newRollId: latestRollId, pushedRollId: seenLatestRollId }
+        : null,
+    );
+  }
   const olderRollsList = useRef<HTMLDivElement>(null);
 
   // The list starts at its bottom, next to the latest roll, and stays there as rolls come in.
@@ -63,12 +83,20 @@ export function LogPanel({
                   roll={roll}
                   now={now}
                   isLarge={false}
-                  onRollAgain={onRollAgain}
+                  entrance={roll.rollId === entrance?.pushedRollId ? 'pushed' : undefined}
+                  onLoadPool={onLoadPool}
                 />
               ))}
             </div>
           )}
-          <RollCard roll={latestRoll} now={now} isLarge onRollAgain={onRollAgain} />
+          <RollCard
+            roll={latestRoll}
+            now={now}
+            isLarge
+            entrance={latestRollId === entrance?.newRollId ? 'new' : undefined}
+            onEntranceEnd={() => setEntrance(null)}
+            onLoadPool={onLoadPool}
+          />
         </>
       )}
 

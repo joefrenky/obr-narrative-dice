@@ -5,13 +5,15 @@
  * It runs inside Owlbear Rodeo as the extension popover (finished rolls are shared with
  * the room), and also on its own in a browser, which makes it easy to try out.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { classifyDieFace } from './dice/describeResult';
 import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
 import type { DicePool, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
 import { summarizeRoll } from './dice/summarizeRoll';
 import { prepareDiceSounds, setDiceSoundOn } from './audio/diceSounds';
+import { useStoredValue } from './log/useStoredValue';
+import { SOUND_ON_STORAGE_KEY } from './owlbear/pluginId';
 import { createDiceThrow } from './dice3d/diceThrow';
 import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { DiceTray } from './dice3d/DiceTray';
@@ -22,8 +24,9 @@ import { RollArrowIcon } from './ui/icons';
 import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
+import { useIsGameMaster } from './owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
-import { useRollPoolRequests } from './owlbear/useRollPoolRequests';
+import { usePoolToLoad } from './owlbear/usePoolToLoad';
 import { useShareRoll } from './owlbear/useShareRoll';
 import './App.css';
 
@@ -42,20 +45,24 @@ export function App() {
   const [dieHighlights, setDieHighlights] = useState<Record<string, DieHighlight>>({});
   // Hidden rolls are only shown to you and are not sent to the other players.
   const [isRollHidden, setIsRollHidden] = useState(false);
-  const [isSoundOn, setIsSoundOn] = useState(true);
+  // The sound setting is saved, so it stays after the popover closes and the roll log can follow it.
+  const [isSoundOn, setIsSoundOn] = useStoredValue(SOUND_ON_STORAGE_KEY, true);
+  // The sound code keeps its own copy of the setting, which has to follow this one.
+  useEffect(() => setDiceSoundOn(isSoundOn), [isSoundOn]);
   // Who you are in Owlbear, and sending your finished rolls to everyone in the room.
   const { isInOwlbear, player } = useOwlbearPlayer();
   const shareRoll = useShareRoll(isInOwlbear);
+  const isGameMaster = useIsGameMaster(isInOwlbear);
 
   // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
   useFitWindowToHeight(isInOwlbear);
 
-  // A "roll again" from the roll log: put that pool in the tray and throw it.
-  useRollPoolRequests(isInOwlbear, (requestedPool) => {
+  // The reroll button on a log card: put that pool in the tray without throwing it, so it can
+  // still be changed. A throw in progress is left alone.
+  usePoolToLoad(isInOwlbear, (requestedPool) => {
     if (isRolling) return;
     setPool(requestedPool);
     clearTray();
-    rollPoolInTray(1, requestedPool);
   });
 
   const isPreviewing = thrownDice.length === 0;
@@ -87,9 +94,7 @@ export function App() {
 
   /** Turns the dice sounds on or off. */
   function toggleSound() {
-    const turnOn = !isSoundOn;
-    setIsSoundOn(turnOn);
-    setDiceSoundOn(turnOn);
+    setIsSoundOn(!isSoundOn);
   }
 
   /** Empties the pool and the tray. */
@@ -133,8 +138,9 @@ export function App() {
     });
     setDieHighlights(highlights);
     setIsRolling(false);
-    // Hidden rolls are never sent, so only you see them.
-    if (!isRollHidden) shareRoll(player, settledRolls);
+    // A hidden roll is not sent to the other players. A GM's still shows in the GM's own log.
+    if (!isRollHidden) shareRoll(player, settledRolls, 'everyone');
+    else if (isGameMaster) shareRoll(player, settledRolls, 'gm-only');
   }
 
   return (

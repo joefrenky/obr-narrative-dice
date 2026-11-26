@@ -31,6 +31,17 @@ describe('createRollMessage and readRollMessage', () => {
     expect(received?.summary.netSuccessCount).toBeTypeOf('number');
   });
 
+  it('does not believe a message that says its sender is a GM', () => {
+    const message = createRollMessage(PLAYER, [rollAbilityDie(0)]);
+    const received = readRollMessage({
+      ...message,
+      isFromGameMaster: true,
+      isGameMasterOnly: true,
+    });
+    expect(received?.isFromGameMaster).toBe(false);
+    expect(received?.isGameMasterOnly).toBe(false);
+  });
+
   it('gives every roll a different id', () => {
     const first = createRollMessage(PLAYER, [rollAbilityDie(0)]);
     const second = createRollMessage(PLAYER, [rollAbilityDie(0)]);

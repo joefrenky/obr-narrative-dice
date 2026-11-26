@@ -32,3 +32,6 @@ export const DIE_APPEARANCE: Record<DieKind, DieAppearance> = {
   },
   challenge: { label: 'Challenge', bodyColor: '#c3312c', symbolColor: '#ffffff' },
 };
+
+/** The glow of a triumph die and a despair die, in the tray and on the roll log's cards. */
+export const HIGHLIGHT_GLOW_COLORS = { triumph: '#ffd34d', despair: '#ff4a3d' } as const;

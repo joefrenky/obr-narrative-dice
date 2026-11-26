@@ -213,6 +213,28 @@ export function playImpactSound(surface: SoundSurface, impactSpeed: number) {
   source.start(now, Math.random() * (NOISE_SECONDS - recipe.fadeSeconds), recipe.fadeSeconds);
 }
 
+/** How hard the two clicks of the roll notification sound are, which sets how quiet they are. */
+const NOTIFICATION_IMPACT_SPEED = 0.7;
+/** The time between the two clicks of the roll notification sound, in milliseconds. */
+const NOTIFICATION_CLICK_GAP_MILLISECONDS = 110;
+
+/**
+ * A quiet cue that another player rolled: two light dice clicks. The roll log page has no
+ * Roll button to tap, so this asks the browser to allow sound itself. If the browser says no,
+ * nothing plays, which is fine.
+ */
+export async function playRollNotificationSound() {
+  if (!isSoundOn || typeof AudioContext === 'undefined') return;
+  prepareDiceSounds();
+  await audioContext?.resume().catch(() => undefined);
+
+  playImpactSound('dice', NOTIFICATION_IMPACT_SPEED);
+  window.setTimeout(
+    () => playImpactSound('dice', NOTIFICATION_IMPACT_SPEED),
+    NOTIFICATION_CLICK_GAP_MILLISECONDS,
+  );
+}
+
 /** A shake sound that is playing right now. */
 interface RunningShakeSound {
   /** Makes the shake faster and louder as the throw charges. Charge goes from 0 to 1. */

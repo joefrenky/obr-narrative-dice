@@ -6,7 +6,7 @@
 import { useCallback, useState } from 'react';
 
 /** Reads and decodes a saved value. The caller is trusted to ask for the type it saved. */
-function readStoredValue<Value>(storageKey: string, startingValue: Value): Value {
+export function readStoredValue<Value>(storageKey: string, startingValue: Value): Value {
   try {
     const savedText = window.localStorage.getItem(storageKey);
     return savedText === null ? startingValue : (JSON.parse(savedText) as Value);
