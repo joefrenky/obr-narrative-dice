@@ -7,16 +7,18 @@
  * (the ones that show the log) what is in it.
  */
 import OBR from '@owlbear-rodeo/sdk';
+import { readLocalLog, writeLocalLog } from '../log/localLog';
 import { createRollLog } from '../log/rollLog';
 import { readPoolToLoad } from '../dice/readPoolToLoad';
 import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
-  GM_ONLY_ROLL_CHANNEL,
   LOG_CLEAR_CHANNEL,
+  LOG_CLEARED_AT_METADATA_KEY,
   LOG_POPOVER_ID,
   LOG_REQUEST_CHANNEL,
   LOG_STATE_CHANNEL,
   LOAD_POOL_CHANNEL,
+  PRIVATE_ROLL_CHANNEL,
   ROLL_CHANNEL,
   POOL_TO_LOAD_CHANNEL,
   POOL_TO_LOAD_REQUEST_CHANNEL,
@@ -58,8 +60,8 @@ function publishLog() {
  * edge is fixed to that corner, so when the log grows taller it grows upwards.
  * Anything that goes wrong is written to the browser console, since this page has no screen.
  */
-async function openLogPopoverOnce() {
-  if (hasOpenedLogPopover) return;
+async function openLogPopoverOnce(): Promise<boolean> {
+  if (hasOpenedLogPopover) return true;
   hasOpenedLogPopover = true;
 
   try {
@@ -83,10 +85,41 @@ async function openLogPopoverOnce() {
       disableClickAway: true,
       marginThreshold: 0,
     });
+    return true;
   } catch (error) {
     // Let the next roll try again.
     hasOpenedLogPopover = false;
     console.error('[Narrative Dice] Could not open the roll log popover:', error);
+    return false;
+  }
+}
+
+/** How many times, and how far apart, opening the log is tried when the page has just loaded. */
+const STARTUP_OPEN_ATTEMPTS = 5;
+const STARTUP_OPEN_RETRY_MILLISECONDS = 1000;
+
+/**
+ * Brings the log back on screen after a reload. Right after the page loads, Owlbear may not
+ * be ready to show a popover yet, so this waits for the scene and tries again a few times.
+ */
+async function openLogPopoverAfterStartup() {
+  try {
+    if (!(await OBR.scene.isReady())) {
+      await new Promise<void>((resolve) => {
+        const stopListening = OBR.scene.onReadyChange((isReady) => {
+          if (!isReady) return;
+          stopListening();
+          resolve();
+        });
+      });
+    }
+  } catch (error) {
+    console.error('[Narrative Dice] Could not wait for the scene:', error);
+  }
+
+  for (let attempt = 1; attempt <= STARTUP_OPEN_ATTEMPTS; attempt++) {
+    if (await openLogPopoverOnce()) return;
+    await new Promise((resolve) => window.setTimeout(resolve, STARTUP_OPEN_RETRY_MILLISECONDS));
   }
 }
 
@@ -129,21 +162,35 @@ async function isSentByGameMaster(senderConnectionId: string): Promise<boolean> 
  * Adds a roll that came in to the log and brings the log up if it is not showing.
  * The roller's role is looked up here, from the connection Owlbear says the message came from.
  */
-async function addReceivedRoll(
-  roll: SharedRoll,
-  senderConnectionId: string,
-  isGameMasterOnly: boolean,
-) {
+async function addReceivedRoll(roll: SharedRoll, senderConnectionId: string, isPrivate: boolean) {
   const isFromGameMaster = await isSentByGameMaster(senderConnectionId).catch(() => false);
-  // Only a GM has hidden rolls to show, so anyone else sending one is ignored.
-  if (isGameMasterOnly && !isFromGameMaster) return;
-  rollLog.addRoll({ ...roll, isFromGameMaster, isGameMasterOnly });
+  rollLog.addRoll({ ...roll, isFromGameMaster, isPrivate });
   void openLogPopoverOnce();
+}
+
+/** True when the connection that sent a message is this page's own. */
+async function isOwnConnection(senderConnectionId: string): Promise<boolean> {
+  return senderConnectionId === (await OBR.player.getConnectionId());
+}
+
+/**
+ * Hides the rolls from before the time the GM last cleared the log, if there is one. This is
+ * what makes Clear all reach a player who was not online when it happened.
+ */
+function applyClearedAt(roomMetadata: Record<string, unknown>) {
+  const clearedAt = roomMetadata[LOG_CLEARED_AT_METADATA_KEY];
+  if (typeof clearedAt === 'number' && Number.isFinite(clearedAt)) rollLog.clearBefore(clearedAt);
 }
 
 OBR.onReady(() => {
   // Shows in the browser console, so you can tell that Owlbear started this page.
   console.info('[Narrative Dice] The background page is ready.');
+
+  // This browser's own copy of the log comes first, then every change is saved back to it.
+  const roomId = OBR.room.id;
+  rollLog.load(readLocalLog(roomId, Date.now()));
+  console.info(`[Narrative Dice] Loaded ${rollLog.getRolls().length} saved rolls for this room.`);
+  rollLog.subscribe(() => writeLocalLog(roomId, rollLog.getRolls()));
 
   // Rolls from everyone, this player included ("ALL" in the sender includes the sender).
   OBR.broadcast.onMessage(ROLL_CHANNEL, (event) => {
@@ -151,23 +198,47 @@ OBR.onReady(() => {
     if (receivedRoll) void addReceivedRoll(receivedRoll, event.connectionId, false);
   });
 
-  // A GM's hidden roll. It is sent to the GM's own pages only, so only that GM's log gets it.
-  OBR.broadcast.onMessage(GM_ONLY_ROLL_CHANNEL, (event) => {
+  // A private roll. It is sent to the roller's own pages only. If it somehow came from
+  // someone else it is ignored, so nobody can put a private roll in another person's log.
+  OBR.broadcast.onMessage(PRIVATE_ROLL_CHANNEL, (event) => {
     const receivedRoll = readRollMessage(event.data);
-    if (receivedRoll) void addReceivedRoll(receivedRoll, event.connectionId, true);
+    if (!receivedRoll) return;
+    void isOwnConnection(event.connectionId).then((isOwn) => {
+      if (isOwn) void addReceivedRoll(receivedRoll, event.connectionId, true);
+    });
   });
 
   // A page that opens later asks for the log, since it missed the earlier updates.
   OBR.broadcast.onMessage(LOG_REQUEST_CHANNEL, publishLog);
 
-  // Only a GM can empty the log, and it is emptied for everyone.
+  // Only a GM can empty the log, and it is emptied for everyone who is online. The GM's own page
+  // also writes the time in the room, so everyone who is offline now clears it when they return.
   OBR.broadcast.onMessage(LOG_CLEAR_CHANNEL, (event) => {
-    void isSentByGameMaster(event.connectionId).then((isGameMaster) => {
+    void isSentByGameMaster(event.connectionId).then(async (isGameMaster) => {
       if (!isGameMaster) return;
       rollLog.clear();
       void closeLogPopover();
+      if (!(await isOwnConnection(event.connectionId))) return;
+      try {
+        await OBR.room.setMetadata({ [LOG_CLEARED_AT_METADATA_KEY]: Date.now() });
+      } catch (error) {
+        console.error('[Narrative Dice] Could not save the time the log was cleared:', error);
+      }
     });
   });
+
+  // Rolls from before the last clear are hidden, now and whenever the GM clears again. Once that
+  // is done, a log that still has rolls comes back on screen after a reload.
+  void OBR.room
+    .getMetadata()
+    .then(applyClearedAt)
+    .catch((error: unknown) => {
+      console.error('[Narrative Dice] Could not read when the log was last cleared:', error);
+    })
+    .then(() => {
+      if (rollLog.getRolls().length > 0) void openLogPopoverAfterStartup();
+    });
+  OBR.room.onMetadataChange(applyClearedAt);
 
   // The reroll button on a log card. The dice popover loads the pool (it does not throw it), and is opened first if it is closed.
   OBR.broadcast.onMessage(LOAD_POOL_CHANNEL, (event) => {

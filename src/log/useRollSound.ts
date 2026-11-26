@@ -7,7 +7,7 @@ import { playRollNotificationSound } from '../audio/diceSounds';
 import { SOUND_ON_STORAGE_KEY } from '../owlbear/pluginId';
 import type { SharedRoll } from '../owlbear/rollMessage';
 import { shouldPlayRollSound } from './rollSound';
-import { readStoredValue } from './useStoredValue';
+import { readStoredValue } from '../storage/useStoredValue';
 
 /**
  * @param rolls The log, newest first.

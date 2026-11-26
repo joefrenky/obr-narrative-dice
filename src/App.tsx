@@ -6,18 +6,18 @@
  * the room), and also on its own in a browser, which makes it easy to try out.
  */
 import { useEffect, useState } from 'react';
-import { classifyDieFace } from './dice/describeResult';
 import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
 import type { DicePool, DieFace, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
 import { changeFixedSymbol, createNoFixedSymbols } from './dice/fixedSymbols';
 import { summarizeRoll } from './dice/summarizeRoll';
 import { prepareDiceSounds, setDiceSoundOn } from './audio/diceSounds';
-import { useStoredValue } from './log/useStoredValue';
+import { useStoredValue } from './storage/useStoredValue';
 import { SOUND_ON_STORAGE_KEY } from './owlbear/pluginId';
 import { createDiceThrow } from './dice3d/diceThrow';
 import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { DiceTray } from './dice3d/DiceTray';
+import { findDieHighlights } from './dice3d/findDieHighlights';
 import { useChargeToThrow } from './dice3d/useChargeToThrow';
 import { DiceBar } from './ui/DiceBar';
 import { FixedSymbolsBar } from './ui/FixedSymbolsBar';
@@ -26,7 +26,6 @@ import { RollArrowIcon } from './ui/icons';
 import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
-import { useIsGameMaster } from './owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
 import { usePoolToLoad } from './owlbear/usePoolToLoad';
 import { useShareRoll } from './owlbear/useShareRoll';
@@ -38,31 +37,33 @@ const STARTING_POOL: DicePool = { ...createEmptyPool(), ability: 2, difficulty: 
 export function App() {
   // The dice you picked.
   const [pool, setPool] = useState<DicePool>(STARTING_POOL);
-  // Symbols added by hand (such as an automatic advantage). They are for one roll: they stay for a reroll and go when you change the setup after a roll or clear the pool.
+  // Symbols added by hand (such as an automatic advantage). They are for one roll: they stay
+  // for a reroll and go when you change the setup after a roll or clear the pool.
   const [fixedSymbols, setFixedSymbols] = useState<DieFace>(createNoFixedSymbols);
   const [thrownDice, setThrownDice] = useState<ThrownDieSpec[]>([]);
   const [throwNumber, setThrowNumber] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
   const [rolls, setRolls] = useState<SingleDieRoll[]>([]);
   const [summary, setSummary] = useState<RollSummary | null>(null);
-  // Which settled dice stand out in the tray (blank ones fade, triumph and despair glow), by die id.
+  // Which settled dice stand out in the tray (blank ones fade, triumph and despair glow), by
+  // die id.
   const [dieHighlights, setDieHighlights] = useState<Record<string, DieHighlight>>({});
-  // Hidden rolls are only shown to you and are not sent to the other players.
-  const [isRollHidden, setIsRollHidden] = useState(false);
-  // The sound setting is saved, so it stays after the popover closes and the roll log can follow it.
+  // Private rolls are only shown to you and are not sent to the other players.
+  const [isRollPrivate, setIsRollPrivate] = useState(false);
+  // The sound setting is saved, so it stays after the popover closes and the roll log can
+  // follow it.
   const [isSoundOn, setIsSoundOn] = useStoredValue(SOUND_ON_STORAGE_KEY, true);
   // The sound code keeps its own copy of the setting, which has to follow this one.
   useEffect(() => setDiceSoundOn(isSoundOn), [isSoundOn]);
   // Who you are in Owlbear, and sending your finished rolls to everyone in the room.
   const { isInOwlbear, player } = useOwlbearPlayer();
   const shareRoll = useShareRoll(isInOwlbear);
-  const isGameMaster = useIsGameMaster(isInOwlbear);
 
   // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
   useFitWindowToHeight(isInOwlbear);
 
-  // The reroll button on a log card: put that pool, and the symbols added to it, in the tray without throwing it, so it can
-  // still be changed. A throw in progress is left alone.
+  // The reroll button on a log card: put that pool, and the symbols added to it, in the tray
+  // without throwing it, so it can still be changed. A throw in progress is left alone.
   usePoolToLoad(isInOwlbear, ({ pool: requestedPool, fixedSymbols: requestedSymbols }) => {
     if (isRolling) return;
     setPool(requestedPool);
@@ -92,9 +93,9 @@ export function App() {
   }
 
   /** Hides or shows your next roll. Changing it clears the tray, like picking different dice does. */
-  function toggleRollHidden() {
+  function toggleRollPrivate() {
     clearTray();
-    setIsRollHidden((wasHidden) => !wasHidden);
+    setIsRollPrivate((wasPrivate) => !wasPrivate);
   }
 
   /** Turns the dice sounds on or off. */
@@ -151,18 +152,10 @@ export function App() {
   function showResult(settledRolls: SingleDieRoll[]) {
     setRolls(settledRolls);
     setSummary(summarizeRoll(settledRolls, fixedSymbols));
-    // The results come back in the same order the dice were thrown.
-    const highlights: Record<string, DieHighlight> = {};
-    settledRolls.forEach((roll, rollNumber) => {
-      const thrownDie = thrownDice[rollNumber];
-      const highlight = classifyDieFace(roll.face);
-      if (thrownDie && highlight) highlights[thrownDie.id] = highlight;
-    });
-    setDieHighlights(highlights);
+    setDieHighlights(findDieHighlights(settledRolls, thrownDice));
     setIsRolling(false);
-    // A hidden roll is not sent to the other players. A GM's still shows in the GM's own log.
-    if (!isRollHidden) shareRoll(player, settledRolls, fixedSymbols, 'everyone');
-    else if (isGameMaster) shareRoll(player, settledRolls, fixedSymbols, 'gm-only');
+    // A private roll goes only to your own log. Everyone else never receives it.
+    shareRoll(player, settledRolls, fixedSymbols, isRollPrivate ? 'private' : 'everyone');
   }
 
   return (
@@ -180,10 +173,10 @@ export function App() {
             onChange={changeFixedSymbolCount}
           />
           <SidebarToggles
-            isRollHidden={isRollHidden}
+            isRollPrivate={isRollPrivate}
             isSoundOn={isSoundOn}
             disabled={isRolling}
-            onToggleRollHidden={toggleRollHidden}
+            onToggleRollPrivate={toggleRollPrivate}
             onToggleSound={toggleSound}
           />
         </DiceBar>
@@ -266,7 +259,7 @@ export function App() {
                 summary={summary}
                 rolls={rolls}
                 fixedSymbols={fixedSymbols}
-                isHidden={isRollHidden}
+                isPrivate={isRollPrivate}
                 onRollAgain={() => rollPoolInTray(1)}
                 onClose={clearEverything}
               />

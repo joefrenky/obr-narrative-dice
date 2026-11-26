@@ -16,7 +16,7 @@ export const ICON_PROPS = {
   'aria-hidden': true,
 } as const;
 
-/** A crossed-out eye: a hidden roll. */
+/** A crossed-out eye: a private roll. */
 export function EyeClosedIcon() {
   return (
     <svg {...ICON_PROPS}>

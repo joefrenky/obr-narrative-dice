@@ -37,10 +37,10 @@ describe('createRollMessage and readRollMessage', () => {
     const received = readRollMessage({
       ...message,
       isFromGameMaster: true,
-      isGameMasterOnly: true,
+      isPrivate: true,
     });
     expect(received?.isFromGameMaster).toBe(false);
-    expect(received?.isGameMasterOnly).toBe(false);
+    expect(received?.isPrivate).toBe(false);
   });
 
   it('carries the symbols added by hand, and counts them in the summary', () => {

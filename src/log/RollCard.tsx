@@ -1,14 +1,14 @@
 /**
  * One roll in the roll log, drawn as a card.
  *
- * A large card (used for the latest roll) shows who rolled and when, the dice as
- * they landed, and the result in words below them. A small card (the older rolls) is the same
- * with smaller dice and smaller text. Tapping a card shows what
- * each die rolled. The arrow icon puts the same pool back in your tray, ready to roll (or change first).
+ * A large card (used for the latest roll) shows who rolled and when, the dice as they landed,
+ * and the result in words below them. A small card (the older rolls) is the same with smaller
+ * dice and smaller text. Tapping a card shows what each die rolled. The arrow icon puts the
+ * same pool back in your tray, ready to roll (or change first).
  */
 import { useState, type CSSProperties } from 'react';
 import { countDiceByKind } from '../dice/countDice';
-import { describeResult, listFaceSymbols, listResultTextParts } from '../dice/describeResult';
+import { listFaceSymbols, listResultTextParts } from '../dice/describeResult';
 import type { PoolToLoad } from '../dice/readPoolToLoad';
 import { hasFixedSymbols } from '../dice/fixedSymbols';
 import { sortByDieKind } from '../dice/sortByDieKind';
@@ -18,6 +18,7 @@ import { RolledDie } from '../ui/RolledDie';
 import { RollBreakdown } from '../ui/RollBreakdown';
 import { SymbolIcon } from '../ui/SymbolIcon';
 import { formatExactTime, formatTimeAgo } from './formatTimeAgo';
+import { chooseRollTag, describeRollCard } from './rollCardText';
 import './rollCard.css';
 
 interface RollCardProps {
@@ -47,6 +48,7 @@ export function RollCard({
 }: RollCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const pool = countDiceByKind(roll.rolls);
+  const tag = chooseRollTag(roll);
 
   return (
     <article
@@ -55,7 +57,7 @@ export function RollCard({
         isLarge && 'roll-card-large',
         entrance === 'new' && 'roll-card-entering',
         entrance === 'pushed' && 'roll-card-pushed',
-        roll.isGameMasterOnly && 'roll-card-private',
+        roll.isPrivate && 'roll-card-private',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -75,19 +77,18 @@ export function RollCard({
         className="roll-card-toggle"
         onClick={() => setIsExpanded((wasExpanded) => !wasExpanded)}
         aria-expanded={isExpanded}
-        aria-label={`${roll.playerName}${roll.isFromGameMaster ? ' (GM)' : ''}, ${formatTimeAgo(roll.rolledAt, now)}. ${roll.isGameMasterOnly ? 'Hidden roll, only you can see it. ' : ''}${describeResult(roll.summary)}`}
+        aria-label={describeRollCard(roll, now)}
       >
         <span className="roll-card-header">
           <span className="roll-card-name">{roll.playerName}</span>
-          {/* A GM's hidden roll only shows in that GM's log, so say that nobody else sees it. */}
-          {roll.isGameMasterOnly ? (
+          {/* A private roll only shows in the roller's own log, so say that nobody else sees it. */}
+          {tag === 'private' && (
             <span className="roll-card-tag roll-card-tag-private">
               <EyeClosedIcon />
-              GM
+              Private
             </span>
-          ) : (
-            roll.isFromGameMaster && <span className="roll-card-tag">GM</span>
           )}
+          {tag === 'gm' && <span className="roll-card-tag">GM</span>}
           {/* The time sits at the right end, so it stays put whatever the name looks like. */}
           <span className="roll-card-time" title={formatExactTime(roll.rolledAt, now)}>
             {formatTimeAgo(roll.rolledAt, now)}

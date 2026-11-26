@@ -26,7 +26,7 @@ Other commands: `npm test` (tests only), `npm run format` (tidy all files), `npm
 2. In Owlbear Rodeo, open your profile menu, choose **Add Extension**, and paste
    `http://localhost:5173/manifest.json`.
 3. Open the Narrative Dice button in the toolbar. Rolls are sent to everyone in the room and
-   appear in the roll log. Hidden rolls are never sent.
+   appear in the roll log, which each browser keeps across reloads. Private rolls (the eye switch) are only in your own log.
 
 Outside Owlbear the page still works on its own for rolling dice. Rolls are only shared (and logged) inside Owlbear, by a background page that Owlbear keeps loaded while the room is open.
 

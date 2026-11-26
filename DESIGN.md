@@ -20,28 +20,26 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 - Symbols must read at any angle, because a die lands any way up. So good and bad
   symbols differ by solid versus hollow (solid triangle = advantage, hollow triangle
   = threat, solid star = triumph, hollow star = despair), not by pointing up or down.
-- Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and hidden-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below); `SharedRollLog` is the older in-popover version and is not shown.
+- Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
 - Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
 - Added symbols: under the dice in the dice bar, six small buttons (success, failure, advantage, threat, triumph, despair) add symbols to the roll by hand, such as a talent's automatic advantage. Tap to add, right-click to remove, up to 9 of each. They count together with the dice when the result is worked out (`src/dice/fixedSymbols.ts`, `summarizeRoll`), show as an "Added" line in the breakdown, belong to one roll: they stay while you roll the same thing again, and go when you change the dice, the difficulty or the symbols after a roll, or clear the pool. The reroll button on a log card loads a roll's added symbols along with its dice. The buttons tell screen readers how many are added. The roll message carries them too (checked on receipt: whole numbers from 0 to 9, and a message from an older version without them means none), so every player's log card works out the same result. A card shows them as a "+ ✓2 ▲1" chip after the dice and as an "Added" line in its breakdown.
-- Result summary: a large "Success" or "Failure" headline over a row of the symbols left after cancelling (drawn like the die symbols; only symbols that apply show). Roll-again is top left and close (clears the tray) top right. It fades in once every die has stopped. Tapping the headline shows what each die rolled. After a throw, blank dice dim and triumph and despair dice glow. A hidden roll shows a crossed-out eye next to the headline. The result is announced to screen readers.
+- Result summary: a large "Success" or "Failure" headline over a row of the symbols left after cancelling (drawn like the die symbols; only symbols that apply show). Roll-again is top left and close (clears the tray) top right. It fades in once every die has stopped. Tapping the headline shows what each die rolled. After a throw, blank dice dim and triumph and despair dice glow. A private roll shows a crossed-out eye next to the headline. The result is announced to screen readers.
 
 ### Roll log
 
-- Shared by the room (works now: who rolled, the pool and the result; the optional label is still to come). Messages from other players are checked, and the faces and summary are rebuilt on each page, never trusted.
+- Shared by the room (works now: who rolled, the pool and the result; there is no roll label, see "Not in version 1"). Messages from other players are checked, and the faces and summary are rebuilt on each page, never trusted.
 - A background page (`background.html`, started by `background_url` in the manifest) listens for everyone's rolls and keeps the log in memory (`src/log/rollLog.ts`), so rolls made while the dice popover is closed are not lost. It sends the whole log to this player's own pages on `LOG_STATE_CHANNEL` (destination `LOCAL`) after every change, and when a page asks on `LOG_REQUEST_CHANNEL`. The dice popover only sends rolls.
 - The log popover (`log.html`, drawn by `src/log/LogPanel.tsx`) asks the background page for the log and shows it: the latest roll as a large card at the bottom, the older rolls as small cards above it (each card shows who rolled and when, the dice as they landed, drawn small in the order yellow, green, blue, red, purple, black, and under them the result in words such as "1 Failure, 3 Advantages", the successes or failures green or red, the rest plain; triumph dice glow gold and despair dice red, like in the tray; large cards draw the dice at 40px with their symbols, small cards at 20px as plain shapes with blank dice dimmed, 100px narrower than the large card). While the log is open, a new roll slides up and glows in its roller's color and the roll it pushes up slides up with it (not with reduced motion, and not for rolls that arrive while it is closed) (the list scrolls once there are more than four), and a round chevron button with "Clear all" under them. Closed, only the buttons are left, with a badge counting the rolls made since it was closed. Open or closed and the last roll seen are remembered in the browser (`localStorage`). Hovering the name and time on a card shows the exact time. While the log is open, a roll from another player plays two quiet dice clicks (`src/log/useRollSound.ts`; never for your own rolls, old rolls or when the dice sound switch is off, whose setting the dice popover saves in `localStorage`). Browsers may refuse sound in a popover nobody has tapped, in which case it stays silent. The popover resizes itself to fit its content so it blocks as little of the map as possible.
 - The log follows Owlbear's theme: `useOwlbearTheme` reads it from the SDK (and listens for changes) and sets CSS variables such as `--obr-paper`, `--obr-text` and `--obr-primary` (`src/owlbear/themeVariables.ts`). The log's stylesheets use those variables with fallbacks, so it also looks right outside Owlbear. The dice popover still uses its own fixed colors for now.
 - Clear all is for the GM only: the button is only shown to a GM, and every background page checks the role of whoever sent the clear message before emptying its log.
 - The background page opens the log popover when a roll arrives (`openLogPopoverOnce` in `src/background/main.ts`). It is anchored by its bottom right corner near the bottom right of the map (the margins are constants at the top of that file), so it grows upwards. Opening and moving a popover is done by Owlbear, so the exact position and how it behaves when the content changes size need checking in Owlbear.
 - The reroll button on a log card goes log popover, then background page, then dice popover: the background page hands the pool over (or opens the dice popover and keeps the pool until it asks for it) and the dice popover puts it in the tray without throwing it, so the pool can still be changed before rolling. A throw in progress is left alone.
-- Planned (see the roll log plan): saving the log in the room, so a reload or a late joiner still sees it.
-- GM hidden rolls are hidden completely from players. They are sent on a separate channel (`GM_ONLY_ROLL_CHANNEL`) to the GM's own pages only, and show in that GM's log with a dashed "GM" tag with a crossed-out eye and a slightly dimmer card. A player's hidden roll is not logged at all. The GM can reveal them later (not built yet).
-- Cards from a GM carry a "GM" tag. The background page works out the roller's role from the connection Owlbear says a message came from; a message cannot claim it (`readRollMessage` always starts with both flags false). A "GM only" roll sent by anyone who is not a GM is ignored.
-
-### GM and permissions
-
-- "Roll as": a dropdown (players or a typed NPC name) plus a token context menu item.
+- Every browser keeps its own copy of the log (`src/log/localLog.ts`), saved in `localStorage` under the room's id after every change and read back when the background page starts, so a reload does not empty it. It holds the rolls that person was allowed to see, including their own private rolls, and nothing in it is sent to the room. It keeps the newest 50 rolls and drops rolls older than 14 days. What is read back goes through the same checks as a roll message. After a reload the log pops up again if it still has rolls.
+- There are two kinds of roll, public and private. The eye switch makes a roll private, for players and the GM alike. A private roll is sent on its own channel (`PRIVATE_ROLL_CHANNEL`) to the roller's own pages only, so it is in the roller's log and nobody else's. It shows a "Private" tag with a crossed-out eye and a slightly dimmer card. The background page ignores a private roll that did not come from its own connection. Owlbear cannot send a message to one chosen player, so this hides rolls in the interface, not from someone who digs through the browser tools. There are no blind GM rolls on purpose.
+- Clear all (GM only) empties the log for everyone online, and the GM's own page also writes the time of the clear in the room's metadata (a few bytes). Every page hides rolls from before that time when it starts and whenever it changes, so a player who was offline does not bring old rolls back, and private rolls are cleared too. Players have no clear button of their own, only the chevron that closes and opens the log.
+- Not built, on purpose for now: catching up from the other players when someone joins late or reconnects. A late joiner starts with an empty log and sees new rolls only. Players can join a room when the GM is away, so nothing relies on a GM being online. If the gaps turn out to matter, catching up can be added without changing the roll format.
+- Cards from a GM carry a "GM" tag. The background page works out the roller's role from the connection Owlbear says a message came from; a message cannot claim it (`readRollMessage` always starts with both flags false).
 - The log always shows the real roller, marked "rolled by GM" when the GM rolls for someone.
 - Players can roll as their own tokens only. All rolls are logged.
 
@@ -63,6 +61,11 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 ## Not in version 1
 
 Saved pools, probability preview, character sheets, token conditions.
+
+Also left out on purpose:
+
+- A roll label (such as "Ranged (Light)") typed before each roll. Typing before every roll is slow, especially on a phone, and table talk already gives the context. It makes sense together with a character sheet extension, where tapping a skill could load the pool and its label in one tap. If it comes back, it would be a single muted line under the card header, shown only on cards that have one.
+- Showing other players the dice tumbling live (a replay window like the original Owlbear dice). It would need identical physics on every computer, a second 3D popover and placement handling, and it adds atmosphere but no information, since the log already shows every roll at once.
 
 ## Devices
 
@@ -93,8 +96,9 @@ Static hosting (free tier). License: GPL-3.0 (changed from MIT because the proje
 - The tray is wide, so on a narrow phone screen the camera needs to pull back.
 - Library warnings in the browser console (a deprecated clock in three.js, an old
   initialization style in the physics engine) come from the libraries, not our code.
-- Rolls are decided by physics on one computer. To show the same roll to everyone in the
-  room, we will send the result (and the dice movement) over Owlbear's messaging.
+- Rolls are decided by physics on one computer, and only the result (the faces) is sent
+  to the room. Replaying the dice movement for the other players was considered and left
+  out (see "Not in version 1").
 
 ## Based on Savage Worlds Dice (GPL-3.0)
 
@@ -109,11 +113,10 @@ popovers. The extension pieces will be added following its `src/plugin/` folder.
 Known: the page cannot be hosted as a Claude artifact because model (.glb) and lighting (.hdr)
 files are not served there. Run it locally with `npm run dev`.
 
-## Sounds, hidden rolls and settled dice
+## Sounds, private rolls and settled dice
 
 - Sounds are generated in code (`src/audio/diceSounds.ts`), not played from recordings, so there
   are no audio files to license. We did not copy the Savage Worlds Dice sound files because the
   repo gives no credit or license note for them.
-- The eye switch marks a roll as hidden and shows a "Hidden" chip. It is local for now; once rolls
-  are shared through Owlbear Rodeo, hidden rolls will simply not be sent.
+- The eye switch makes rolls private: only you see them, in the tray and in your own log.
 - A die is frozen in place once its result is read, so nothing can turn it afterwards.

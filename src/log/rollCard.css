@@ -199,7 +199,7 @@
   height: 0.85rem;
 }
 
-/* A GM's hidden roll: a dashed pill, and a card that is a little dimmer than the rest. */
+/* A private roll: a dashed pill, and a card that is a little dimmer than the rest. */
 .roll-card-tag-private {
   border: 1px dashed color-mix(in srgb, var(--obr-text, #fff) 45%, transparent);
   background: transparent;

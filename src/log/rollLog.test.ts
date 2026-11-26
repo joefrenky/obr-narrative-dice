@@ -62,4 +62,30 @@ describe('createRollLog', () => {
     log.addRoll(makeRoll());
     expect(listener).not.toHaveBeenCalled();
   });
+
+  it('can be filled from a saved copy without telling listeners', () => {
+    const log = createRollLog();
+    const listener = vi.fn();
+    log.subscribe(listener);
+    const savedRoll = makeRoll();
+    log.load([savedRoll]);
+    expect(log.getRolls()).toEqual([savedRoll]);
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  it('removes the rolls made at or before a time, and tells listeners only if some were removed', () => {
+    const log = createRollLog();
+    const olderRoll = { ...makeRoll(), rolledAt: 1000 };
+    const newerRoll = { ...makeRoll(), rolledAt: 2000 };
+    log.load([newerRoll, olderRoll]);
+    const listener = vi.fn();
+    log.subscribe(listener);
+
+    log.clearBefore(500);
+    expect(listener).not.toHaveBeenCalled();
+
+    log.clearBefore(1000);
+    expect(log.getRolls()).toEqual([newerRoll]);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
 });

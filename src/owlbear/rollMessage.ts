@@ -39,8 +39,8 @@ export interface SharedRoll {
   summary: RollSummary;
   /** True when the roller is a GM. The background page works this out, the sender cannot claim it. */
   isFromGameMaster: boolean;
-  /** True for a GM's hidden roll, which only shows in that GM's own log. */
-  isGameMasterOnly: boolean;
+  /** True for a private roll, which only shows in the roller's own log. */
+  isPrivate: boolean;
 }
 
 /** Who rolled. */
@@ -60,7 +60,7 @@ const LONGEST_PLAYER_NAME = 40;
 const FALLBACK_PLAYER_COLOR = '#888888';
 
 /** How many rolls the shared log keeps. */
-const MOST_ROLLS_IN_LOG = 50;
+export const MOST_ROLLS_IN_LOG = 50;
 
 /** Makes a name that is different every time. */
 function createRollId(): string {
@@ -134,7 +134,7 @@ export function readRollMessage(received: unknown): SharedRoll | null {
     // The roller's role is not something a message can be trusted to say. The page that
     // receives the message looks it up and fills these in.
     isFromGameMaster: false,
-    isGameMasterOnly: false,
+    isPrivate: false,
   };
 }
 

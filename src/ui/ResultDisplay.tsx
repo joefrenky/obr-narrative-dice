@@ -22,8 +22,8 @@ interface ResultDisplayProps {
   rolls: readonly SingleDieRoll[];
   /** Symbols that were added by hand to this roll. */
   fixedSymbols: DieFace;
-  /** True when this roll is hidden from the other players. */
-  isHidden: boolean;
+  /** True when this roll is private: only you see it. */
+  isPrivate: boolean;
   onRollAgain: () => void;
   /** Takes the result away and clears the tray back to its empty state. */
   onClose: () => void;
@@ -33,7 +33,7 @@ export function ResultDisplay({
   summary,
   rolls,
   fixedSymbols,
-  isHidden,
+  isPrivate,
   onRollAgain,
   onClose,
 }: ResultDisplayProps) {
@@ -65,8 +65,8 @@ export function ResultDisplay({
           title="Show what each die rolled"
         >
           {summary.isSuccessful ? 'Success' : 'Failure'}
-          {isHidden && (
-            <span className="result-hidden-icon" title="Only you can see this roll">
+          {isPrivate && (
+            <span className="result-private-icon" title="Only you can see this roll">
               <EyeClosedIcon />
             </span>
           )}

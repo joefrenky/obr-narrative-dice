@@ -15,8 +15,19 @@ function getPluginId(shortName: string): string {
 
 /** The broadcast channel that every finished roll is sent on. */
 export const ROLL_CHANNEL = getPluginId('roll');
-/** A GM's hidden roll, sent only to the GM's own pages so it shows in the GM's log and nobody else's. */
-export const GM_ONLY_ROLL_CHANNEL = getPluginId('gm-only-roll');
+/** The name this browser's own copy of the roll log is saved under, one per room. */
+export function getLocalLogStorageKey(roomId: string): string {
+  return getPluginId(`log-copy/${roomId}`);
+}
+
+/**
+ * The key in the room's metadata that holds the time the GM last cleared the log. Every page
+ * hides rolls from before that time, so a player who was offline does not bring old rolls back.
+ */
+export const LOG_CLEARED_AT_METADATA_KEY = getPluginId('log-cleared-at');
+
+/** A private roll, sent only to the roller's own pages so it shows in their log and nobody else's. */
+export const PRIVATE_ROLL_CHANNEL = getPluginId('private-roll');
 
 /** Asks the background page to send the log, for a page that has just opened. Only used on one player's own pages. */
 export const LOG_REQUEST_CHANNEL = getPluginId('log-request');

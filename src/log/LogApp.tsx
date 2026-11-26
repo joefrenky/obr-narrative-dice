@@ -20,7 +20,7 @@ import { countUnseenRolls } from './unseenRolls';
 import { useFitPopoverToContent } from './useFitPopoverToContent';
 import { useRollLog } from './useRollLog';
 import { useRollSound } from './useRollSound';
-import { useStoredValue } from './useStoredValue';
+import { useStoredValue } from '../storage/useStoredValue';
 
 /** How often the "5m ago" wording is brought up to date, in milliseconds. */
 const CLOCK_UPDATE_MILLISECONDS = 30_000;

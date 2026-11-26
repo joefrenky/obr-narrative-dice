@@ -5,12 +5,12 @@
 import { EyeClosedIcon, ICON_PROPS } from './icons';
 
 interface SidebarTogglesProps {
-  /** True when your roll is hidden from the other players. */
-  isRollHidden: boolean;
+  /** True when your roll is private: only you see it. */
+  isRollPrivate: boolean;
   /** True when dice sounds are on. */
   isSoundOn: boolean;
   disabled: boolean;
-  onToggleRollHidden: () => void;
+  onToggleRollPrivate: () => void;
   onToggleSound: () => void;
 }
 
@@ -45,10 +45,10 @@ function SpeakerOffIcon() {
 }
 
 export function SidebarToggles({
-  isRollHidden,
+  isRollPrivate,
   isSoundOn,
   disabled,
-  onToggleRollHidden,
+  onToggleRollPrivate,
   onToggleSound,
 }: SidebarTogglesProps) {
   return (
@@ -56,13 +56,13 @@ export function SidebarToggles({
       <button
         type="button"
         className="toggle-button"
-        onClick={onToggleRollHidden}
+        onClick={onToggleRollPrivate}
         disabled={disabled}
-        aria-pressed={isRollHidden}
-        title={isRollHidden ? 'Show roll to everyone' : 'Hide roll from other players'}
-        aria-label={isRollHidden ? 'Show roll to everyone' : 'Hide roll from other players'}
+        aria-pressed={isRollPrivate}
+        title={isRollPrivate ? 'Make rolls public' : 'Make rolls private (only you see them)'}
+        aria-label={isRollPrivate ? 'Make rolls public' : 'Make rolls private (only you see them)'}
       >
-        {isRollHidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
+        {isRollPrivate ? <EyeClosedIcon /> : <EyeOpenIcon />}
       </button>
       <button
         type="button"

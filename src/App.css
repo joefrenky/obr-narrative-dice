@@ -311,7 +311,7 @@ button:disabled {
   color: #f7c3bf;
 }
 
-.result-hidden-icon {
+.result-private-icon {
   display: flex;
   opacity: 0.8;
 }
@@ -528,35 +528,4 @@ button:disabled {
 
 .toggle-button:hover:not(:disabled) {
   background: #ffffff1a;
-}
-
-/* The shared roll log under the tray. */
-.roll-log h2 {
-  margin: 1rem 0 0.4rem;
-  font-size: 0.95rem;
-}
-
-.roll-log ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.roll-log li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.6rem;
-  align-items: baseline;
-  font-size: 0.85rem;
-}
-
-.roll-log-player {
-  font-weight: 700;
-}
-
-.roll-log-pool {
-  opacity: 0.7;
 }
