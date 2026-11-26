@@ -8,8 +8,8 @@
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { createRollLog } from '../log/rollLog';
-import { readDicePool } from '../dice/readDicePool';
-import type { DicePool } from '../dice/dieTypes';
+import { readPoolToLoad } from '../dice/readPoolToLoad';
+import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
   GM_ONLY_ROLL_CHANNEL,
   LOG_CLEAR_CHANNEL,
@@ -42,8 +42,8 @@ const LOG_POPOVER_STARTING_HEIGHT = 120;
 
 const rollLog = createRollLog();
 
-/** A pool somebody asked to load into the tray, waiting for the dice popover to open. */
-let waitingPool: DicePool | null = null;
+/** A pool (with its added symbols) somebody asked to load into the tray, waiting for the dice popover to open. */
+let waitingPool: PoolToLoad | null = null;
 
 /** True once the log popover has been opened (or is being opened), so it is only opened once. */
 let hasOpenedLogPopover = false;
@@ -171,7 +171,7 @@ OBR.onReady(() => {
 
   // The reroll button on a log card. The dice popover loads the pool (it does not throw it), and is opened first if it is closed.
   OBR.broadcast.onMessage(LOAD_POOL_CHANNEL, (event) => {
-    const pool = readDicePool(event.data);
+    const pool = readPoolToLoad(event.data);
     if (!pool) return;
     waitingPool = pool;
     void OBR.action.isOpen().then((isOpen) => {

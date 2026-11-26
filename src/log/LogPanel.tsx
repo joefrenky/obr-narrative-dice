@@ -12,7 +12,7 @@
  * This only draws. LogApp decides what is in it and what the buttons do.
  */
 import { useEffect, useRef, useState } from 'react';
-import type { DicePool } from '../dice/dieTypes';
+import type { PoolToLoad } from '../dice/readPoolToLoad';
 import type { SharedRoll } from '../owlbear/rollMessage';
 import { ChevronIcon, SolidCloseIcon } from '../ui/icons';
 import { RollCard } from './RollCard';
@@ -30,7 +30,7 @@ interface LogPanelProps {
   canClear: boolean;
   onToggleOpen: () => void;
   onClear: () => void;
-  onLoadPool: (pool: DicePool) => void;
+  onLoadPool: (toLoad: PoolToLoad) => void;
 }
 
 export function LogPanel({

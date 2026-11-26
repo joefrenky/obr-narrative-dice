@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { DIE_FACES } from '../dice/dieFaces';
 import type { SingleDieRoll } from '../dice/dieTypes';
+import { createNoFixedSymbols } from '../dice/fixedSymbols';
 import { addRollToLog, createRollMessage, readRollMessage } from './rollMessage';
 import type { RollingPlayer } from './rollMessage';
 
@@ -17,7 +18,7 @@ function rollAbilityDie(faceIndex: number): SingleDieRoll {
 describe('createRollMessage and readRollMessage', () => {
   it('give back the same roll that was sent', () => {
     const rolls = [rollAbilityDie(0), rollAbilityDie(3)];
-    const message = createRollMessage(PLAYER, rolls, 1000);
+    const message = createRollMessage(PLAYER, rolls, createNoFixedSymbols(), 1000);
     // Sending goes through JSON, so test that as well.
     const received = readRollMessage(JSON.parse(JSON.stringify(message)));
     expect(received?.rolls).toEqual(rolls);
@@ -42,6 +43,23 @@ describe('createRollMessage and readRollMessage', () => {
     expect(received?.isGameMasterOnly).toBe(false);
   });
 
+  it('carries the symbols added by hand, and counts them in the summary', () => {
+    const fixedSymbols = { ...createNoFixedSymbols(), success: 2, advantage: 1 };
+    const message = createRollMessage(PLAYER, [rollAbilityDie(0)], fixedSymbols);
+    const received = readRollMessage(JSON.parse(JSON.stringify(message)));
+    expect(received?.fixedSymbols).toEqual(fixedSymbols);
+    expect(received?.summary.netSuccessCount).toBeGreaterThanOrEqual(2);
+    expect(received?.summary.netAdvantageCount).toBeGreaterThanOrEqual(1);
+  });
+
+  it('accepts a message from an older version that has no added symbols', () => {
+    const oldMessage: Record<string, unknown> = {
+      ...createRollMessage(PLAYER, [rollAbilityDie(0)]),
+    };
+    delete oldMessage.fixedSymbols;
+    expect(readRollMessage(oldMessage)?.fixedSymbols).toEqual(createNoFixedSymbols());
+  });
+
   it('gives every roll a different id', () => {
     const first = createRollMessage(PLAYER, [rollAbilityDie(0)]);
     const second = createRollMessage(PLAYER, [rollAbilityDie(0)]);
@@ -51,6 +69,15 @@ describe('createRollMessage and readRollMessage', () => {
 
 describe('readRollMessage throws away bad messages', () => {
   const goodMessage = createRollMessage(PLAYER, [rollAbilityDie(1)]);
+
+  it('rejects added symbols that are not whole numbers from 0 to 9', () => {
+    const bad = (fixedSymbols: unknown) => readRollMessage({ ...goodMessage, fixedSymbols });
+    expect(bad('lots')).toBeNull();
+    expect(bad({ ...createNoFixedSymbols(), success: -1 })).toBeNull();
+    expect(bad({ ...createNoFixedSymbols(), success: 10 })).toBeNull();
+    expect(bad({ ...createNoFixedSymbols(), success: 1.5 })).toBeNull();
+    expect(bad({ success: 1 })).toBeNull();
+  });
 
   it('rejects things that are not messages', () => {
     expect(readRollMessage(null)).toBeNull();

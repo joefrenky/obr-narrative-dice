@@ -73,7 +73,26 @@
 .roll-card-dice {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem;
+}
+
+/* The symbols the roller added by hand, in a small rounded chip after the dice. */
+.roll-card-added {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.65rem;
+  background: var(--obr-hover, rgba(255, 255, 255, 0.14));
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.roll-card-added-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
 }
 
 .roll-card-reroll {

@@ -6,15 +6,15 @@
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { useEffect, useEffectEvent } from 'react';
-import { readDicePool } from '../dice/readDicePool';
-import type { DicePool } from '../dice/dieTypes';
+import { readPoolToLoad } from '../dice/readPoolToLoad';
+import type { PoolToLoad } from '../dice/readPoolToLoad';
 import { POOL_TO_LOAD_CHANNEL, POOL_TO_LOAD_REQUEST_CHANNEL } from './pluginId';
 
 /**
  * @param isInOwlbear Whether the page is ready inside Owlbear (see useOwlbearPlayer).
- * @param onLoadPool Called with each pool that should be loaded.
+ * @param onLoadPool Called with each pool (and its added symbols) that should be loaded.
  */
-export function usePoolToLoad(isInOwlbear: boolean, onLoadPool: (pool: DicePool) => void) {
+export function usePoolToLoad(isInOwlbear: boolean, onLoadPool: (toLoad: PoolToLoad) => void) {
   // The newest version of the function is always used, without listening again each time.
   const loadPool = useEffectEvent(onLoadPool);
 
@@ -22,8 +22,8 @@ export function usePoolToLoad(isInOwlbear: boolean, onLoadPool: (pool: DicePool)
     if (!isInOwlbear) return;
 
     const stopListening = OBR.broadcast.onMessage(POOL_TO_LOAD_CHANNEL, (event) => {
-      const pool = readDicePool(event.data);
-      if (pool) loadPool(pool);
+      const toLoad = readPoolToLoad(event.data);
+      if (toLoad) loadPool(toLoad);
     });
     // Listening comes first, so the answer to this request cannot be missed.
     void OBR.broadcast.sendMessage(POOL_TO_LOAD_REQUEST_CHANNEL, null, { destination: 'LOCAL' });

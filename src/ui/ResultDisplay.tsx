@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import { describeResult, describeSymbolCount, listResultSymbols } from '../dice/describeResult';
-import type { RollSummary, SingleDieRoll } from '../dice/dieTypes';
+import type { DieFace, RollSummary, SingleDieRoll } from '../dice/dieTypes';
 import { CloseIcon, EyeClosedIcon, RerollIcon } from './icons';
 import { RollBreakdown } from './RollBreakdown';
 import { SymbolIcon } from './SymbolIcon';
@@ -20,6 +20,8 @@ interface ResultDisplayProps {
   summary: RollSummary;
   /** What each die showed, in the order the dice were thrown. */
   rolls: readonly SingleDieRoll[];
+  /** Symbols that were added by hand to this roll. */
+  fixedSymbols: DieFace;
   /** True when this roll is hidden from the other players. */
   isHidden: boolean;
   onRollAgain: () => void;
@@ -30,6 +32,7 @@ interface ResultDisplayProps {
 export function ResultDisplay({
   summary,
   rolls,
+  fixedSymbols,
   isHidden,
   onRollAgain,
   onClose,
@@ -97,7 +100,9 @@ export function ResultDisplay({
         )}
       </div>
 
-      {isBreakdownOpen && <RollBreakdown rolls={rolls} className="result-breakdown" />}
+      {isBreakdownOpen && (
+        <RollBreakdown rolls={rolls} fixedSymbols={fixedSymbols} className="result-breakdown" />
+      )}
     </div>
   );
 }

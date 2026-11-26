@@ -3,6 +3,7 @@
  * summarizing them. No randomness is involved here.
  */
 import { describe, expect, it } from 'vitest';
+import { createNoFixedSymbols } from './fixedSymbols';
 import { summarizeRoll } from './summarizeRoll';
 import type { DieFace, SingleDieRoll } from './dieTypes';
 
@@ -85,5 +86,14 @@ describe('summarizeRoll', () => {
     ]);
     expect(summary.netSuccessCount).toBe(2);
     expect(summary.netAdvantageCount).toBe(-2);
+  });
+
+  it('counts fixed symbols like symbols on the dice', () => {
+    const fixedSymbols = { ...createNoFixedSymbols(), success: 2, advantage: 1, triumph: 1 };
+    const summary = summarizeRoll([fakeRoll({ failure: 1, threat: 3 })], fixedSymbols);
+    // 2 successes and a triumph (also a success) against 1 failure.
+    expect(summary.netSuccessCount).toBe(2);
+    expect(summary.netAdvantageCount).toBe(-2);
+    expect(summary.triumphCount).toBe(1);
   });
 });

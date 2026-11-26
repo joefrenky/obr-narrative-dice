@@ -9,7 +9,8 @@ import { useEffect, useState } from 'react';
 import { classifyDieFace } from './dice/describeResult';
 import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
-import type { DicePool, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
+import type { DicePool, DieFace, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
+import { changeFixedSymbol, createNoFixedSymbols } from './dice/fixedSymbols';
 import { summarizeRoll } from './dice/summarizeRoll';
 import { prepareDiceSounds, setDiceSoundOn } from './audio/diceSounds';
 import { useStoredValue } from './log/useStoredValue';
@@ -19,6 +20,7 @@ import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { DiceTray } from './dice3d/DiceTray';
 import { useChargeToThrow } from './dice3d/useChargeToThrow';
 import { DiceBar } from './ui/DiceBar';
+import { FixedSymbolsBar } from './ui/FixedSymbolsBar';
 import { DifficultyChips } from './ui/DifficultyChips';
 import { RollArrowIcon } from './ui/icons';
 import { ResultDisplay } from './ui/ResultDisplay';
@@ -36,6 +38,8 @@ const STARTING_POOL: DicePool = { ...createEmptyPool(), ability: 2, difficulty: 
 export function App() {
   // The dice you picked.
   const [pool, setPool] = useState<DicePool>(STARTING_POOL);
+  // Symbols added by hand (such as an automatic advantage). They are for one roll: they stay for a reroll and go when you change the setup after a roll or clear the pool.
+  const [fixedSymbols, setFixedSymbols] = useState<DieFace>(createNoFixedSymbols);
   const [thrownDice, setThrownDice] = useState<ThrownDieSpec[]>([]);
   const [throwNumber, setThrowNumber] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
@@ -57,11 +61,12 @@ export function App() {
   // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
   useFitWindowToHeight(isInOwlbear);
 
-  // The reroll button on a log card: put that pool in the tray without throwing it, so it can
+  // The reroll button on a log card: put that pool, and the symbols added to it, in the tray without throwing it, so it can
   // still be changed. A throw in progress is left alone.
-  usePoolToLoad(isInOwlbear, (requestedPool) => {
+  usePoolToLoad(isInOwlbear, ({ pool: requestedPool, fixedSymbols: requestedSymbols }) => {
     if (isRolling) return;
     setPool(requestedPool);
+    setFixedSymbols(requestedSymbols);
     clearTray();
   });
 
@@ -100,16 +105,33 @@ export function App() {
   /** Empties the pool and the tray. */
   function clearEverything() {
     setPool(createEmptyPool());
+    setFixedSymbols(createNoFixedSymbols());
+    clearTray();
+  }
+
+  /**
+   * Called when you start changing the setup after a roll. The symbols added by hand belong to
+   * one roll, so they are dropped along with the result. Until then they stay, which is what
+   * lets you roll the same thing again.
+   */
+  function startNewSetup() {
+    if (!isPreviewing) setFixedSymbols(createNoFixedSymbols());
     clearTray();
   }
 
   /** Adds or removes one die of the given kind, never going below zero. */
   function changeDieCount(dieKind: DieKind, change: number) {
-    clearTray();
+    startNewSetup();
     setPool((currentPool) => ({
       ...currentPool,
       [dieKind]: Math.max(0, currentPool[dieKind] + change),
     }));
+  }
+
+  /** Adds or removes one fixed symbol, like changeDieCount does for the dice. */
+  function changeFixedSymbolCount(symbol: keyof DieFace, change: number) {
+    startNewSetup();
+    setFixedSymbols((currentSymbols) => changeFixedSymbol(currentSymbols, symbol, change));
   }
 
   /** Throws a pool into the tray: the pool you picked, unless another one is given. */
@@ -128,7 +150,7 @@ export function App() {
   /** Called when every die has stopped. Adds up the result. */
   function showResult(settledRolls: SingleDieRoll[]) {
     setRolls(settledRolls);
-    setSummary(summarizeRoll(settledRolls));
+    setSummary(summarizeRoll(settledRolls, fixedSymbols));
     // The results come back in the same order the dice were thrown.
     const highlights: Record<string, DieHighlight> = {};
     settledRolls.forEach((roll, rollNumber) => {
@@ -139,8 +161,8 @@ export function App() {
     setDieHighlights(highlights);
     setIsRolling(false);
     // A hidden roll is not sent to the other players. A GM's still shows in the GM's own log.
-    if (!isRollHidden) shareRoll(player, settledRolls, 'everyone');
-    else if (isGameMaster) shareRoll(player, settledRolls, 'gm-only');
+    if (!isRollHidden) shareRoll(player, settledRolls, fixedSymbols, 'everyone');
+    else if (isGameMaster) shareRoll(player, settledRolls, fixedSymbols, 'gm-only');
   }
 
   return (
@@ -152,6 +174,11 @@ export function App() {
           onAddDie={(dieKind) => changeDieCount(dieKind, 1)}
           onRemoveDie={(dieKind) => changeDieCount(dieKind, -1)}
         >
+          <FixedSymbolsBar
+            fixedSymbols={fixedSymbols}
+            disabled={isRolling}
+            onChange={changeFixedSymbolCount}
+          />
           <SidebarToggles
             isRollHidden={isRollHidden}
             isSoundOn={isSoundOn}
@@ -168,7 +195,7 @@ export function App() {
               currentDifficultyDiceCount={pool.difficulty}
               disabled={isRolling}
               onChoose={(difficultyDiceCount) => {
-                clearTray();
+                startNewSetup();
                 setPool((currentPool) => ({ ...currentPool, difficulty: difficultyDiceCount }));
               }}
             />
@@ -238,6 +265,7 @@ export function App() {
               <ResultDisplay
                 summary={summary}
                 rolls={rolls}
+                fixedSymbols={fixedSymbols}
                 isHidden={isRollHidden}
                 onRollAgain={() => rollPoolInTray(1)}
                 onClose={clearEverything}

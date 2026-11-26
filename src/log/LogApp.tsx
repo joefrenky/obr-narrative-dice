@@ -4,7 +4,7 @@
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { useEffect, useRef, useState } from 'react';
-import type { DicePool } from '../dice/dieTypes';
+import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
   LOG_CLEAR_CHANNEL,
   LOG_OPEN_STORAGE_KEY,
@@ -63,9 +63,9 @@ export function LogApp() {
     void OBR.broadcast.sendMessage(LOG_CLEAR_CHANNEL, null, { destination: 'ALL' });
   }
 
-  /** Asks the dice popover (on this player's side only) to load the pool in the tray. */
-  function loadPool(pool: DicePool) {
-    void OBR.broadcast.sendMessage(LOAD_POOL_CHANNEL, pool, { destination: 'LOCAL' });
+  /** Asks the dice popover (on this player's side only) to load the pool, with its added symbols, in the tray. */
+  function loadPool(toLoad: PoolToLoad) {
+    void OBR.broadcast.sendMessage(LOAD_POOL_CHANNEL, toLoad, { destination: 'LOCAL' });
   }
 
   return (

@@ -8,13 +8,15 @@
  */
 import { useState, type CSSProperties } from 'react';
 import { countDiceByKind } from '../dice/countDice';
-import { describeResult, listResultTextParts } from '../dice/describeResult';
-import type { DicePool } from '../dice/dieTypes';
+import { describeResult, listFaceSymbols, listResultTextParts } from '../dice/describeResult';
+import type { PoolToLoad } from '../dice/readPoolToLoad';
+import { hasFixedSymbols } from '../dice/fixedSymbols';
 import { sortByDieKind } from '../dice/sortByDieKind';
 import type { SharedRoll } from '../owlbear/rollMessage';
 import { EyeClosedIcon, RerollIcon } from '../ui/icons';
 import { RolledDie } from '../ui/RolledDie';
 import { RollBreakdown } from '../ui/RollBreakdown';
+import { SymbolIcon } from '../ui/SymbolIcon';
 import { formatExactTime, formatTimeAgo } from './formatTimeAgo';
 import './rollCard.css';
 
@@ -31,8 +33,8 @@ interface RollCardProps {
   entrance?: 'new' | 'pushed';
   /** Called when the glow of a "new" card has finished. */
   onEntranceEnd?: () => void;
-  /** Called with the roll's pool when the reroll icon is pressed. */
-  onLoadPool: (pool: DicePool) => void;
+  /** Called with the roll's pool and added symbols when the reroll icon is pressed. */
+  onLoadPool: (toLoad: PoolToLoad) => void;
 }
 
 export function RollCard({
@@ -102,6 +104,18 @@ export function RollCard({
               showSymbols={isLarge}
             />
           ))}
+          {/* Symbols the roller added by hand, after the dice: "+ ✓2 ▲1". */}
+          {hasFixedSymbols(roll.fixedSymbols) && (
+            <span className="roll-card-added" title="Symbols added by hand">
+              +
+              {listFaceSymbols(roll.fixedSymbols).map(({ symbol, count }) => (
+                <span key={symbol} className="roll-card-added-symbol">
+                  <SymbolIcon symbol={symbol} size={isLarge ? 18 : 14} />
+                  {count}
+                </span>
+              ))}
+            </span>
+          )}
         </span>
 
         {/* The result in words. Only the successes or failures are colored, green or red. */}
@@ -128,14 +142,20 @@ export function RollCard({
       <button
         type="button"
         className="roll-card-reroll"
-        onClick={() => onLoadPool(pool)}
+        onClick={() => onLoadPool({ pool, fixedSymbols: roll.fixedSymbols })}
         aria-label="Load this pool in the dice tray"
         title="Load this pool in the dice tray"
       >
         <RerollIcon />
       </button>
 
-      {isExpanded && <RollBreakdown rolls={roll.rolls} className="roll-card-breakdown" />}
+      {isExpanded && (
+        <RollBreakdown
+          rolls={roll.rolls}
+          fixedSymbols={roll.fixedSymbols}
+          className="roll-card-breakdown"
+        />
+      )}
     </article>
   );
 }

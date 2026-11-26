@@ -7,7 +7,7 @@
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { useCallback } from 'react';
-import type { SingleDieRoll } from '../dice/dieTypes';
+import type { DieFace, SingleDieRoll } from '../dice/dieTypes';
 import { GM_ONLY_ROLL_CHANNEL, ROLL_CHANNEL } from './pluginId';
 import { createRollMessage } from './rollMessage';
 import type { RollingPlayer } from './rollMessage';
@@ -19,9 +19,14 @@ import type { RollingPlayer } from './rollMessage';
  */
 export function useShareRoll(isInOwlbear: boolean) {
   return useCallback(
-    (player: RollingPlayer, rolls: SingleDieRoll[], audience: 'everyone' | 'gm-only') => {
+    (
+      player: RollingPlayer,
+      rolls: SingleDieRoll[],
+      fixedSymbols: DieFace,
+      audience: 'everyone' | 'gm-only',
+    ) => {
       if (!isInOwlbear) return;
-      const message = createRollMessage(player, rolls);
+      const message = createRollMessage(player, rolls, fixedSymbols);
       if (audience === 'gm-only') {
         void OBR.broadcast.sendMessage(GM_ONLY_ROLL_CHANNEL, message, { destination: 'LOCAL' });
       } else {

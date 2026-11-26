@@ -25,6 +25,8 @@ body,
   padding: 0;
   box-sizing: border-box;
   background: var(--panel-color);
+  /* The window itself never scrolls. In a short window only the dice bar does. */
+  overflow: hidden;
 }
 
 /* ---- Difficulty chips, in a band across the top of the panel, above the tray ---- */
@@ -85,6 +87,7 @@ body,
   display: flex;
   flex: 1;
   min-width: 0;
+  min-height: 0;
 }
 
 /* The dice bar is a dark rounded panel: dice at the top, tools at the bottom. */
@@ -94,6 +97,10 @@ body,
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.5rem 0.4rem;
+  /* When the window is too short for every button, the bar scrolls on its own. */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff33 transparent;
 }
 
 /* A thin line separates the groups of dice, and the tools below them. */
@@ -107,6 +114,46 @@ body,
 .sidebar-toggles {
   padding-top: 0.5rem;
   border-top: 1px solid #ffffff22;
+}
+
+/* The buttons for adding symbols by hand: one under the other, as wide as a die button. */
+.fixed-symbols {
+  gap: 0.2rem;
+  width: 2.8rem;
+  align-self: center;
+}
+
+/* A symbol with its count beside it once one has been added. */
+.fixed-symbol-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 1.65rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.4rem;
+  background: #ffffff14;
+  color: #fff;
+  cursor: pointer;
+}
+
+.fixed-symbol-button:hover:not(:disabled) {
+  background: #ffffff26;
+}
+
+.fixed-symbol-button:disabled {
+  cursor: default;
+}
+
+/* A symbol that has been added is a little brighter. */
+.fixed-symbol-active {
+  background: #ffffff33;
+}
+
+.fixed-symbol-count {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 /* A die button is just the die drawing, with a count badge in the corner. */

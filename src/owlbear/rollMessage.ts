@@ -6,7 +6,8 @@
  * faces and the summary itself, instead of believing what the sender wrote.
  */
 import { DIE_FACES, DIE_KINDS_IN_ORDER } from '../dice/dieFaces';
-import type { DieKind, RollSummary, SingleDieRoll } from '../dice/dieTypes';
+import type { DieFace, DieKind, RollSummary, SingleDieRoll } from '../dice/dieTypes';
+import { createNoFixedSymbols, readFixedSymbols } from '../dice/fixedSymbols';
 import { summarizeRoll } from '../dice/summarizeRoll';
 
 /** What is sent over the network. Only the die kinds and the face that landed up. */
@@ -21,6 +22,8 @@ interface RollMessage {
   playerColor: string;
   /** One entry per die. */
   dice: { dieKind: DieKind; faceIndex: number }[];
+  /** Symbols the roller added by hand. Left out by older versions, which means none. */
+  fixedSymbols: DieFace;
 }
 
 /** A roll as shown in the shared log. */
@@ -31,6 +34,8 @@ export interface SharedRoll {
   playerName: string;
   playerColor: string;
   rolls: SingleDieRoll[];
+  /** Symbols the roller added by hand, which count with the dice in the summary. */
+  fixedSymbols: DieFace;
   summary: RollSummary;
   /** True when the roller is a GM. The background page works this out, the sender cannot claim it. */
   isFromGameMaster: boolean;
@@ -66,6 +71,7 @@ function createRollId(): string {
 export function createRollMessage(
   player: RollingPlayer,
   rolls: SingleDieRoll[],
+  fixedSymbols: DieFace = createNoFixedSymbols(),
   rolledAt: number = Date.now(),
 ): RollMessage {
   return {
@@ -73,6 +79,7 @@ export function createRollMessage(
     rolledAt,
     ...player,
     dice: rolls.map((roll) => ({ dieKind: roll.dieKind, faceIndex: roll.faceIndex })),
+    fixedSymbols,
   };
 }
 
@@ -93,6 +100,8 @@ function isHexColor(text: unknown): text is string {
 export function readRollMessage(received: unknown): SharedRoll | null {
   if (!isPlainObject(received)) return null;
   const { rollId, rolledAt, playerId, playerName, playerColor, dice } = received;
+  const fixedSymbols = readFixedSymbols(received.fixedSymbols);
+  if (!fixedSymbols) return null;
 
   if (typeof rollId !== 'string' || rollId === '' || rollId.length > 80) return null;
   if (typeof rolledAt !== 'number' || !Number.isFinite(rolledAt)) return null;
@@ -120,7 +129,8 @@ export function readRollMessage(received: unknown): SharedRoll | null {
     playerName: playerName.trim().slice(0, LONGEST_PLAYER_NAME) || 'Player',
     playerColor: isHexColor(playerColor) ? playerColor : FALLBACK_PLAYER_COLOR,
     rolls,
-    summary: summarizeRoll(rolls),
+    fixedSymbols,
+    summary: summarizeRoll(rolls, fixedSymbols),
     // The roller's role is not something a message can be trusted to say. The page that
     // receives the message looks it up and fills these in.
     isFromGameMaster: false,
