@@ -1,7 +1,11 @@
-# Cloudflare Pages reads this file. Owlbear Rodeo loads the extension from another
+# Cloudflare (Pages and Workers) reads this file. Owlbear Rodeo loads the extension from another
 # website, so every file must allow requests from other origins.
+# The other two lines stop browsers from guessing a file's type, and from telling other sites
+# which page a request came from.
 /*
   Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
 
 # Vite puts a hash in these file names, so a changed file always gets a new name
 # and the old one can be kept by the browser for a year.
