@@ -1,6 +1,7 @@
 /**
- * Dice sounds, made up on the spot with the browser's audio tools. Nothing is
- * played from a recording, so there are no sound files to license.
+ * Dice sounds. The recorded sounds (from Savage Worlds Dice, see the README's sound credits)
+ * play once they have loaded. Until then, and if they cannot be loaded, the sounds below play
+ * instead: short bursts of noise made up on the spot with the browser's audio tools.
  *
  * Every time a die hits something we play a very short burst of filtered
  * noise. What it hits changes how it sounds (a dull thump on the tray floor,

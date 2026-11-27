@@ -59,7 +59,7 @@ character belongs in a separate extension (see "Not in version 1").
 
 ### Story points
 
-- One pool of two-sided tokens for the whole table: light tokens for the players and dark tokens for the GM. Spending a token flips it to the other side, so pressing the other side undoes it. The two sides are drawn as coins with fixed colors, a pale coin with a sun and a near-black coin with a crescent moon, 22px wide (plain discs looked too much like the pips on the light and dark die, and a milled edge or inner ring turned to mush at pill size, so the marks are bold) (a ring and a disc in the text color looked reversed, since the "dark" disc showed up white on Owlbear's dark theme, and swapped again on its light theme). They are our own simple drawings, and the pill says "Players" and "GM" in its tooltips, so one pool serves Genesys and tables that use light and dark points without naming any game.
+- One pool of two-sided tokens for the whole table: light tokens for the players and dark tokens for the GM. Spending a token flips it to the other side, so pressing the other side undoes it. The two sides are drawn as coins with fixed colors, a pale coin with a sun and a near-black coin with a crescent moon, 22px wide. The colors are fixed because a ring and a disc in the text color looked reversed (the "dark" disc showed up white on Owlbear's dark theme, and swapped again on its light theme). Plain discs looked too much like the pips on the light and dark die, and a milled edge or inner ring turned to mush at pill size, so the marks are bold. They are our own simple drawings, and the pill says "Players" and "GM" in its tooltips, so one pool serves Genesys and tables that use light and dark points without naming any game.
 - The pool is two numbers (0 to 99) in the room's metadata (`STORY_POINTS_METADATA_KEY`), so it is the same for everyone, survives reloads and is there for late joiners. Metadata is shared with every extension in the room (16 kB in all), and anyone can write to it, so values are checked when read (`readStoryPointPool`). Changes are applied to the pool saved in the room (not to what the page showed) and saved one after another, so quick taps do not overwrite each other. If a save fails, the pill shows a small "!" and the console has the reason. Whether players are allowed to write room metadata is not documented, so test it with a player (if they cannot, spending would need to go through a message that the GM's page saves).
 - The pill is its own popover (`pool.html`, `src/storyPoints/StoryPointsApp.tsx`) in the top right corner, to the left of Owlbear's round collapse button, opened by the background page at start, so it is there even before the first roll. That corner holds the same things at every window size, while the bottom edge does not (the toolbar stretches across a narrow window and the scale button moves), so the bottom right was tried and dropped. Owlbear does not say where its collapse button is, so the position is an estimate in `src/storyPoints/poolPopovers.ts` to tune by eye. Owlbear places a popover at a fixed spot when it opens and has no event for a resized window (opening the browser's developer tools narrows it, and Owlbear's buttons move left while the popover stays), so the background page checks the window size twice a second (`src/owlbear/watchViewportSize.ts`) and, once a new size has held for two checks, closes and reopens the pill and the log in their corners (the log is still at the bottom right, which may crowd the bottom toolbar on a narrow window). The pill is drawn like Owlbear's own toolbars (measured from screenshots: the theme's background color with a 5% layer over it, see-through, which comes to `#2a2d3a` on the dark theme), not in the theme's darker "paper" color. Owlbear also blurs what is behind its panels, which a popover cannot do, so the pill is 85% opaque. Pressing a side spends one token there. A side with none is dimmed and does nothing.
 - Only the GM sees three dots at the end of the pill. They open the settings window (`pool-settings.html`) just below it, on Owlbear's own panel, closed by a click anywhere else. It sets each side's count with minus and plus buttons and has "Reset both to 0". Showing the dots only to the GM is not protection, since anyone can write room metadata.
@@ -136,16 +136,17 @@ models, the wooden tray model and its textures, the lighting file, the physics s
 tray and dice, and the collision shapes. Our code puts the Genesys symbols on the faces
 (`src/dice3d/ThrownDie.tsx`) and keeps the Genesys rules in `src/dice/`.
 
-Not brought over yet: its sound effects, dice styles, roll history, Owlbear Rodeo sync and
-popovers. The extension pieces will be added following its `src/plugin/` folder.
+Not brought over: its dice styles and its own roll history and sync. The roll log, the room sync,
+the popovers and the story point pool are our own code. The sound recordings were brought over
+(see "Sound").
 
 Known: the page cannot be hosted as a Claude artifact because model (.glb) and lighting (.hdr)
 files are not served there. Run it locally with `npm run dev`.
 
 ## Sounds, private rolls and settled dice
 
-- Sounds are generated in code (`src/audio/diceSounds.ts`), not played from recordings, so there
-  are no audio files to license. We did not copy the Savage Worlds Dice sound files because the
-  repo gives no credit or license note for them.
+- Sounds: the recordings from Savage Worlds Dice play once loaded, and sounds made up in code
+  (`src/audio/diceSounds.ts`) play until then and if loading fails. The recordings' original
+  source is still to be confirmed with the author (see "Sound" above).
 - The eye switch makes rolls private: only you see them, in the tray and in your own log.
 - A die is frozen in place once its result is read, so nothing can turn it afterwards.
