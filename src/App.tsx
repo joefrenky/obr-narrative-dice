@@ -27,6 +27,7 @@ import { DifficultyChips } from './ui/DifficultyChips';
 import { RollArrowIcon } from './ui/icons';
 import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
+import { TooltipLayer } from './ui/TooltipLayer';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
 import { usePoolToLoad } from './owlbear/usePoolToLoad';
@@ -197,6 +198,7 @@ export function App() {
 
   return (
     <main className="page">
+      <TooltipLayer />
       <div className="tray-row">
         <DiceBar
           pool={pool}
@@ -262,7 +264,6 @@ export function App() {
               {...pressHandlers}
               disabled={isRolling || totalDiceInPool === 0}
               aria-label="Roll dice"
-              title="Hold to throw harder"
             />
 
             {/* The Roll button floats over the dice waiting in the tray. */}

@@ -57,6 +57,12 @@ character belongs in a separate extension (see "Not in version 1").
 - The log always shows the real roller, marked "rolled by GM" when the GM rolls for someone.
 - Players can roll as their own tokens only. All rolls are logged.
 
+### Tooltips
+
+- Tooltips look like Owlbear's own (measured from a screenshot of its "Scene Controls" tooltip: a fully rounded label, white 11px medium text on `rgba(97, 97, 97, 0.92)`, the same in the light and dark themes). One `TooltipLayer` per page (`src/ui/TooltipLayer.tsx`) draws them for every element that has a `title`, so nothing is wrapped. While the pointer is over an element its `title` is set aside so the browser's own tooltip does not show, and it goes back on leaving, so a screen reader still reads it. Keyboard focus shows them too. Touch screens get none, since they cannot hover.
+- The dice page, the roll log, the story point pill and its settings window all use it. The pill's popover is only 40px tall, and a tooltip cannot be drawn outside its popover, so while the pointer is on a button the popover grows by 32px below the pill (`TOOLTIP_ROOM_IN_PIXELS`, through the same fit-to-content code that sizes the popover) and shrinks again a moment after the pointer leaves. That strip blocks the map under the pill only while a tooltip is pending. Its tooltips are kept to one line for that reason. The big tray button has no tooltip on purpose, since it covers the whole tray and the Roll button already says "Hold to throw harder".
+- A roll card's time shows the exact time on hover, with the date added for a roll from an earlier day (the log keeps rolls for 14 days, so no year is needed).
+
 ### Story points
 
 - One pool of two-sided tokens for the whole table: light tokens for the players and dark tokens for the GM. Spending a token flips it to the other side, so pressing the other side undoes it. The two sides are drawn as coins with fixed colors, a pale coin with a sun and a near-black coin with a crescent moon, 22px wide. The colors are fixed because a ring and a disc in the text color looked reversed (the "dark" disc showed up white on Owlbear's dark theme, and swapped again on its light theme). Plain discs looked too much like the pips on the light and dark die, and a milled edge or inner ring turned to mush at pill size, so the marks are bold. They are our own simple drawings, and the pill says "Players" and "GM" in its tooltips, so one pool serves Genesys and tables that use light and dark points without naming any game.

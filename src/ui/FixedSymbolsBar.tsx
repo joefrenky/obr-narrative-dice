@@ -7,6 +7,7 @@ import { SYMBOL_WORDS } from '../dice/describeResult';
 import { FIXED_SYMBOL_ORDER } from '../dice/fixedSymbols';
 import type { DieFace } from '../dice/dieTypes';
 import { SymbolIcon } from './SymbolIcon';
+import { withIndefiniteArticle } from './withIndefiniteArticle';
 
 interface FixedSymbolsBarProps {
   fixedSymbols: DieFace;
@@ -32,7 +33,7 @@ export function FixedSymbolsBar({ fixedSymbols, disabled, onChange }: FixedSymbo
               ? 'fixed-symbol-button fixed-symbol-active'
               : 'fixed-symbol-button'
           }
-          title={`Add a ${nameSymbol(symbol)} (right-click to remove one)`}
+          title={`Add ${withIndefiniteArticle(nameSymbol(symbol))} (right-click to remove one)`}
           aria-label={
             fixedSymbols[symbol] > 0
               ? `Add one ${nameSymbol(symbol)}, ${fixedSymbols[symbol]} added`
