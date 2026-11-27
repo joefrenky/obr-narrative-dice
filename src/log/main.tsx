@@ -1,6 +1,8 @@
 // Entry point of the roll log popover: attaches the log to the page.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { CrashMessage } from '../ui/CrashMessage';
+import { ErrorBoundary } from '../ui/ErrorBoundary';
 import '../fonts';
 import { LogApp } from './LogApp';
 import '../popoverPage.css';
@@ -12,6 +14,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <LogApp />
+    <ErrorBoundary fallback={<CrashMessage />}>
+      <LogApp />
+    </ErrorBoundary>
   </StrictMode>,
 );

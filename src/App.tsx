@@ -5,21 +5,23 @@
  * It runs inside Owlbear Rodeo as the extension popover (finished rolls are shared with
  * the room), and also on its own in a browser, which makes it easy to try out.
  */
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
 import type { DicePool, DieFace, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
 import { changeFixedSymbol, createNoFixedSymbols } from './dice/fixedSymbols';
+import { rollPoolAtRandom } from './dice/rollPoolAtRandom';
 import { summarizeRoll } from './dice/summarizeRoll';
 import { prepareDiceSounds, setDiceSoundOn } from './audio/diceSounds';
 import { useStoredValue } from './storage/useStoredValue';
 import { SOUND_ON_STORAGE_KEY } from './owlbear/pluginId';
 import { createDiceThrow } from './dice3d/diceThrow';
 import type { ThrownDieSpec } from './dice3d/diceThrow';
-import { DiceTray } from './dice3d/DiceTray';
 import { findDieHighlights } from './dice3d/findDieHighlights';
 import { useChargeToThrow } from './dice3d/useChargeToThrow';
+import { isWebGlAvailable } from './dice3d/webGlSupport';
 import { DiceBar } from './ui/DiceBar';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import { FixedSymbolsBar } from './ui/FixedSymbolsBar';
 import { DifficultyChips } from './ui/DifficultyChips';
 import { RollArrowIcon } from './ui/icons';
@@ -30,6 +32,18 @@ import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
 import { usePoolToLoad } from './owlbear/usePoolToLoad';
 import { useShareRoll } from './owlbear/useShareRoll';
 import './App.css';
+
+/**
+ * The 3D tray is loaded when the page first needs it, so the dice bar, the result and the rest of
+ * the page do not wait for the 3D library (most of the extension's size).
+ */
+const DiceTray = lazy(() =>
+  import('./dice3d/DiceTray').then((module) => ({ default: module.DiceTray })),
+);
+
+/** Shown in the tray while the 3D part loads, and when it is not available. */
+const THREE_D_UNAVAILABLE_MESSAGE =
+  "3D dice aren't available in this browser. You can still roll, and the result is shared as usual.";
 
 /** The pool shown when the page first opens. */
 const STARTING_POOL: DicePool = { ...createEmptyPool(), ability: 2, difficulty: 2 };
@@ -43,6 +57,10 @@ export function App() {
   const [thrownDice, setThrownDice] = useState<ThrownDieSpec[]>([]);
   const [throwNumber, setThrowNumber] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
+  // The 3D tray needs WebGL. Without it, or if the tray crashes, dice are rolled without it.
+  const [hasWebGl] = useState(isWebGlAvailable);
+  const [didThreeDFail, setDidThreeDFail] = useState(false);
+  const isThreeDOn = hasWebGl && !didThreeDFail;
   const [rolls, setRolls] = useState<SingleDieRoll[]>([]);
   const [summary, setSummary] = useState<RollSummary | null>(null);
   // Which settled dice stand out in the tray (blank ones fade, triumph and despair glow), by
@@ -71,7 +89,9 @@ export function App() {
     clearTray();
   });
 
-  const isPreviewing = thrownDice.length === 0;
+  // Dice wait in the tray until a roll has put dice or a result there. A roll without the 3D
+  // tray has a result but no thrown dice.
+  const isPreviewing = thrownDice.length === 0 && summary === null;
   const totalDiceInPool = DIE_KINDS_IN_ORDER.reduce((total, dieKind) => total + pool[dieKind], 0);
 
   // Holding the Roll button or the tray charges the throw, and letting go throws the dice.
@@ -135,10 +155,22 @@ export function App() {
     setFixedSymbols((currentSymbols) => changeFixedSymbol(currentSymbols, symbol, change));
   }
 
+  /** The 3D tray could not be drawn or crashed: carry on without it. */
+  function switchToRollingWithoutThreeD() {
+    setDidThreeDFail(true);
+    setIsRolling(false);
+    clearTray();
+  }
+
   /** Throws a pool into the tray: the pool you picked, unless another one is given. */
   function rollPoolInTray(speedMultiplier = 1, poolToRoll: DicePool = pool) {
     // Browsers only allow sound after a tap, so the audio is made ready here.
     prepareDiceSounds();
+    // Without the 3D tray every die just lands on a random face, and the result shows at once.
+    if (!isThreeDOn) {
+      finishRoll(rollPoolAtRandom(poolToRoll), {});
+      return;
+    }
     const nextThrowNumber = throwNumber + 1;
     setThrowNumber(nextThrowNumber);
     setSummary(null);
@@ -150,9 +182,14 @@ export function App() {
 
   /** Called when every die has stopped. Adds up the result. */
   function showResult(settledRolls: SingleDieRoll[]) {
+    finishRoll(settledRolls, findDieHighlights(settledRolls, thrownDice));
+  }
+
+  /** Shows the result of a roll and shares it with the room, whichever way the dice were rolled. */
+  function finishRoll(settledRolls: SingleDieRoll[], highlights: Record<string, DieHighlight>) {
     setRolls(settledRolls);
     setSummary(summarizeRoll(settledRolls, fixedSymbols));
-    setDieHighlights(findDieHighlights(settledRolls, thrownDice));
+    setDieHighlights(highlights);
     setIsRolling(false);
     // A private roll goes only to your own log. Everyone else never receives it.
     shareRoll(player, settledRolls, fixedSymbols, isRollPrivate ? 'private' : 'everyone');
@@ -195,13 +232,21 @@ export function App() {
           </div>
 
           <section className="tray" aria-label="Dice tray">
-            <DiceTray
-              previewPool={isPreviewing ? pool : createEmptyPool()}
-              chargeStartedAt={chargeStartedAt}
-              thrownDice={thrownDice}
-              dieHighlights={dieHighlights}
-              onAllDiceSettled={showResult}
-            />
+            {isThreeDOn ? (
+              <ErrorBoundary fallback={null} onError={switchToRollingWithoutThreeD}>
+                <Suspense fallback={<p className="tray-message">Loading dice…</p>}>
+                  <DiceTray
+                    previewPool={isPreviewing ? pool : createEmptyPool()}
+                    chargeStartedAt={chargeStartedAt}
+                    thrownDice={thrownDice}
+                    dieHighlights={dieHighlights}
+                    onAllDiceSettled={showResult}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            ) : (
+              <p className="tray-message">{THREE_D_UNAVAILABLE_MESSAGE}</p>
+            )}
 
             {/* The shade only shows while at least one die waits to be rolled. */}
             <div

@@ -465,6 +465,20 @@ button:disabled {
 }
 
 /* An invisible button over the whole tray, so pressing anywhere charges a roll. */
+/* A short note in the middle of the tray: while the 3D part loads, or when it cannot be used. */
+.tray-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: #ffffffa6;
+  font-size: 0.9rem;
+}
+
 .tray-tap-area {
   /* Holding with a finger must not scroll the page, select text or open a menu. */
   touch-action: none;

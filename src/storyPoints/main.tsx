@@ -1,6 +1,8 @@
 // Entry point of the story point pill popover: attaches the pill to the page.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { CrashMessage } from '../ui/CrashMessage';
+import { ErrorBoundary } from '../ui/ErrorBoundary';
 import '../fonts';
 import '../popoverPage.css';
 import { StoryPointsApp } from './StoryPointsApp';
@@ -12,6 +14,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <StoryPointsApp />
+    <ErrorBoundary fallback={<CrashMessage />}>
+      <StoryPointsApp />
+    </ErrorBoundary>
   </StrictMode>,
 );

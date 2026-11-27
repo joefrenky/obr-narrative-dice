@@ -1,6 +1,8 @@
 // Entry point: attaches the React app to the page.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { CrashMessage } from './ui/CrashMessage';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import './fonts';
 import { App } from './App';
 
@@ -11,6 +13,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary fallback={<CrashMessage />}>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

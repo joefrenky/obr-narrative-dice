@@ -1,0 +1,27 @@
+/* A short message in the middle of the window, in Owlbear's text color. */
+.crash-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  color: var(--obr-text, #eee);
+  font-size: 0.9rem;
+}
+
+.crash-message p {
+  margin: 0;
+}
+
+.crash-message button {
+  padding: 0.4rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

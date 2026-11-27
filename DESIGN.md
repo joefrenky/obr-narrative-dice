@@ -35,7 +35,7 @@ character belongs in a separate extension (see "Not in version 1").
   "Failure". Old saved logs and messages still load, because faces are rebuilt from the die
   kind and face number. Added by hand is not possible for pips, and fixed symbols stay six numbers.
 - Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
-- Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
+- Pool builder: tap to add dice, right-click to remove one. Upgrading and downgrading dice (for example from a story point) is not in the page. The rules were written and checked (an upgrade with nothing to swap adds a plain die, a downgrade with nothing to swap does nothing, upgrades go first) and then removed as unused. They are in the git history, in `src/dice/adjustPool.ts`.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
 - Added symbols: under the dice in the dice bar, six small buttons (success, failure, advantage, threat, triumph, despair) add symbols to the roll by hand, such as a talent's automatic advantage. Tap to add, right-click to remove, up to 9 of each. They count together with the dice when the result is worked out (`src/dice/fixedSymbols.ts`, `summarizeRoll`), show as an "Added" line in the breakdown, belong to one roll: they stay while you roll the same thing again, and go when you change the dice, the difficulty or the symbols after a roll, or clear the pool. The reroll button on a log card loads a roll's added symbols along with its dice. The buttons tell screen readers how many are added. The roll message carries them too (checked on receipt: whole numbers from 0 to 9, and a message from an older version without them means none), so every player's log card works out the same result. A card shows them as a "+ ✓2 ▲1" chip after the dice and as an "Added" line in its breakdown.
 - Result summary: a large "Success" or "Failure" headline over a row of the symbols left after cancelling (drawn like the die symbols; only symbols that apply show). Roll-again is top left and close (clears the tray) top right. It fades in once every die has stopped. Tapping the headline shows what each die rolled. After a throw, blank dice dim and triumph and despair dice glow. A private roll shows a crossed-out eye next to the headline. The result is announced to screen readers.
@@ -109,8 +109,17 @@ Static hosting (free tier). License: GPL-3.0 (changed from MIT because the proje
 
 ## Known follow-ups (found while building the 3D dice)
 
-- The production bundle is large (about 1.2 MB compressed), mostly three.js and the
-  physics engine. Load the 3D part lazily and split the code before release.
+- The 3D part is large (about 950 kB compressed for the tray, plus about 190 kB for the die
+  faces), mostly three.js and the physics engine. It is loaded when the dice page opens
+  (`React.lazy` in `src/App.tsx`, and the die icons in `src/ui/useDieIcons.ts`), so the dice bar
+  and the rest of the page appear first, and the log, pool and background pages never load it.
+  Loading it only when the first roll starts, or trimming three.js, would shrink it further.
+- If the browser has no WebGL 2 (`src/dice3d/webGlSupport.ts`), or the tray crashes or fails to
+  load, the page says so in the tray and rolls without it: every die lands on a random face
+  (`src/dice/rollPoolAtRandom.ts`) and the result is logged and shared like any other. Every
+  page is wrapped in an error boundary (`src/ui/ErrorBoundary.tsx`) that shows a short message
+  with a Reload button instead of a blank window. Whether the official Owlbear dice or Savage
+  Worlds Dice do the same is unknown.
 - A die can occasionally rest leaning against another die. Add a check that flags a
   die that is not lying flat, and offer to re-roll just that die.
 - The tray is wide, so on a narrow phone screen the camera needs to pull back.

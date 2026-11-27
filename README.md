@@ -50,7 +50,6 @@ comment at the top saying what it is for.
 | ------------------------------------------------ | --------------------------------- |
 | Change the symbols on a die face                 | `dieFaces.ts`                     |
 | Change how successes, advantages etc. cancel out | `summarizeRoll.ts`                |
-| Change the upgrade and downgrade rules           | `adjustPool.ts`                   |
 | Change the sounds                                | `diceSounds.ts`, `assets/sounds/` |
 | Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`       |
 | Change what is sent between players              | `owlbear/rollMessage.ts`          |

@@ -4,7 +4,6 @@
  * are ready this gives nothing, and the flat drawing is shown instead.
  */
 import { useEffect, useState } from 'react';
-import { renderDieIcons } from '../dice3d/renderDieIcons';
 import type { DieIconPictures } from '../dice3d/renderDieIcons';
 
 /** The one drawing job, shared by everything that asks. */
@@ -14,7 +13,8 @@ export function useDieIcons(): DieIconPictures | null {
   const [pictures, setPictures] = useState<DieIconPictures | null>(null);
 
   useEffect(() => {
-    iconDrawingJob ??= renderDieIcons();
+    // The drawing code uses the 3D library, so it is only loaded when the icons are first asked for.
+    iconDrawingJob ??= import('../dice3d/renderDieIcons').then((module) => module.renderDieIcons());
     let isStillShown = true;
     iconDrawingJob.then(
       (drawnPictures) => {
