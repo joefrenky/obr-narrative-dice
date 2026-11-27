@@ -5,8 +5,10 @@ are not lost. Change it when a decision changes.
 
 ## What this is
 
-A 3D narrative dice roller, shared roll log, initiative tracker and story
-point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
+A 3D narrative dice roller, shared roll log and story point pool for Owlbear
+Rodeo. Unofficial, made for Genesys-compatible games. The extension covers what
+the table needs around a roll. Anything about tokens on the map or about a
+character belongs in a separate extension (see "Not in version 1").
 
 ## Version 1 scope
 
@@ -48,12 +50,6 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 - The log always shows the real roller, marked "rolled by GM" when the GM rolls for someone.
 - Players can roll as their own tokens only. All rolls are logged.
 
-### Initiative
-
-- Genesys slots: rolls sort into slots, each marked PC or NPC, and the acting
-  character picks who uses the next slot. Shared view for players.
-- TO CHECK against the rulebook once there is a first version.
-
 ### Story points
 
 - One pool of two-sided tokens for the whole table: light tokens for the players and dark tokens for the GM. Spending a token flips it to the other side, so pressing the other side undoes it. The two sides are drawn as a pale disc and a near-black disc with fixed colors (a ring and a disc in the text color looked reversed, since the "dark" disc showed up white on Owlbear's dark theme, and swapped again on its light theme). They are our own simple drawings, and the pill says "Players" and "GM" in its tooltips, so one pool serves Genesys and tables that use light and dark points without naming any game.
@@ -69,6 +65,15 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 ## Not in version 1
 
 Saved pools, probability preview, character sheets, token conditions.
+
+Initiative tracker: planned as a separate extension, not part of this one. It works with the
+tokens on the map (adding a token to the order from its context menu), not with dice, and it
+needs none of the 3D engine, which makes up most of this extension's size. Genesys initiative
+uses turn slots marked PC or NPC that characters fill as they act, instead of a number for each
+character (TO CHECK against the rulebook). Before building it, try the existing initiative trackers
+(the official one and the community ones) with a Genesys example, because one of them may already
+be enough. A link from a roll to a slot would work through our roll channel, which any extension
+in the room can listen to, but that ties the tracker to our message format, so it is left for later.
 
 Also left out on purpose:
 

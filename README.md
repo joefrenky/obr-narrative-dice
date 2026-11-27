@@ -1,12 +1,13 @@
 # Narrative Dice for Owlbear Rodeo
 
-A 3D narrative dice roller, shared roll log, initiative tracker and story point pool for
+A 3D narrative dice roller, shared roll log and story point pool for
 [Owlbear Rodeo](https://owlbear.rodeo). Unofficial, made for Genesys-compatible games.
 Not affiliated with Fantasy Flight Games or Edge Studio. The dice symbols are original drawings.
 The 3D dice, tray, lighting and sounds come from Savage Worlds Dice (see License and credits below).
 
 **Status: early development.** The dice rules, the 3D dice page, the shared roll log and the story point pool work.
-Initiative and more GM tools are still to come. See [DESIGN.md](DESIGN.md) for the plan.
+An initiative tracker is not part of this extension. It is meant to be a separate one, since it works
+with the tokens on the map and not with dice. See [DESIGN.md](DESIGN.md) for the plan.
 
 ## Running it
 

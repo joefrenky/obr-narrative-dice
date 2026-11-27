@@ -1,7 +1,7 @@
 {
   "name": "narrative-dice-obr",
   "version": "0.1.0",
-  "description": "A 3D narrative dice roller, roll log, initiative tracker and story point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.",
+  "description": "A 3D narrative dice roller, roll log and story point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.",
   "license": "GPL-3.0",
   "private": true,
   "type": "module",
