@@ -517,6 +517,52 @@ button:disabled {
   cursor: pointer;
 }
 
+/* The symbols added by hand, listed under the clear cross while the setup waits. Only a label: presses go through to the tray. */
+.added-symbols-note {
+  position: absolute;
+  top: 2.9rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 0.85rem;
+  list-style: none;
+  pointer-events: none;
+}
+
+.added-symbols-note li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* Takes the place of the Roll button while only symbols are in the pool, in the same lettering. */
+.tray-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 /* ---- Hide and sound switches at the bottom of the dice bar ---- */
 .sidebar-toggles {
   display: flex;
