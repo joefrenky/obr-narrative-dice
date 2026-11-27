@@ -13,7 +13,7 @@ import OBR from '@owlbear-rodeo/sdk';
 import { POOL_POPOVER_ID, POOL_SETTINGS_POPOVER_ID } from '../owlbear/pluginId';
 
 /** Wide enough for the pill with the GM's three dots and the "could not save" mark. */
-const POOL_POPOVER_WIDTH = 190;
+const POOL_POPOVER_WIDTH = 202;
 /** The pill's own height (36px) and the 2px of room around it. The page resizes the popover to fit. */
 const POOL_POPOVER_HEIGHT = 40;
 /** How far the popover's right edge is from the right edge of the window: the collapse button (about 40px wide, 10px from the edge), a gap, and the 2px of room around the pill. */
