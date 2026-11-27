@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
   LOG_CLEAR_CHANNEL,
+  LOG_HEIGHT_CHANNEL,
   LOG_OPEN_STORAGE_KEY,
   LOG_POPOVER_ID,
   LOG_SEEN_STORAGE_KEY,
@@ -25,6 +26,15 @@ import { useStoredValue } from '../storage/useStoredValue';
 
 /** How often the "5m ago" wording is brought up to date, in milliseconds. */
 const CLOCK_UPDATE_MILLISECONDS = 30_000;
+
+/**
+ * Tells the background page how tall the log is. When the window is resized the background page
+ * opens the log again, and Owlbear can ignore a height sent while a popover is still opening, so
+ * the background page opens it at this height from the start.
+ */
+function reportLogHeight(height: number) {
+  void OBR.broadcast.sendMessage(LOG_HEIGHT_CHANNEL, height, { destination: 'LOCAL' });
+}
 
 export function LogApp() {
   const { isInOwlbear, player } = useOwlbearPlayer();
@@ -51,7 +61,7 @@ export function LogApp() {
 
   // The popover is only as tall as the log.
   const contentRef = useRef<HTMLDivElement>(null);
-  useFitPopoverToContent(isInOwlbear, LOG_POPOVER_ID, contentRef);
+  useFitPopoverToContent(isInOwlbear, LOG_POPOVER_ID, contentRef, reportLogHeight);
 
   /** Closing the log counts every roll so far as seen. Opening it shows them. */
   function toggleOpen() {

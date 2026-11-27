@@ -14,6 +14,7 @@ import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
   LOG_CLEAR_CHANNEL,
   LOG_CLEARED_AT_METADATA_KEY,
+  LOG_HEIGHT_CHANNEL,
   LOG_POPOVER_ID,
   LOG_REQUEST_CHANNEL,
   LOG_STATE_CHANNEL,
@@ -44,6 +45,9 @@ const LOG_POPOVER_RIGHT_MARGIN = 16;
 const LOG_POPOVER_BOTTOM_MARGIN = 46;
 /** The log resizes itself as soon as it has loaded, so this only has to be roughly right. */
 const LOG_POPOVER_STARTING_HEIGHT = 120;
+
+/** The log's height as its page last reported it. The log is opened at this height, as it is opened again after every window resize. */
+let logPopoverHeight = LOG_POPOVER_STARTING_HEIGHT;
 
 const rollLog = createRollLog();
 
@@ -76,7 +80,7 @@ async function openLogPopoverOnce(): Promise<boolean> {
       id: LOG_POPOVER_ID,
       url: '/log.html',
       width: LOG_POPOVER_WIDTH,
-      height: LOG_POPOVER_STARTING_HEIGHT,
+      height: logPopoverHeight,
       anchorReference: 'POSITION',
       anchorPosition: {
         left: viewportWidth - LOG_POPOVER_RIGHT_MARGIN,
@@ -192,6 +196,14 @@ OBR.onReady(() => {
     });
   });
 
+  // The log page reports its height, to open it at that height again after a window resize.
+  // A height of 1 is an empty log, which is not worth remembering.
+  OBR.broadcast.onMessage(LOG_HEIGHT_CHANNEL, (event) => {
+    if (typeof event.data === 'number' && Number.isFinite(event.data) && event.data > 1) {
+      logPopoverHeight = Math.round(event.data);
+    }
+  });
+
   // A page that opens later asks for the log, since it missed the earlier updates.
   OBR.broadcast.onMessage(LOG_REQUEST_CHANNEL, publishLog);
 
@@ -201,6 +213,8 @@ OBR.onReady(() => {
     void isSentByGameMaster(event.connectionId).then(async (isGameMaster) => {
       if (!isGameMaster) return;
       rollLog.clear();
+      // The next roll opens a fresh log, whose height is not known yet.
+      logPopoverHeight = LOG_POPOVER_STARTING_HEIGHT;
       void closeLogPopover();
       if (!(await isOwnConnection(event.connectionId))) return;
       try {
