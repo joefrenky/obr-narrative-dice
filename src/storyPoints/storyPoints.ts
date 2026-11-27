@@ -18,6 +18,15 @@ export type PoolSide = 'light' | 'dark';
 /** Who each side belongs to, as shown on the pill and in the settings. */
 export const POOL_SIDE_OWNERS: Record<PoolSide, string> = { light: 'Players', dark: 'GM' };
 
+/** The same owners inside a sentence, such as "Spend one of the players' points". */
+export const POOL_SIDE_OWNERS_IN_SENTENCES: Record<
+  PoolSide,
+  { plain: string; possessive: string }
+> = {
+  light: { plain: 'The players', possessive: "the players'" },
+  dark: { plain: 'The GM', possessive: "the GM's" },
+};
+
 /** Neither side holds more than this, which keeps the numbers short enough for the pill. */
 export const MOST_POINTS_PER_SIDE = 99;
 

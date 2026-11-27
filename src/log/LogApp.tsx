@@ -18,6 +18,7 @@ import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
 import { LogPanel } from './LogPanel';
 import { countUnseenRolls } from './unseenRolls';
 import { useFitPopoverToContent } from './useFitPopoverToContent';
+import { TooltipLayer } from '../ui/TooltipLayer';
 import { useRollLog } from './useRollLog';
 import { useRollSound } from './useRollSound';
 import { useStoredValue } from '../storage/useStoredValue';
@@ -70,6 +71,7 @@ export function LogApp() {
 
   return (
     <div ref={contentRef}>
+      <TooltipLayer />
       <LogPanel
         rolls={rolls}
         now={now}

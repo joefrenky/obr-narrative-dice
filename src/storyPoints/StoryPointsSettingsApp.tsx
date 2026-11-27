@@ -8,8 +8,9 @@ import { POOL_SETTINGS_POPOVER_ID } from '../owlbear/pluginId';
 import { useFitPopoverToContent } from '../log/useFitPopoverToContent';
 import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
 import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
+import { TooltipLayer } from '../ui/TooltipLayer';
 import { PointIcon } from './PointIcon';
-import { POOL_SIDE_OWNERS } from './storyPoints';
+import { POOL_SIDE_OWNERS, POOL_SIDE_OWNERS_IN_SENTENCES } from './storyPoints';
 import type { PoolSide } from './storyPoints';
 import { useStoryPointPool } from './useStoryPointPool';
 import './storyPoints.css';
@@ -25,6 +26,7 @@ export function StoryPointsSettingsApp() {
   /** One row: the side, its token count, and buttons to take one away or add one. */
   function renderRow(side: PoolSide, count: number) {
     const owner = POOL_SIDE_OWNERS[side];
+    const possessiveOwner = POOL_SIDE_OWNERS_IN_SENTENCES[side].possessive;
     return (
       <div className="pool-row">
         <span className="pool-row-name">
@@ -35,7 +37,8 @@ export function StoryPointsSettingsApp() {
           type="button"
           className="pool-step-button"
           onClick={() => change(side, -1)}
-          aria-label={`Remove one ${owner} point`}
+          aria-label={`Remove one of ${possessiveOwner} points`}
+          title={`Remove one of ${possessiveOwner} points`}
         >
           −
         </button>
@@ -46,7 +49,8 @@ export function StoryPointsSettingsApp() {
           type="button"
           className="pool-step-button"
           onClick={() => change(side, 1)}
-          aria-label={`Add one ${owner} point`}
+          aria-label={`Add one to ${possessiveOwner} points`}
+          title={`Add one to ${possessiveOwner} points`}
         >
           +
         </button>
@@ -56,6 +60,7 @@ export function StoryPointsSettingsApp() {
 
   return (
     <div ref={contentRef} className="pool-settings">
+      <TooltipLayer />
       <h1>Story points</h1>
       {renderRow('light', pool.lightPoints)}
       {renderRow('dark', pool.darkPoints)}
