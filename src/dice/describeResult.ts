@@ -19,7 +19,7 @@ export interface SymbolCount {
 export type DieHighlight = 'blank' | 'triumph' | 'despair';
 
 /** The words for each symbol, singular and plural. */
-const SYMBOL_WORDS: Record<ResultSymbol, { singular: string; plural: string }> = {
+export const SYMBOL_WORDS: Record<ResultSymbol, { singular: string; plural: string }> = {
   success: { singular: 'success', plural: 'successes' },
   failure: { singular: 'failure', plural: 'failures' },
   advantage: { singular: 'advantage', plural: 'advantages' },

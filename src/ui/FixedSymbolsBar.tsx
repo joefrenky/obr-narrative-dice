@@ -1,8 +1,9 @@
 /**
- * Six small buttons in the dice bar, one under the other, for adding symbols to the roll by hand, such as the
- * automatic advantage a talent gives. Tap one to add a symbol (the count shows next to the symbol),
+ * Eight small buttons in the dice bar, one under the other, for adding symbols to the roll by hand, such as the
+ * automatic advantage a talent gives, or a light or dark pip. Tap one to add a symbol (the count shows next to the symbol),
  * right-click it to remove one. The symbols are counted together with the dice.
  */
+import { SYMBOL_WORDS } from '../dice/describeResult';
 import { FIXED_SYMBOL_ORDER } from '../dice/fixedSymbols';
 import type { DieFace } from '../dice/dieTypes';
 import { SymbolIcon } from './SymbolIcon';
@@ -11,6 +12,12 @@ interface FixedSymbolsBarProps {
   fixedSymbols: DieFace;
   disabled: boolean;
   onChange: (symbol: keyof DieFace, change: number) => void;
+}
+
+/** The name of a symbol for a tooltip or a screen reader: "advantage", "light pip". */
+function nameSymbol(symbol: keyof DieFace): string {
+  const word = SYMBOL_WORDS[symbol].singular;
+  return symbol === 'lightSide' || symbol === 'darkSide' ? `${word} pip` : word;
 }
 
 export function FixedSymbolsBar({ fixedSymbols, disabled, onChange }: FixedSymbolsBarProps) {
@@ -25,11 +32,11 @@ export function FixedSymbolsBar({ fixedSymbols, disabled, onChange }: FixedSymbo
               ? 'fixed-symbol-button fixed-symbol-active'
               : 'fixed-symbol-button'
           }
-          title={`Add a ${symbol} (right-click to remove one)`}
+          title={`Add a ${nameSymbol(symbol)} (right-click to remove one)`}
           aria-label={
             fixedSymbols[symbol] > 0
-              ? `Add one ${symbol}, ${fixedSymbols[symbol]} added`
-              : `Add one ${symbol}`
+              ? `Add one ${nameSymbol(symbol)}, ${fixedSymbols[symbol]} added`
+              : `Add one ${nameSymbol(symbol)}`
           }
           disabled={disabled}
           onClick={() => onChange(symbol, 1)}
