@@ -75,6 +75,10 @@
   cursor: default;
 }
 
+.pool-side-button-empty svg {
+  opacity: 0.45;
+}
+
 .pool-warning {
   display: flex;
   align-items: center;
