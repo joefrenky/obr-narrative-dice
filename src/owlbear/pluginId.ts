@@ -41,6 +41,9 @@ export const LOG_REQUEST_CHANNEL = getPluginId('log-request');
 /** The background page sends the whole log on this channel. Only used on one player's own pages. */
 export const LOG_STATE_CHANNEL = getPluginId('log-state');
 
+/** The log page tells the background page how tall it is, so the background page can open it at that height again. Only used on one player's own pages. */
+export const LOG_HEIGHT_CHANNEL = getPluginId('log-height');
+
 /** A GM sends this to everyone to empty the roll log. Each background page checks that the sender really is a GM. */
 export const LOG_CLEAR_CHANNEL = getPluginId('log-clear');
 
