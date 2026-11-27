@@ -5,8 +5,12 @@
  * (dice, faces, pools and roll results) that the other dice files pass around.
  */
 
-/** The six kinds of narrative die. */
-export type DieKind = 'boost' | 'setback' | 'ability' | 'difficulty' | 'proficiency' | 'challenge';
+/**
+ * The seven kinds of die: the six narrative dice, and the light and dark die. The light and
+ * dark die is not part of the success and advantage rules. It only shows light and dark pips.
+ */
+export type DieKind =
+  'boost' | 'setback' | 'ability' | 'difficulty' | 'proficiency' | 'challenge' | 'force';
 
 /**
  * The symbols printed on one face of a die.
@@ -23,6 +27,10 @@ export interface DieFace {
   threat: number;
   triumph: number;
   despair: number;
+  /** Light pips, shown only by the light and dark die. */
+  lightSide: number;
+  /** Dark pips, shown only by the light and dark die. */
+  darkSide: number;
 }
 
 /** How many dice of each kind are in a pool. */
@@ -55,6 +63,15 @@ export interface RollSummary {
   triumphCount: number;
   /** Number of despair symbols rolled. Despairs never cancel triumphs. */
   despairCount: number;
+  /** Number of light pips rolled. They are only counted, and never cancel dark pips. */
+  lightSideCount: number;
+  /** Number of dark pips rolled. They are only counted, and never cancel light pips. */
+  darkSideCount: number;
+  /**
+   * True when the roll can succeed or fail, which is every roll except one made only of light
+   * and dark dice. A roll without an outcome has no "Success" or "Failure" to show.
+   */
+  hasOutcome: boolean;
   /** True when there is at least one net success. A tie counts as a failure. */
   isSuccessful: boolean;
 }

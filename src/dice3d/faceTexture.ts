@@ -9,6 +9,7 @@
  *   threat    = an outline of a triangle (hollow)
  *   triumph   = a solid star
  *   despair   = a solid skull
+ *   lightSide = a pale disc, darkSide = a near-black disc (the light and dark die)
  *
  * A die can land at any angle, so "pointing up" versus "pointing down" cannot
  * be read reliably. That is why good and bad symbols differ in shape, and in
@@ -17,8 +18,10 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import type { DieFace } from '../dice/dieTypes';
 import { SKULL_PATH_DATA } from '../dice/skullShape';
+import { PIP_COLORS } from './dieAppearance';
 
-type SymbolName = 'success' | 'failure' | 'advantage' | 'threat' | 'triumph' | 'despair';
+type SymbolName =
+  'success' | 'failure' | 'advantage' | 'threat' | 'triumph' | 'despair' | 'lightSide' | 'darkSide';
 
 /** The order symbols are drawn in when a face shows more than one. */
 const SYMBOL_DRAWING_ORDER: readonly SymbolName[] = [
@@ -28,6 +31,8 @@ const SYMBOL_DRAWING_ORDER: readonly SymbolName[] = [
   'failure',
   'advantage',
   'threat',
+  'lightSide',
+  'darkSide',
 ];
 
 /** Size of the square picture drawn for each face, in pixels. */
@@ -82,6 +87,24 @@ function drawStar(
   }
   context.closePath();
   fillOrOutline(context, isSolid);
+}
+
+/** Draws a pip: a disc in its own colors (pale or near-black), with an edge in the opposite shade. */
+function drawPip(
+  context: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  radius: number,
+  side: 'light' | 'dark',
+) {
+  context.save();
+  context.fillStyle = PIP_COLORS[side].fill;
+  context.strokeStyle = PIP_COLORS[side].edge;
+  context.beginPath();
+  context.arc(centerX, centerY, radius * 0.86, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+  context.restore();
 }
 
 /** The skull as a shape that can be drawn on the canvas, made once. */
@@ -169,6 +192,12 @@ function drawSymbol(
       break;
     case 'despair':
       drawSkull(context, centerX, centerY, radius);
+      break;
+    case 'lightSide':
+      drawPip(context, centerX, centerY, radius, 'light');
+      break;
+    case 'darkSide':
+      drawPip(context, centerX, centerY, radius, 'dark');
       break;
   }
 }

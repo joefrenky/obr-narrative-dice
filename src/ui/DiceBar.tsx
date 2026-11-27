@@ -7,9 +7,10 @@ import type { DicePool, DieKind } from '../dice/dieTypes';
 import { DIE_APPEARANCE } from '../dice3d/dieAppearance';
 import { DieIcon } from './DieIcon';
 
-/** The dice shown in the bar, in two groups with a gap between them. */
+/** The dice shown in the bar, in three groups with a gap between them. */
 const HELPFUL_DICE: readonly DieKind[] = ['proficiency', 'ability', 'boost'];
 const OPPOSING_DICE: readonly DieKind[] = ['challenge', 'difficulty', 'setback'];
+const LIGHT_AND_DARK_DICE: readonly DieKind[] = ['force'];
 
 interface DiceBarProps {
   pool: DicePool;
@@ -50,6 +51,7 @@ export function DiceBar({ pool, disabled, onAddDie, onRemoveDie, children }: Dic
     <div className="dice-bar" role="group" aria-label="Dice">
       <div className="dice-bar-group">{HELPFUL_DICE.map(renderDieButton)}</div>
       <div className="dice-bar-group">{OPPOSING_DICE.map(renderDieButton)}</div>
+      <div className="dice-bar-group">{LIGHT_AND_DARK_DICE.map(renderDieButton)}</div>
       {children}
     </div>
   );

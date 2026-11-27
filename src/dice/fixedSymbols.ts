@@ -2,7 +2,8 @@
  * Fixed symbols: symbols added to a roll by hand, such as the "automatic advantage" a talent
  * or a piece of gear gives. They are counted together with the symbols on the dice.
  *
- * They are stored like the symbols of a die face, one number per kind of symbol.
+ * They are stored like the symbols of a die face, one number per kind of symbol. Only the six
+ * narrative symbols can be added by hand. The light and dark pips are always zero here.
  */
 import type { DieFace } from './dieTypes';
 
@@ -24,7 +25,16 @@ export const FIXED_SYMBOL_ORDER: readonly (keyof DieFace)[] = [
 
 /** No fixed symbols at all. */
 export function createNoFixedSymbols(): DieFace {
-  return { success: 0, failure: 0, advantage: 0, threat: 0, triumph: 0, despair: 0 };
+  return {
+    success: 0,
+    failure: 0,
+    advantage: 0,
+    threat: 0,
+    triumph: 0,
+    despair: 0,
+    lightSide: 0,
+    darkSide: 0,
+  };
 }
 
 /** Adds or removes some of one symbol, staying between none and the most allowed. */

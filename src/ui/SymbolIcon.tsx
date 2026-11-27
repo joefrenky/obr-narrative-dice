@@ -4,11 +4,13 @@
  *   success = a check mark in a ring       failure = a cross in a ring
  *   advantage = a solid triangle pointing up     threat = a hollow triangle pointing down
  *   triumph = a solid star                 despair = a solid skull
+ *   light = a pale disc                    dark = a near-black disc
  *
  * It is drawn in the current text color and scales with its `size`.
  */
 import type { ResultSymbol } from '../dice/describeResult';
 import { SKULL_PATH_DATA } from '../dice/skullShape';
+import { PIP_COLORS } from '../dice3d/dieAppearance';
 
 /** The picture is drawn in a 100 by 100 box. The middle is at 50, 50. */
 const MIDDLE = 50;
@@ -77,6 +79,16 @@ export function SymbolIcon({ symbol, size = 22 }: SymbolIconProps) {
       {symbol === 'advantage' && <polygon points={UP_TRIANGLE_POINTS} />}
       {symbol === 'threat' && <polygon points={DOWN_TRIANGLE_POINTS} />}
       {symbol === 'triumph' && <polygon points={STAR_POINTS} />}
+      {/* The light and dark pips keep their own colors, so they look right on any background. */}
+      {(symbol === 'lightSide' || symbol === 'darkSide') && (
+        <circle
+          cx={MIDDLE}
+          cy={MIDDLE}
+          r={RADIUS * 0.88}
+          fill={PIP_COLORS[symbol === 'lightSide' ? 'light' : 'dark'].fill}
+          stroke={PIP_COLORS[symbol === 'lightSide' ? 'light' : 'dark'].edge}
+        />
+      )}
       {/* The skull is filled, with holes for the eyes and nose, and has no outline. */}
       {symbol === 'despair' && (
         <path d={SKULL_PATH_DATA} fill="currentColor" fillRule="evenodd" stroke="none" />

@@ -12,7 +12,17 @@ function fakeRoll(symbols: Partial<DieFace>): SingleDieRoll {
   return {
     dieKind: 'ability',
     faceIndex: 0,
-    face: { success: 0, failure: 0, advantage: 0, threat: 0, triumph: 0, despair: 0, ...symbols },
+    face: {
+      success: 0,
+      failure: 0,
+      advantage: 0,
+      threat: 0,
+      triumph: 0,
+      despair: 0,
+      lightSide: 0,
+      darkSide: 0,
+      ...symbols,
+    },
   };
 }
 
@@ -23,6 +33,9 @@ describe('summarizeRoll', () => {
       netAdvantageCount: 0,
       triumphCount: 0,
       despairCount: 0,
+      lightSideCount: 0,
+      darkSideCount: 0,
+      hasOutcome: true,
       isSuccessful: false,
     });
   });
@@ -95,5 +108,33 @@ describe('summarizeRoll', () => {
     expect(summary.netSuccessCount).toBe(2);
     expect(summary.netAdvantageCount).toBe(-2);
     expect(summary.triumphCount).toBe(1);
+  });
+
+  describe('light and dark dice', () => {
+    function forceRoll(symbols: Partial<DieFace>): SingleDieRoll {
+      return { ...fakeRoll(symbols), dieKind: 'force' };
+    }
+
+    it('counts light and dark pips without cancelling them', () => {
+      const summary = summarizeRoll([forceRoll({ lightSide: 2 }), forceRoll({ darkSide: 1 })]);
+      expect(summary.lightSideCount).toBe(2);
+      expect(summary.darkSideCount).toBe(1);
+    });
+
+    it('does not change success when mixed with narrative dice', () => {
+      const summary = summarizeRoll([fakeRoll({ success: 1 }), forceRoll({ darkSide: 2 })]);
+      expect(summary.netSuccessCount).toBe(1);
+      expect(summary.isSuccessful).toBe(true);
+      expect(summary.hasOutcome).toBe(true);
+    });
+
+    it('has no outcome when only light and dark dice are rolled', () => {
+      expect(summarizeRoll([forceRoll({ lightSide: 1 })]).hasOutcome).toBe(false);
+    });
+
+    it('has an outcome again when symbols are added by hand', () => {
+      const fixedSymbols = { ...createNoFixedSymbols(), success: 1 };
+      expect(summarizeRoll([forceRoll({ lightSide: 1 })], fixedSymbols).hasOutcome).toBe(true);
+    });
   });
 });

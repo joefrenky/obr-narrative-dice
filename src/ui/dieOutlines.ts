@@ -9,4 +9,5 @@ export const DIE_OUTLINES: Record<DieKind, string> = {
   difficulty: 'M20 2 L37 20 L20 38 L3 20 Z',
   proficiency: 'M20 2 L33 7 L38 20 L33 33 L20 38 L7 33 L2 20 L7 7 Z',
   challenge: 'M20 2 L33 7 L38 20 L33 33 L20 38 L7 33 L2 20 L7 7 Z',
+  force: 'M20 2 L33 7 L38 20 L33 33 L20 38 L7 33 L2 20 L7 7 Z',
 };

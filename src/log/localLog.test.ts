@@ -75,3 +75,17 @@ describe('unpackLog skips what it cannot read', () => {
     expect(unpackLog(damaged, NOW).map((roll) => roll.rollId)).toEqual(['a']);
   });
 });
+
+describe('the light and dark die in the saved log', () => {
+  it('round-trips a roll made with it', () => {
+    const face = DIE_FACES.force[9];
+    if (!face) throw new Error('The light and dark die has no tenth face');
+    const dice: SingleDieRoll[] = [{ dieKind: 'force', faceIndex: 9, face }];
+    const roll = readRollMessage(
+      createRollMessage(PLAYER, dice, createNoFixedSymbols(), NOW - 1000),
+    );
+    if (!roll) throw new Error('The test roll was not valid');
+    const [restored] = unpackLog(throughStorage([roll]), NOW);
+    expect(restored?.rolls[0]?.face.lightSide).toBe(2);
+  });
+});

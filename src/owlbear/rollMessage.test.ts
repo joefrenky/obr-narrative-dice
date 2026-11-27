@@ -149,3 +149,37 @@ describe('addRollToLog', () => {
     expect(log.map((roll) => roll.rollId)).toEqual(['c', 'b']);
   });
 });
+
+describe('the light and dark die in messages', () => {
+  function rollLightAndDarkDie(faceIndex: number): SingleDieRoll {
+    const face = DIE_FACES.force[faceIndex];
+    if (!face) throw new Error('Test used a face that does not exist');
+    return { dieKind: 'force', faceIndex, face };
+  }
+
+  it('survives the trip and is counted as light or dark', () => {
+    const message = createRollMessage(PLAYER, [rollLightAndDarkDie(11), rollLightAndDarkDie(0)]);
+    const received = readRollMessage(JSON.parse(JSON.stringify(message)));
+    expect(received?.summary.lightSideCount).toBe(2);
+    expect(received?.summary.darkSideCount).toBe(1);
+    expect(received?.summary.hasOutcome).toBe(false);
+  });
+
+  it('is rejected when the face number does not exist', () => {
+    const message = createRollMessage(PLAYER, [rollLightAndDarkDie(0)]);
+    expect(readRollMessage({ ...message, dice: [{ dieKind: 'force', faceIndex: 12 }] })).toBeNull();
+  });
+
+  it('still reads a message that was sent before the die existed', () => {
+    const message = createRollMessage(PLAYER, [rollAbilityDie(0)]);
+    const olderFixedSymbols = {
+      success: 0,
+      failure: 0,
+      advantage: 0,
+      threat: 0,
+      triumph: 0,
+      despair: 0,
+    };
+    expect(readRollMessage({ ...message, fixedSymbols: olderFixedSymbols })).not.toBeNull();
+  });
+});

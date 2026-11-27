@@ -31,7 +31,19 @@ export const DIE_APPEARANCE: Record<DieKind, DieAppearance> = {
     symbolColor: '#3a2a00',
   },
   challenge: { label: 'Challenge', bodyColor: '#c3312c', symbolColor: '#ffffff' },
+  // The pips have their own colors (see PIP_COLORS), so the body is a middle gray that shows both.
+  force: { label: 'Light and dark', bodyColor: '#8d93a8', symbolColor: '#ffffff' },
 };
+
+/**
+ * The two sides of a light or dark pip and of a story point token: a pale disc and a near-black
+ * disc, each with an edge in the opposite shade. The colors are fixed and do not follow the
+ * text color, so the light side always looks light and the dark side always looks dark.
+ */
+export const PIP_COLORS = {
+  light: { fill: '#f4f4f6', edge: '#3b3f52' },
+  dark: { fill: '#14161f', edge: '#c9cad3' },
+} as const;
 
 /** The glow of a triumph die and a despair die, in the tray and on the roll log's cards. */
 export const HIGHLIGHT_GLOW_COLORS = { triumph: '#ffd34d', despair: '#ff4a3d' } as const;

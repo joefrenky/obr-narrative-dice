@@ -19,6 +19,8 @@ function makeFace(symbols: Partial<DieFace> = {}): DieFace {
     threat: 0,
     triumph: 0,
     despair: 0,
+    lightSide: 0,
+    darkSide: 0,
     ...symbols,
   };
 }
@@ -35,6 +37,10 @@ const twoFailures = makeFace({ failure: 2 });
 const threat = makeFace({ threat: 1 });
 const twoThreats = makeFace({ threat: 2 });
 const failureAndThreat = makeFace({ failure: 1, threat: 1 });
+const darkSide = makeFace({ darkSide: 1 });
+const twoDarkSides = makeFace({ darkSide: 2 });
+const lightSide = makeFace({ lightSide: 1 });
+const twoLightSides = makeFace({ lightSide: 2 });
 
 /** Faces for every kind of die, listed in the order they are defined. */
 export const DIE_FACES: Record<DieKind, readonly DieFace[]> = {
@@ -90,9 +96,26 @@ export const DIE_FACES: Record<DieKind, readonly DieFace[]> = {
     twoThreats,
     makeFace({ despair: 1 }),
   ],
+
+  // Light and dark (twelve sides): shows pips only, six faces with one dark, one with two
+  // dark, two with one light and three with two light. It is not part of success or failure.
+  force: [
+    darkSide,
+    darkSide,
+    darkSide,
+    darkSide,
+    darkSide,
+    darkSide,
+    twoDarkSides,
+    lightSide,
+    lightSide,
+    twoLightSides,
+    twoLightSides,
+    twoLightSides,
+  ],
 };
 
-/** The order dice are shown and rolled in: helpful dice first, then the negative ones. */
+/** The order dice are shown and rolled in: helpful dice first, then the negative ones, then light and dark. */
 export const DIE_KINDS_IN_ORDER: readonly DieKind[] = [
   'proficiency',
   'ability',
@@ -100,6 +123,7 @@ export const DIE_KINDS_IN_ORDER: readonly DieKind[] = [
   'challenge',
   'difficulty',
   'setback',
+  'force',
 ];
 
 /** Creates a pool with no dice in it. */
@@ -111,5 +135,6 @@ export function createEmptyPool(): Record<DieKind, number> {
     difficulty: 0,
     proficiency: 0,
     challenge: 0,
+    force: 0,
   };
 }

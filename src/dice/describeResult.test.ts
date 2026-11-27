@@ -17,6 +17,8 @@ const BLANK_FACE: DieFace = {
   threat: 0,
   triumph: 0,
   despair: 0,
+  lightSide: 0,
+  darkSide: 0,
 };
 
 function makeSummary(changes: Partial<RollSummary>): RollSummary {
@@ -25,6 +27,9 @@ function makeSummary(changes: Partial<RollSummary>): RollSummary {
     netAdvantageCount: 0,
     triumphCount: 0,
     despairCount: 0,
+    lightSideCount: 0,
+    darkSideCount: 0,
+    hasOutcome: true,
     isSuccessful: false,
     ...changes,
   };
@@ -124,5 +129,29 @@ describe('listResultTextParts', () => {
       { text: '0 Successes', isOutcome: true },
       { text: '2 Threats', isOutcome: false },
     ]);
+  });
+});
+
+describe('light and dark pips', () => {
+  it('lists them after the other symbols, as counts', () => {
+    const symbols = listResultSymbols(
+      makeSummary({ netSuccessCount: 1, lightSideCount: 2, darkSideCount: 3 }),
+    );
+    expect(symbols).toEqual([
+      { symbol: 'success', count: 1 },
+      { symbol: 'lightSide', count: 2 },
+      { symbol: 'darkSide', count: 3 },
+    ]);
+  });
+
+  it('describes a roll of only light and dark dice without success or failure', () => {
+    const summary = makeSummary({ hasOutcome: false, lightSideCount: 1, darkSideCount: 2 });
+    expect(describeResult(summary)).toBe('1 light, 2 dark.');
+    expect(listResultTextParts(summary).some((part) => part.isOutcome)).toBe(false);
+  });
+
+  it('keeps the outcome headline when narrative dice are in the roll', () => {
+    const summary = makeSummary({ isSuccessful: true, netSuccessCount: 1, darkSideCount: 1 });
+    expect(describeResult(summary)).toBe('Success. 1 net success, 1 dark.');
   });
 });

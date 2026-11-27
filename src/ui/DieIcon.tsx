@@ -2,7 +2,7 @@
  * A small flat drawing of a die, so the dice bar shows real dice shapes:
  * a rounded square for the d6 (boost, setback), an eight-sided diamond for
  * the d8 (ability, difficulty) and a twelve-sided outline for the d12
- * (proficiency, challenge). The fill uses the die's own color.
+ * (proficiency, challenge, light and dark). The fill uses the die's own color.
  *
  * Once the 3D picture of the die has been drawn, that is shown instead.
  */
@@ -20,6 +20,8 @@ const DIE_FACE_LINES: Record<DieKind, string> = {
   proficiency:
     'M20 2 V12 M33 7 L28 14 M38 20 L28 20 M33 33 L28 26 M20 38 V28 M7 33 L12 26 M2 20 H12 M7 7 L12 14',
   challenge:
+    'M20 2 V12 M33 7 L28 14 M38 20 L28 20 M33 33 L28 26 M20 38 V28 M7 33 L12 26 M2 20 H12 M7 7 L12 14',
+  force:
     'M20 2 V12 M33 7 L28 14 M38 20 L28 20 M33 33 L28 26 M20 38 V28 M7 33 L12 26 M2 20 H12 M7 7 L12 14',
 };
 

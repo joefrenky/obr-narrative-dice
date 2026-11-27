@@ -176,4 +176,5 @@ export const SHAPE_OF_DIE_KIND: Record<DieKind, DieShapeName> = {
   difficulty: 'd8',
   proficiency: 'd12',
   challenge: 'd12',
+  force: 'd12',
 };

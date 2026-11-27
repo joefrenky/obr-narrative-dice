@@ -6,7 +6,7 @@
  */
 import type { DieFace, RollSummary } from './dieTypes';
 
-/** The six symbols that can appear on a die. */
+/** The symbols that can appear on a die: the six narrative symbols and the light and dark pips. */
 export type ResultSymbol = keyof DieFace;
 
 /** A symbol and how many of it there are. */
@@ -26,6 +26,9 @@ const SYMBOL_WORDS: Record<ResultSymbol, { singular: string; plural: string }> =
   threat: { singular: 'threat', plural: 'threats' },
   triumph: { singular: 'triumph', plural: 'triumphs' },
   despair: { singular: 'despair', plural: 'despairs' },
+  // Light and dark are counted, not cancelled, and read the same in the singular and the plural.
+  lightSide: { singular: 'light', plural: 'light' },
+  darkSide: { singular: 'dark', plural: 'dark' },
 };
 
 /** The order symbols are listed in on a face. */
@@ -36,6 +39,8 @@ const FACE_SYMBOL_ORDER: readonly ResultSymbol[] = [
   'failure',
   'advantage',
   'threat',
+  'lightSide',
+  'darkSide',
 ];
 
 /** The word for a count of a symbol, such as "1 success" or "2 failures". */
@@ -46,7 +51,7 @@ export function describeSymbolCount({ symbol, count }: SymbolCount): string {
 
 /**
  * The symbols left after cancelling, in display order: successes or failures, then
- * advantages or threats, then triumphs, then despairs. Symbols with a count of zero are left out.
+ * advantages or threats, then triumphs, then despairs, then light and dark. Symbols with a count of zero are left out.
  */
 export function listResultSymbols(summary: RollSummary): SymbolCount[] {
   const candidates: SymbolCount[] = [
@@ -60,6 +65,8 @@ export function listResultSymbols(summary: RollSummary): SymbolCount[] {
     },
     { symbol: 'triumph', count: summary.triumphCount },
     { symbol: 'despair', count: summary.despairCount },
+    { symbol: 'lightSide', count: summary.lightSideCount },
+    { symbol: 'darkSide', count: summary.darkSideCount },
   ];
   return candidates.filter((candidate) => candidate.count > 0);
 }
@@ -81,10 +88,17 @@ export interface ResultTextPart {
 /**
  * The symbols left after cancelling as pieces of a short line, such as "1 Failure" and
  * "3 Advantages". The successes or failures always come first, even when they cancelled out
- * ("0 Successes"), so the line always says how the roll went. The other symbols follow.
+ * ("0 Successes"), so the line always says how the roll went. The other symbols follow. A roll
+ * with no outcome (only light and dark dice) has no first part to color, just the pips.
  */
 export function listResultTextParts(summary: RollSummary): ResultTextPart[] {
   const symbolCounts = listResultSymbols(summary);
+  if (!summary.hasOutcome) {
+    return symbolCounts.map((symbolCount) => ({
+      text: describeSymbolCount(symbolCount).replace(/ ./, (match) => match.toUpperCase()),
+      isOutcome: false,
+    }));
+  }
   const hasOutcomeSymbol =
     symbolCounts[0]?.symbol === 'success' || symbolCounts[0]?.symbol === 'failure';
   if (!hasOutcomeSymbol) symbolCounts.unshift({ symbol: 'success', count: 0 });
@@ -111,11 +125,13 @@ export function classifyDieFace(face: DieFace): DieHighlight | null {
 export function describeResult(summary: RollSummary): string {
   const headline = summary.isSuccessful ? 'Success' : 'Failure';
   const details = listResultSymbols(summary).map((symbolCount) => {
-    const isNet = symbolCount.symbol !== 'triumph' && symbolCount.symbol !== 'despair';
-    return isNet
+    const isCounted = ['triumph', 'despair', 'lightSide', 'darkSide'].includes(symbolCount.symbol);
+    return !isCounted
       ? `${symbolCount.count} net ${SYMBOL_WORDS[symbolCount.symbol][symbolCount.count === 1 ? 'singular' : 'plural']}`
       : describeSymbolCount(symbolCount);
   });
+  // A roll of only light and dark dice cannot succeed or fail, so it is just the pips.
+  if (!summary.hasOutcome) return `${details.join(', ')}.`;
   return details.length === 0
     ? `${headline}. Everything cancelled out.`
     : `${headline}. ${details.join(', ')}.`;

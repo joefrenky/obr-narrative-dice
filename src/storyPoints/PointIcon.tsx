@@ -6,12 +6,8 @@
  * and light themes). Each has a thin edge in the opposite shade, so it stays visible against
  * a background of its own color.
  */
+import { PIP_COLORS } from '../dice3d/dieAppearance';
 import type { PoolSide } from './storyPoints';
-
-const LIGHT_SIDE_FILL = '#f4f4f6';
-const LIGHT_SIDE_EDGE = '#3b3f52';
-const DARK_SIDE_FILL = '#14161f';
-const DARK_SIDE_EDGE = '#c9cad3';
 
 export function PointIcon({ side }: { side: PoolSide }) {
   return (
@@ -20,8 +16,8 @@ export function PointIcon({ side }: { side: PoolSide }) {
         cx="8"
         cy="8"
         r="6.4"
-        fill={side === 'light' ? LIGHT_SIDE_FILL : DARK_SIDE_FILL}
-        stroke={side === 'light' ? LIGHT_SIDE_EDGE : DARK_SIDE_EDGE}
+        fill={PIP_COLORS[side].fill}
+        stroke={PIP_COLORS[side].edge}
         strokeWidth="1.2"
       />
     </svg>

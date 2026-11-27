@@ -10,7 +10,7 @@ describe('readDicePool', () => {
   });
 
   it('ignores kinds of dice it does not know', () => {
-    const pool = { ...createEmptyPool(), boost: 1, force: 3 };
+    const pool = { ...createEmptyPool(), boost: 1, mystery: 3 };
     expect(readDicePool(pool)).toEqual({ ...createEmptyPool(), boost: 1 });
   });
 

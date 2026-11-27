@@ -7,6 +7,7 @@
  *  - Each failure cancels one success, and each threat cancels one advantage.
  *  - A triumph also counts as a success, and a despair also counts as a failure.
  *  - Triumphs and despairs never cancel each other.
+ *  - Light and dark pips are only counted. They never cancel each other and have no effect on success.
  *  - The roll succeeds only if at least one success is left over. A tie fails.
  */
 import type { DieFace, RollSummary, SingleDieRoll } from './dieTypes';
@@ -24,6 +25,8 @@ export function summarizeRoll(
   let threatTotal = fixedSymbols.threat;
   let triumphCount = fixedSymbols.triumph;
   let despairCount = fixedSymbols.despair;
+  let lightSideCount = fixedSymbols.lightSide;
+  let darkSideCount = fixedSymbols.darkSide;
 
   for (const { face } of dieRolls) {
     successTotal += face.success;
@@ -32,17 +35,35 @@ export function summarizeRoll(
     threatTotal += face.threat;
     triumphCount += face.triumph;
     despairCount += face.despair;
+    lightSideCount += face.lightSide;
+    darkSideCount += face.darkSide;
   }
 
   // A triumph counts as a success and a despair counts as a failure.
   const netSuccessCount = successTotal + triumphCount - (failureTotal + despairCount);
   const netAdvantageCount = advantageTotal - threatTotal;
 
+  // A roll of nothing but light and dark dice (and no symbols added by hand) has no outcome.
+  const hasSymbolsAddedByHand =
+    fixedSymbols.success +
+      fixedSymbols.failure +
+      fixedSymbols.advantage +
+      fixedSymbols.threat +
+      fixedSymbols.triumph +
+      fixedSymbols.despair >
+    0;
+  const isOnlyLightAndDarkDice =
+    dieRolls.length > 0 && dieRolls.every(({ dieKind }) => dieKind === 'force');
+  const hasOutcome = !isOnlyLightAndDarkDice || hasSymbolsAddedByHand;
+
   return {
     netSuccessCount,
     netAdvantageCount,
     triumphCount,
     despairCount,
+    lightSideCount,
+    darkSideCount,
+    hasOutcome,
     isSuccessful: netSuccessCount > 0,
   };
 }

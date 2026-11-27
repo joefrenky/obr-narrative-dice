@@ -11,6 +11,8 @@ const BLANK_FACE: DieFace = {
   threat: 0,
   triumph: 0,
   despair: 0,
+  lightSide: 0,
+  darkSide: 0,
 };
 
 function makeRoll(faceChanges: Partial<DieFace>): SingleDieRoll {

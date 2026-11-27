@@ -27,6 +27,13 @@ character belongs in a separate extension (see "Not in version 1").
   and a die can show it at any angle). The skull is one shape with an evenodd fill for the
   eyes and nose (`src/dice/skullShape.ts`), shared by the icons and the die faces, with no
   teeth so it reads at 14px.
+- Light and dark die: a seventh die (a d12 in mid gray, behind its own gap in the bar). It
+  has only pips and no part in success or failure: six faces show one dark pip, one shows two
+  dark, two show one light and three show two light. Pips use the same pale and near-black
+  discs as the story point pool (`PIP_COLORS`). Light and dark pips are only counted, never
+  cancelled against each other. A roll made only of these dice says "N light, N dark" and not
+  "Failure". Old saved logs and messages still load, because faces are rebuilt from the die
+  kind and face number. Added by hand is not possible for pips, and fixed symbols stay six numbers.
 - Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
 - Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
