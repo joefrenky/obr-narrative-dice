@@ -1,5 +1,7 @@
 /*
- * The log popover has no panel of its own, so the page behind the cards is see-through.
+ * Shared by the roll log, the story point pill and the story point settings window. The page
+ * behind their content is see-through: the log and the pill have no panel at all, and the
+ * settings window sits on the panel Owlbear draws.
  * There is deliberately no `color-scheme` here: a page that asks for a different color scheme
  * than the page around it gets an opaque background from the browser, which would bring the
  * dark panel back.

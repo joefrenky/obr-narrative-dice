@@ -26,6 +26,12 @@ export function getLocalLogStorageKey(roomId: string): string {
  */
 export const LOG_CLEARED_AT_METADATA_KEY = getPluginId('log-cleared-at');
 
+/**
+ * The key in the room's metadata that holds the story point pool (the light and dark tokens
+ * the table shares). It is only a few bytes, since the whole room's metadata is limited to 16 kB.
+ */
+export const STORY_POINTS_METADATA_KEY = getPluginId('story-points');
+
 /** A private roll, sent only to the roller's own pages so it shows in their log and nobody else's. */
 export const PRIVATE_ROLL_CHANNEL = getPluginId('private-roll');
 
@@ -55,3 +61,7 @@ export const LOG_OPEN_STORAGE_KEY = getPluginId('log-open');
 export const LOG_SEEN_STORAGE_KEY = getPluginId('log-seen');
 /** Whether the dice sounds are on. The dice popover saves it and the roll log reads it. */
 export const SOUND_ON_STORAGE_KEY = getPluginId('sound-on');
+
+/** The ids of the story point pill popover and of the GM's settings window above it. */
+export const POOL_POPOVER_ID = getPluginId('pool-popover');
+export const POOL_SETTINGS_POPOVER_ID = getPluginId('pool-settings-popover');

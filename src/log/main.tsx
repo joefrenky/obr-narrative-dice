@@ -3,7 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../fonts';
 import { LogApp } from './LogApp';
-import './logPage.css';
+import '../popoverPage.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

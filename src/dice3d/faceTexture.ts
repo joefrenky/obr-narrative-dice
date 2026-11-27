@@ -8,14 +8,15 @@
  *   advantage = a solid triangle
  *   threat    = an outline of a triangle (hollow)
  *   triumph   = a solid star
- *   despair   = an outline of a star (hollow)
+ *   despair   = a solid skull
  *
  * A die can land at any angle, so "pointing up" versus "pointing down" cannot
- * be read reliably. That is why good and bad symbols differ by solid versus
- * hollow, which looks the same from every angle.
+ * be read reliably. That is why good and bad symbols differ in shape, and in
+ * solid versus hollow, which look the same from every angle.
  */
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import type { DieFace } from '../dice/dieTypes';
+import { SKULL_PATH_DATA } from '../dice/skullShape';
 
 type SymbolName = 'success' | 'failure' | 'advantage' | 'threat' | 'triumph' | 'despair';
 
@@ -83,6 +84,25 @@ function drawStar(
   fillOrOutline(context, isSolid);
 }
 
+/** The skull as a shape that can be drawn on the canvas, made once. */
+const SKULL_PATH = new Path2D(SKULL_PATH_DATA);
+
+/** Draws a solid skull. Its eyes and nose are holes, so the die color shows through them. */
+function drawSkull(
+  context: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  radius: number,
+) {
+  // The skull is described in a 100 by 100 box, so it is moved and scaled to fit the symbol.
+  const scale = (radius * 2) / 100;
+  context.save();
+  context.translate(centerX - radius, centerY - radius);
+  context.scale(scale, scale);
+  context.fill(SKULL_PATH, 'evenodd');
+  context.restore();
+}
+
 /** Draws a triangle, either solid or as an outline. */
 function drawTriangle(
   context: CanvasRenderingContext2D,
@@ -148,7 +168,7 @@ function drawSymbol(
       drawStar(context, centerX, centerY, radius, true);
       break;
     case 'despair':
-      drawStar(context, centerX, centerY, radius, false);
+      drawSkull(context, centerX, centerY, radius);
       break;
   }
 }

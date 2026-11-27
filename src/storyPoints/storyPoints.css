@@ -1,0 +1,152 @@
+/*
+ * The story point pill and its settings window. Colors come from Owlbear's theme (the --obr-
+ * variables set in useOwlbearTheme), and each has a fallback for when the page is opened on
+ * its own.
+ */
+
+/* The pill sits at the right end of its popover, so it stays next to the scale button. */
+.pool-page {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px;
+}
+
+/*
+ * Drawn like Owlbear's own toolbars: the page's background color with a faint layer over it
+ * (light on a dark theme, dark on a light one), mostly see-through so the map shows a little.
+ * Owlbear's panels are not its "paper" color, which is darker. Owlbear also blurs what is
+ * behind its panels, which a popover cannot do, so this is more opaque than Owlbear's.
+ */
+.pool-pill {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(var(--obr-overlay, #ffffff0d), var(--obr-overlay, #ffffff0d)),
+    color-mix(in srgb, var(--obr-background, #1f2230) 85%, transparent);
+  color: var(--obr-text, #eee);
+}
+
+.pool-side-button,
+.pool-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pool-side-button {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pool-menu-button {
+  padding: 0 10px;
+}
+
+/* A thin line between the parts of the pill. */
+.pool-side-button + .pool-side-button,
+.pool-warning,
+.pool-menu-button {
+  border-left: 1px solid var(--obr-overlay-strong, #ffffff1a);
+}
+
+.pool-side-button:hover,
+.pool-menu-button:hover {
+  background: var(--obr-hover, #ffffff14);
+}
+
+.pool-side-button:focus-visible,
+.pool-menu-button:focus-visible {
+  outline: 2px solid var(--obr-primary, #bb99ff);
+  outline-offset: -2px;
+}
+
+/* A side with no tokens is dimmed, and pressing it does nothing. */
+.pool-side-button-empty {
+  color: var(--obr-text-secondary, #aaa);
+  cursor: default;
+}
+
+.pool-warning {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--obr-failure, #f7c3bf);
+  font-weight: 700;
+}
+
+.pool-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  color: var(--obr-text, #eee);
+  font-size: 14px;
+}
+
+.pool-settings h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pool-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pool-row-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+}
+
+.pool-row-count {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.pool-step-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--obr-overlay-strong, #ffffff1a);
+  border-radius: 6px;
+  background: var(--obr-overlay, #ffffff0d);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pool-step-button:hover {
+  background: var(--obr-hover, #ffffff14);
+}
+
+.pool-reset-button {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--obr-failure, #f7c3bf);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pool-settings-warning {
+  margin: 0;
+  color: var(--obr-failure, #f7c3bf);
+  font-size: 13px;
+}

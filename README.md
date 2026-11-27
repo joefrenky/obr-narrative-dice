@@ -5,8 +5,8 @@ A 3D narrative dice roller, shared roll log, initiative tracker and story point 
 Not affiliated with Fantasy Flight Games or Edge Studio. The dice symbols are original drawings.
 The 3D dice, tray, lighting and sounds come from Savage Worlds Dice (see License and credits below).
 
-**Status: early development.** The dice rules, the 3D dice page and the shared roll log work. Initiative,
-GM tools and the story point pool are still to come. See [DESIGN.md](DESIGN.md) for the plan.
+**Status: early development.** The dice rules, the 3D dice page, the shared roll log and the story point pool work.
+Initiative and more GM tools are still to come. See [DESIGN.md](DESIGN.md) for the plan.
 
 ## Running it
 
@@ -53,6 +53,7 @@ comment at the top saying what it is for.
 | Change the sounds                                | `diceSounds.ts`, `assets/sounds/` |
 | Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`       |
 | Change what is sent between players              | `owlbear/rollMessage.ts`          |
+| Move the story point pill                        | `storyPoints/poolPopovers.ts`     |
 | Add or rename a kind of die                      | `dieTypes.ts`, then `dieFaces.ts` |
 
 Every file has a matching `.test.ts` next to it. After a change, run `npm test`. If a test

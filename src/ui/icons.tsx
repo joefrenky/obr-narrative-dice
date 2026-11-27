@@ -79,3 +79,14 @@ export function SolidCloseIcon() {
     </svg>
   );
 }
+
+/** Three dots in a row: a menu with more choices. */
+export function DotsIcon() {
+  return (
+    <svg {...ICON_PROPS} width={18} height={18}>
+      <circle cx="5" cy="12" r="1.6" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+      <circle cx="19" cy="12" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}

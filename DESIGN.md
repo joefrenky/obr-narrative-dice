@@ -18,8 +18,13 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 - Standard Genesys colors (ability green, proficiency yellow, boost blue,
   difficulty purple, challenge red, setback black). Symbols are our own drawings.
 - Symbols must read at any angle, because a die lands any way up. So good and bad
-  symbols differ by solid versus hollow (solid triangle = advantage, hollow triangle
-  = threat, solid star = triumph, hollow star = despair), not by pointing up or down.
+  symbols differ in shape or by solid versus hollow (solid triangle = advantage, hollow
+  triangle = threat, solid star = triumph, solid skull = despair), not by pointing up or
+  down. Despair was a hollow star at first, but that looked too much like triumph at
+  small sizes, and a star pointing down was rejected (it reads as an inverted pentagram,
+  and a die can show it at any angle). The skull is one shape with an evenodd fill for the
+  eyes and nose (`src/dice/skullShape.ts`), shared by the icons and the die faces, with no
+  teeth so it reads at 14px.
 - Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
 - Pool builder: tap to add dice, right-click to remove one. Upgrade and downgrade rules exist in `adjustPool.ts` but are not in the page yet.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
@@ -51,8 +56,11 @@ point pool for Owlbear Rodeo. Unofficial, made for Genesys-compatible games.
 
 ### Story points
 
-- Shared light and dark counters, visible to everyone.
-- Spending flips a point to the other side, as in the core rules.
+- One pool of two-sided tokens for the whole table: light tokens for the players and dark tokens for the GM. Spending a token flips it to the other side, so pressing the other side undoes it. Light and dark pips (a ring and a solid disc) are our own simple drawings, and the pill says "Players" and "GM" in its tooltips, so one pool serves Genesys and tables that use light and dark points without naming any game.
+- The pool is two numbers (0 to 99) in the room's metadata (`STORY_POINTS_METADATA_KEY`), so it is the same for everyone, survives reloads and is there for late joiners. Metadata is shared with every extension in the room (16 kB in all), and anyone can write to it, so values are checked when read (`readStoryPointPool`). Changes are applied to the pool saved in the room (not to what the page showed) and saved one after another, so quick taps do not overwrite each other. If a save fails, the pill shows a small "!" and the console has the reason. Whether players are allowed to write room metadata is not documented, so test it with a player (if they cannot, spending would need to go through a message that the GM's page saves).
+- The pill is its own popover (`pool.html`, `src/storyPoints/StoryPointsApp.tsx`) in the top right corner, to the left of Owlbear's round collapse button, opened by the background page at start, so it is there even before the first roll. That corner holds the same things at every window size, while the bottom edge does not (the toolbar stretches across a narrow window and the scale button moves), so the bottom right was tried and dropped. Owlbear does not say where its collapse button is, so the position is an estimate in `src/storyPoints/poolPopovers.ts` to tune by eye. Owlbear places a popover at a fixed spot when it opens and has no event for a resized window (opening the browser's developer tools narrows it, and Owlbear's buttons move left while the popover stays), so the background page checks the window size twice a second (`src/owlbear/watchViewportSize.ts`) and, once a new size has held for two checks, closes and reopens the pill and the log in their corners (the log is still at the bottom right, which may crowd the bottom toolbar on a narrow window). The pill is drawn like Owlbear's own toolbars (measured from screenshots: the theme's background color with a 5% layer over it, see-through, which comes to `#2a2d3a` on the dark theme), not in the theme's darker "paper" color. Owlbear also blurs what is behind its panels, which a popover cannot do, so the pill is 85% opaque. Pressing a side spends one token there. A side with none is dimmed and does nothing.
+- Only the GM sees three dots at the end of the pill. They open the settings window (`pool-settings.html`) just below it, on Owlbear's own panel, closed by a click anywhere else. It sets each side's count with minus and plus buttons and has "Reset both to 0". Showing the dots only to the GM is not protection, since anyone can write room metadata.
+- Not built on purpose: a GM-only switch for who may spend, free text names for the sides, rolling the starting pool with a Force die, and a log entry for each spend.
 
 ### Sound
 

@@ -3,11 +3,12 @@
  * (see faceTexture.ts):
  *   success = a check mark in a ring       failure = a cross in a ring
  *   advantage = a solid triangle pointing up     threat = a hollow triangle pointing down
- *   triumph = a solid star                 despair = a hollow star
+ *   triumph = a solid star                 despair = a solid skull
  *
  * It is drawn in the current text color and scales with its `size`.
  */
 import type { ResultSymbol } from '../dice/describeResult';
+import { SKULL_PATH_DATA } from '../dice/skullShape';
 
 /** The picture is drawn in a 100 by 100 box. The middle is at 50, 50. */
 const MIDDLE = 50;
@@ -75,7 +76,11 @@ export function SymbolIcon({ symbol, size = 22 }: SymbolIconProps) {
       )}
       {symbol === 'advantage' && <polygon points={UP_TRIANGLE_POINTS} />}
       {symbol === 'threat' && <polygon points={DOWN_TRIANGLE_POINTS} />}
-      {(symbol === 'triumph' || symbol === 'despair') && <polygon points={STAR_POINTS} />}
+      {symbol === 'triumph' && <polygon points={STAR_POINTS} />}
+      {/* The skull is filled, with holes for the eyes and nose, and has no outline. */}
+      {symbol === 'despair' && (
+        <path d={SKULL_PATH_DATA} fill="currentColor" fillRule="evenodd" stroke="none" />
+      )}
     </svg>
   );
 }

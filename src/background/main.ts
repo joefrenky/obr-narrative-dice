@@ -23,6 +23,9 @@ import {
   POOL_TO_LOAD_CHANNEL,
   POOL_TO_LOAD_REQUEST_CHANNEL,
 } from '../owlbear/pluginId';
+import { openAfterStartup } from '../owlbear/openAfterStartup';
+import { watchViewportSize } from '../owlbear/watchViewportSize';
+import { movePoolPopoverToCorner, openPoolPopoverOnce } from '../storyPoints/poolPopovers';
 import { readRollMessage } from '../owlbear/rollMessage';
 import type { SharedRoll } from '../owlbear/rollMessage';
 
@@ -94,35 +97,6 @@ async function openLogPopoverOnce(): Promise<boolean> {
   }
 }
 
-/** How many times, and how far apart, opening the log is tried when the page has just loaded. */
-const STARTUP_OPEN_ATTEMPTS = 5;
-const STARTUP_OPEN_RETRY_MILLISECONDS = 1000;
-
-/**
- * Brings the log back on screen after a reload. Right after the page loads, Owlbear may not
- * be ready to show a popover yet, so this waits for the scene and tries again a few times.
- */
-async function openLogPopoverAfterStartup() {
-  try {
-    if (!(await OBR.scene.isReady())) {
-      await new Promise<void>((resolve) => {
-        const stopListening = OBR.scene.onReadyChange((isReady) => {
-          if (!isReady) return;
-          stopListening();
-          resolve();
-        });
-      });
-    }
-  } catch (error) {
-    console.error('[Narrative Dice] Could not wait for the scene:', error);
-  }
-
-  for (let attempt = 1; attempt <= STARTUP_OPEN_ATTEMPTS; attempt++) {
-    if (await openLogPopoverOnce()) return;
-    await new Promise((resolve) => window.setTimeout(resolve, STARTUP_OPEN_RETRY_MILLISECONDS));
-  }
-}
-
 /**
  * Closes the log popover, which is done when the log is emptied: there is nothing to show,
  * and the next roll opens it again fresh, in the right place and at the right size.
@@ -134,6 +108,16 @@ async function closeLogPopover() {
   } catch (error) {
     console.error('[Narrative Dice] Could not close the roll log popover:', error);
   }
+}
+
+/**
+ * Puts the log back in its corner after the window has been resized, by closing it and opening
+ * it again. Does nothing if the log is not on screen.
+ */
+async function moveLogPopoverToCorner() {
+  if (!hasOpenedLogPopover) return;
+  await closeLogPopover();
+  await openLogPopoverOnce();
 }
 
 /** Hands the waiting pool to the dice popover, if there is one waiting. */
@@ -236,7 +220,7 @@ OBR.onReady(() => {
       console.error('[Narrative Dice] Could not read when the log was last cleared:', error);
     })
     .then(() => {
-      if (rollLog.getRolls().length > 0) void openLogPopoverAfterStartup();
+      if (rollLog.getRolls().length > 0) void openAfterStartup(openLogPopoverOnce);
     });
   OBR.room.onMetadataChange(applyClearedAt);
 
@@ -252,6 +236,15 @@ OBR.onReady(() => {
     });
   });
   OBR.broadcast.onMessage(POOL_TO_LOAD_REQUEST_CHANNEL, deliverWaitingPool);
+
+  // The story point pill is always on screen, even before the first roll.
+  void openAfterStartup(openPoolPopoverOnce);
+
+  // Both corner popovers keep the spot they were opened at, so they move when the window is resized.
+  watchViewportSize(() => {
+    void movePoolPopoverToCorner();
+    void moveLogPopoverToCorner();
+  });
 
   // Every change goes out to the pages showing the log.
   rollLog.subscribe(publishLog);
