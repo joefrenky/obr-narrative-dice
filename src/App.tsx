@@ -9,7 +9,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { DieHighlight } from './dice/describeResult';
 import { createEmptyPool, DIE_KINDS_IN_ORDER } from './dice/dieFaces';
 import type { DicePool, DieFace, DieKind, RollSummary, SingleDieRoll } from './dice/dieTypes';
-import { changeFixedSymbol, createNoFixedSymbols } from './dice/fixedSymbols';
+import { changeFixedSymbol, createNoFixedSymbols, hasFixedSymbols } from './dice/fixedSymbols';
 import { rollPoolAtRandom } from './dice/rollPoolAtRandom';
 import { summarizeRoll } from './dice/summarizeRoll';
 import { prepareDiceSounds, setDiceSoundOn } from './audio/diceSounds';
@@ -20,6 +20,7 @@ import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { findDieHighlights } from './dice3d/findDieHighlights';
 import { useChargeToThrow } from './dice3d/useChargeToThrow';
 import { isWebGlAvailable } from './dice3d/webGlSupport';
+import { AddedSymbolsNote } from './ui/AddedSymbolsNote';
 import { DiceBar } from './ui/DiceBar';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { FixedSymbolsBar } from './ui/FixedSymbolsBar';
@@ -94,6 +95,8 @@ export function App() {
   // tray has a result but no thrown dice.
   const isPreviewing = thrownDice.length === 0 && summary === null;
   const totalDiceInPool = DIE_KINDS_IN_ORDER.reduce((total, dieKind) => total + pool[dieKind], 0);
+  // Something waits to be rolled: dice, or symbols added by hand that still need a die.
+  const isSetupWaiting = isPreviewing && (totalDiceInPool > 0 || hasFixedSymbols(fixedSymbols));
 
   // Holding the Roll button or the tray charges the throw, and letting go throws the dice.
   const { chargeStartedAt, pressHandlers } = useChargeToThrow({
@@ -250,12 +253,8 @@ export function App() {
               <p className="tray-message">{THREE_D_UNAVAILABLE_MESSAGE}</p>
             )}
 
-            {/* The shade only shows while at least one die waits to be rolled. */}
-            <div
-              className={
-                isPreviewing && totalDiceInPool > 0 ? 'tray-shade' : 'tray-shade tray-shade-hidden'
-              }
-            />
+            {/* The shade only shows while dice or added symbols wait to be rolled. */}
+            <div className={isSetupWaiting ? 'tray-shade' : 'tray-shade tray-shade-hidden'} />
 
             {/* Press anywhere on the tray to start charging, and let go to throw. Hold longer to throw harder. */}
             <button
@@ -285,8 +284,13 @@ export function App() {
               </button>
             )}
 
-            {/* While the dice wait, a cross clears the pool. Once they are thrown it goes away, and the result has its own buttons. */}
-            {isPreviewing && totalDiceInPool > 0 && (
+            {/* Symbols alone cannot be rolled, so where the Roll button will appear a hint asks for a die. */}
+            {isPreviewing && totalDiceInPool === 0 && hasFixedSymbols(fixedSymbols) && (
+              <p className="tray-hint">Add a die to roll</p>
+            )}
+
+            {/* While the dice or added symbols wait, a cross clears them. It also lets touch screens remove symbols, which have no right-click. Once the dice are thrown it goes away, and the result has its own buttons. */}
+            {isSetupWaiting && (
               <button
                 type="button"
                 className="clear-button"
@@ -297,6 +301,11 @@ export function App() {
               >
                 ×
               </button>
+            )}
+
+            {/* The symbols added by hand, under the cross. The result lists them once the dice are thrown. */}
+            {isSetupWaiting && hasFixedSymbols(fixedSymbols) && (
+              <AddedSymbolsNote fixedSymbols={fixedSymbols} />
             )}
 
             {/* The result sits at the top of the tray, over the dice. */}
