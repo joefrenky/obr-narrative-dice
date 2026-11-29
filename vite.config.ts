@@ -11,14 +11,15 @@ export default defineConfig({
   assetsInclude: ['**/*.glb', '**/*.hdr'],
   build: {
     rollupOptions: {
-      // The dice popover, the background page that keeps the roll log, the log popover, and the
-      // story point pill with its settings window.
+      // The dice popover, the background page that keeps the roll log, the log popover, the
+      // story point pill with its settings window, and the "clear the log?" dialog.
       input: {
         main: 'index.html',
         background: 'background.html',
         log: 'log.html',
         pool: 'pool.html',
         poolSettings: 'pool-settings.html',
+        clearConfirm: 'clear-confirm.html',
       },
     },
   },

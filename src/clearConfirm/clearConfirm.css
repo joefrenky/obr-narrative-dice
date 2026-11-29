@@ -1,0 +1,65 @@
+/*
+ * The "clear the log?" dialog. It sits on the panel Owlbear draws for a modal, so the page itself
+ * is see-through (see popoverPage.css). Colors come from Owlbear's theme (the --obr- variables set
+ * in useOwlbearTheme), and each has a fallback for when the page is opened on its own.
+ */
+.clear-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: 20px 20px 16px;
+  font-size: 14px;
+}
+
+.clear-confirm h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.clear-confirm p {
+  margin: 0;
+  color: var(--obr-text-secondary, #aaa);
+  line-height: 1.4;
+}
+
+/* The buttons sit at the bottom right of the dialog. */
+.clear-confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.clear-confirm-button {
+  padding: 8px 16px;
+  border: 1px solid var(--obr-overlay-strong, #ffffff1a);
+  border-radius: 8px;
+  background: var(--obr-overlay, #ffffff0d);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clear-confirm-button:hover {
+  background: var(--obr-hover, #ffffff14);
+}
+
+.clear-confirm-button:focus-visible {
+  outline: 2px solid var(--obr-primary, #bb99ff);
+  outline-offset: 2px;
+}
+
+/* The button that clears is tinted in the failure color, so it is not pressed by habit. */
+.clear-confirm-button-danger {
+  border-color: color-mix(in srgb, var(--obr-failure, #f7c3bf) 40%, transparent);
+  background: color-mix(in srgb, var(--obr-failure, #f7c3bf) 14%, transparent);
+  color: var(--obr-failure, #f7c3bf);
+}
+
+.clear-confirm-button-danger:hover {
+  background: color-mix(in srgb, var(--obr-failure, #f7c3bf) 26%, transparent);
+}
