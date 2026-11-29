@@ -47,12 +47,9 @@ const DiceTray = lazy(() =>
 const THREE_D_UNAVAILABLE_MESSAGE =
   "3D dice aren't available in this browser. You can still roll, and the result is shared as usual.";
 
-/** The pool shown when the page first opens. */
-const STARTING_POOL: DicePool = { ...createEmptyPool(), ability: 2, difficulty: 2 };
-
 export function App() {
   // The dice you picked.
-  const [pool, setPool] = useState<DicePool>(STARTING_POOL);
+  const [pool, setPool] = useState<DicePool>(createEmptyPool);
   // Symbols added by hand (such as an automatic advantage). They are for one roll: they stay
   // for a reroll and go when you change the setup after a roll or clear the pool.
   const [fixedSymbols, setFixedSymbols] = useState<DieFace>(createNoFixedSymbols);
