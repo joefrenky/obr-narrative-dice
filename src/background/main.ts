@@ -26,23 +26,27 @@ import {
 } from '../owlbear/pluginId';
 import { openAfterStartup } from '../owlbear/openAfterStartup';
 import { watchViewportSize } from '../owlbear/watchViewportSize';
-import { movePoolPopoverToCorner, openPoolPopoverOnce } from '../storyPoints/poolPopovers';
+import {
+  movePoolPopoverToCorner,
+  openPoolPopoverOnce,
+  POOL_POPOVER_BOTTOM_MARGIN,
+  POOL_POPOVER_HEIGHT,
+} from '../storyPoints/poolPopovers';
 import { readRollMessage } from '../owlbear/rollMessage';
 import type { SharedRoll } from '../owlbear/rollMessage';
 
-/** The log popover is this wide (in pixels) and sits in the bottom right corner of the map. */
+/** The log popover is this wide (in pixels) and sits in the bottom right corner of the map, above the story point pill. */
 const LOG_POPOVER_WIDTH = 380;
 const LOG_POPOVER_RIGHT_MARGIN = 16;
 /**
- * How far the log's bottom edge is above the bottom of the window. This includes the 12px of
- * padding under the log's buttons.
- *
- * The scale button Owlbear shows in the bottom right corner has its top edge about 60px above
- * the bottom of the window (an estimate). At 40 the log's buttons end 52px above the bottom of
- * the window, about 8px lower than that, so they overlap the scale button a little.
+ * How far the log's bottom edge is above the bottom of the window: the story point pill's
+ * popover, which sits in the corner under the log, and nothing more. This includes the 12px of
+ * padding under the log's buttons, which is the space between the pill and the buttons.
  * Raise this number to move the log up, and lower it to move it down.
  */
-const LOG_POPOVER_BOTTOM_MARGIN = 46;
+const LOG_POPOVER_BOTTOM_MARGIN = POOL_POPOVER_BOTTOM_MARGIN + POOL_POPOVER_HEIGHT;
+/** The least space kept between the top of the window and the top of the log when it is as tall as it can be. */
+const LOG_POPOVER_TOP_GAP = 12;
 /** The log resizes itself as soon as it has loaded, so this only has to be roughly right. */
 const LOG_POPOVER_STARTING_HEIGHT = 120;
 
@@ -76,11 +80,14 @@ async function openLogPopoverOnce(): Promise<boolean> {
       OBR.viewport.getWidth(),
       OBR.viewport.getHeight(),
     ]);
+    // Taller than the space above its corner, Owlbear would push the log down over the story point
+    // pill, so the log page is told how tall it may be and shortens its list of older rolls.
+    const maxHeight = Math.max(1, viewportHeight - LOG_POPOVER_BOTTOM_MARGIN - LOG_POPOVER_TOP_GAP);
     await OBR.popover.open({
       id: LOG_POPOVER_ID,
-      url: '/log.html',
+      url: `/log.html?maxHeight=${maxHeight}`,
       width: LOG_POPOVER_WIDTH,
-      height: logPopoverHeight,
+      height: Math.min(logPopoverHeight, maxHeight),
       anchorReference: 'POSITION',
       anchorPosition: {
         left: viewportWidth - LOG_POPOVER_RIGHT_MARGIN,

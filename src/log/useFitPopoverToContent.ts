@@ -3,7 +3,8 @@
  * the log must not stay tall when it is closed or when it has few rolls.
  *
  * Owlbear sets the popover's size from the outside, so the page tells Owlbear when its
- * content changes size.
+ * content changes size. A height is only sent when it differs from the last one sent, because
+ * every call makes Owlbear redraw the popover, which shows as a blink.
  */
 import OBR from '@owlbear-rodeo/sdk';
 import { useEffect } from 'react';
@@ -25,10 +26,13 @@ export function useFitPopoverToContent(
     const content = contentRef.current;
     if (!isInOwlbear || !content) return;
     const contentElement: HTMLElement = content;
+    let lastSentHeight: number | undefined;
 
     function sendHeight() {
       // Owlbear may not accept a height of 0, so an empty log is one pixel tall.
       const contentHeight = Math.max(1, Math.ceil(contentElement.getBoundingClientRect().height));
+      if (contentHeight === lastSentHeight) return;
+      lastSentHeight = contentHeight;
       void OBR.popover.setHeight(popoverId, contentHeight);
       onHeightChange?.(contentHeight);
     }

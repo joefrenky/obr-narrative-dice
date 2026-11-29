@@ -36,12 +36,22 @@ function reportLogHeight(height: number) {
   void OBR.broadcast.sendMessage(LOG_HEIGHT_CHANNEL, height, { destination: 'LOCAL' });
 }
 
+/**
+ * The tallest the log may be, which the background page puts in the address when it opens the
+ * popover (the space above the log's corner). Without it the log is as tall as its cards.
+ */
+function readMaxLogHeight(): number | undefined {
+  const maxHeight = Number(new URLSearchParams(window.location.search).get('maxHeight'));
+  return Number.isFinite(maxHeight) && maxHeight > 0 ? maxHeight : undefined;
+}
+
 export function LogApp() {
   const { isInOwlbear, player } = useOwlbearPlayer();
   // The colors follow Owlbear's theme.
   useOwlbearTheme(isInOwlbear);
   const isGameMaster = useIsGameMaster(isInOwlbear);
   const rolls = useRollLog(isInOwlbear);
+  const [maxHeight] = useState(readMaxLogHeight);
 
   // Open or closed, and the newest roll you had seen when you closed it, are remembered.
   const [isOpen, setIsOpen] = useStoredValue(LOG_OPEN_STORAGE_KEY, true);
@@ -86,6 +96,7 @@ export function LogApp() {
         rolls={rolls}
         now={now}
         isOpen={isOpen}
+        maxHeight={maxHeight}
         unseenCount={unseenCount}
         canClear={isGameMaster}
         onToggleOpen={toggleOpen}

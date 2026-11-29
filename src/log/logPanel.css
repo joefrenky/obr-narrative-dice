@@ -27,6 +27,9 @@
   /* The older rolls are 100px narrower than the latest roll, against the right edge. */
   width: calc(100% - 100px);
   align-self: flex-end;
+  /* When the log is held to a maximum height (see LogPanel), this list is what gives way. */
+  flex: 0 1 auto;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--obr-text, #fff) 35%, transparent) transparent;

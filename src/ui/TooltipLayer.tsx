@@ -7,10 +7,8 @@
  * describes the element to a screen reader. Keyboard focus shows the tooltip as well. Touch
  * screens have no hovering, so they get none.
  *
- * Put one of these on a page. A tooltip can only be drawn inside the window of its page. A page
- * whose window is too small to hold one (the story point pill) can pass `onRoomNeeded`: it is
- * called with true as soon as the pointer reaches something with a tooltip, so the page can make
- * its window taller, and with false a moment after the pointer has left, so it can shrink again.
+ * Put one of these on a page. A tooltip can only be drawn inside the window of its page, so a
+ * page whose window is very small (the story point pill) has none.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { placeTooltip } from './tooltipPlacement';
@@ -19,12 +17,6 @@ import './tooltip.css';
 
 /** How long the pointer rests on something before its tooltip shows, in milliseconds. */
 const HOVER_DELAY_MILLISECONDS = 350;
-
-/**
- * How long the extra room is kept after the pointer leaves, in milliseconds. Moving from one
- * button to the next leaves for a moment, and the window should not shrink and grow for that.
- */
-const ROOM_RELEASE_DELAY_MILLISECONDS = 200;
 
 /** Where the title is kept while the tooltip is up. */
 const SET_ASIDE_ATTRIBUTE = 'data-tooltip-text';
@@ -63,12 +55,7 @@ interface ShownTooltip {
   anchor: ScreenBox;
 }
 
-interface TooltipLayerProps {
-  /** Tells the page when its window needs room for a tooltip (see above). */
-  onRoomNeeded?: (isNeeded: boolean) => void;
-}
-
-export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
+export function TooltipLayer() {
   const [shown, setShown] = useState<ShownTooltip | null>(null);
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
   // The window's size, so a tooltip is placed again if the window changes size after it opens.
@@ -77,34 +64,10 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
     height: window.innerHeight,
   });
   const tooltipRef = useRef<HTMLDivElement>(null);
-  // The listeners below are set up once, so they read the newest callback through this.
-  const roomNeededRef = useRef(onRoomNeeded);
-  useEffect(() => {
-    roomNeededRef.current = onRoomNeeded;
-  }, [onRoomNeeded]);
-
   // Listens to the whole page, so any element with a title gets a tooltip.
   useEffect(() => {
     let currentHost: HTMLElement | null = null;
     let showTimer: number | undefined;
-    let roomReleaseTimer: number | undefined;
-    let isRoomRequested = false;
-
-    /** Asks the page for room, or lets it go a moment later. */
-    function requestRoom() {
-      window.clearTimeout(roomReleaseTimer);
-      if (isRoomRequested) return;
-      isRoomRequested = true;
-      roomNeededRef.current?.(true);
-    }
-    function releaseRoomSoon() {
-      if (!isRoomRequested) return;
-      window.clearTimeout(roomReleaseTimer);
-      roomReleaseTimer = window.setTimeout(() => {
-        isRoomRequested = false;
-        roomNeededRef.current?.(false);
-      }, ROOM_RELEASE_DELAY_MILLISECONDS);
-    }
 
     function hide() {
       window.clearTimeout(showTimer);
@@ -112,7 +75,6 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
       currentHost = null;
       setShown(null);
       setPosition(null);
-      releaseRoomSoon();
     }
 
     function show(host: HTMLElement) {
@@ -131,7 +93,6 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
       if (!host) return;
       currentHost = host;
       setTitleAside(host);
-      requestRoom();
       showTimer = window.setTimeout(() => show(host), HOVER_DELAY_MILLISECONDS);
     }
 
@@ -147,7 +108,6 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
       // Only keyboard focus shows a tooltip. A click also focuses a button, and that is no reason to.
       if (!host || !host.matches(':focus-visible')) return;
       hide();
-      requestRoom();
       show(host);
     }
 
@@ -168,7 +128,6 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
 
     return () => {
       hide();
-      window.clearTimeout(roomReleaseTimer);
       document.removeEventListener('pointerover', handlePointerOver);
       document.removeEventListener('pointerout', handlePointerOut);
       document.removeEventListener('focusin', handleFocusIn);
@@ -190,8 +149,6 @@ export function TooltipLayer({ onRoomNeeded }: TooltipLayerProps) {
         shown.anchor,
         { width: tooltip.offsetWidth, height: tooltip.offsetHeight },
         windowSize,
-        // A window that grows for its tooltips may not have grown yet, so always go below.
-        roomNeededRef.current !== undefined,
       ),
     );
   }, [shown, windowSize]);

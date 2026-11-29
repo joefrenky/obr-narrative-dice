@@ -24,6 +24,11 @@ interface LogPanelProps {
   /** The current time in milliseconds. */
   now: number;
   isOpen: boolean;
+  /**
+   * The tallest the log may be, in pixels. When the cards need more room (a card is expanded),
+   * the list of older rolls gets shorter and scrolls, so the log never grows past its corner.
+   */
+  maxHeight?: number;
   /** How many rolls came in since the log was closed. Only shown while it is closed. */
   unseenCount: number;
   /** True when the person may empty the log (only a GM may). */
@@ -37,6 +42,7 @@ export function LogPanel({
   rolls,
   now,
   isOpen,
+  maxHeight,
   unseenCount,
   canClear,
   onToggleOpen,
@@ -71,7 +77,7 @@ export function LogPanel({
   if (!latestRoll) return null;
 
   return (
-    <div className="log-panel">
+    <div className="log-panel" style={{ maxHeight }}>
       {isOpen && (
         <>
           {olderRolls.length > 0 && (

@@ -29,10 +29,4 @@ describe('placeTooltip', () => {
     expect(top).toBeGreaterThanOrEqual(4);
     expect(top).toBeLessThanOrEqual(300 - 24 - 4);
   });
-
-  it('goes straight below the anchor when asked to, even in a window too short to hold it', () => {
-    const anchor = { left: 100, top: 2, width: 50, height: 36 };
-    const shortWindow = { width: 200, height: 40 };
-    expect(placeTooltip(anchor, TOOLTIP, shortWindow, true)).toEqual({ left: 75, top: 44 });
-  });
 });
