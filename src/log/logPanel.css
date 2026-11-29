@@ -140,11 +140,15 @@
     linear-gradient(var(--log-button-overlay), var(--log-button-overlay));
 }
 
-/* The count of new rolls, on the corner of the round button. */
+/*
+ * The count of new rolls, on the corner of the round button. It stops at the button's right
+ * edge, because for a player (who has no "Clear all" beside it) that edge is the edge of the
+ * popover, which cuts off anything that sticks out.
+ */
 .log-unseen-badge {
   position: absolute;
   top: -0.6rem;
-  right: -0.2rem;
+  right: 0;
   display: grid;
   place-items: center;
   min-width: 1.5rem;
