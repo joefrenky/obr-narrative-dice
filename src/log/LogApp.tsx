@@ -6,13 +6,13 @@ import OBR from '@owlbear-rodeo/sdk';
 import { useEffect, useRef, useState } from 'react';
 import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
-  LOG_CLEAR_CHANNEL,
   LOG_HEIGHT_CHANNEL,
   LOG_OPEN_STORAGE_KEY,
   LOG_POPOVER_ID,
   LOG_SEEN_STORAGE_KEY,
   LOAD_POOL_CHANNEL,
 } from '../owlbear/pluginId';
+import { openClearConfirmation } from '../clearConfirm/clearConfirmation';
 import { useIsGameMaster } from '../owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
 import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
@@ -79,9 +79,9 @@ export function LogApp() {
     setIsOpen(!isOpen);
   }
 
-  /** Asks every background page to empty the log. Each one checks that the sender is a GM. */
-  function clearLog() {
-    void OBR.broadcast.sendMessage(LOG_CLEAR_CHANNEL, null, { destination: 'ALL' });
+  /** Asks first. The dialog sends the clear message only if "Clear all" is pressed in it. */
+  function askToClearLog() {
+    void openClearConfirmation();
   }
 
   /**
@@ -103,7 +103,7 @@ export function LogApp() {
         unseenCount={unseenCount}
         canClear={isGameMaster}
         onToggleOpen={toggleOpen}
-        onClear={clearLog}
+        onClear={askToClearLog}
         onLoadPool={loadPool}
       />
     </div>

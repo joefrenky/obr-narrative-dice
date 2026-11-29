@@ -84,6 +84,9 @@ export const POOL_TO_LOAD_REQUEST_CHANNEL = getPluginId('pool-to-load-request');
  */
 export const LOG_POPOVER_ID = getPluginId('log-popover');
 
+/** The id of the modal that asks "clear the roll log?" before the GM's Clear all goes through. */
+export const CLEAR_CONFIRM_MODAL_ID = getPluginId('clear-confirm-modal');
+
 /**
  * Where the log popover remembers (in this browser only) whether it is open and the newest roll you
  * have seen.
