@@ -1,6 +1,6 @@
 /**
  * Hold-to-charge: the longer you hold the Roll button, the harder the dice
- * are thrown. These numbers match the Savage Worlds Dice roller.
+ * are thrown. These numbers match Owlbear's dice roller.
  */
 
 /** Every this many seconds of holding adds one to the throw speed multiplier. */

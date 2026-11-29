@@ -15,7 +15,7 @@ character belongs in a separate extension (see "Not in version 1").
 ### Dice and rolling
 
 - 3D dice tumble in a toolbar popover and are synced live for everyone in the room (the dice page, tray, preview and hold-to-charge throw work now; each finished roll is shared with the room, but other players do not yet watch the dice tumble).
-- The look, physics and throw are ported from Savage Worlds Dice, which is based on Owlbear Rodeo's open-source dice roller (https://github.com/owlbear-rodeo/dice). The dice faces show our own symbols.
+- The look, physics and throw are ported from Owlbear Rodeo's open-source dice roller (https://github.com/owlbear-rodeo/dice). The dice faces show our own symbols.
 - Hold the Roll button to charge: the waiting dice shake and the throw gets harder (up to 10 times faster).
 - Standard Genesys colors (ability green, proficiency yellow, boost blue,
   difficulty purple, challenge red, setback black). Symbols are our own drawings.
@@ -34,7 +34,7 @@ character belongs in a separate extension (see "Not in version 1").
   cancelled against each other. A roll made only of these dice says "N light, N dark" and not
   "Failure". Old saved logs and messages still load, because faces are rebuilt from the die
   kind and face number. Pips can also be added by hand, like the six other symbols (the last two buttons in the symbols bar), for effects that grant one or to correct a roll. The saved symbols are eight numbers, and a message or log from before the pips existed, with six, reads as zero pips.
-- Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Savage Worlds Dice does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
+- Layout: one tall panel. Owlbear sets the height, and the extension sets its own width from it (like Owlbear's dice roller does) so the tray fills the window. A dark dice bar runs down the left, with the sound and private-roll switches at its bottom. The difficulty chips are centered in a short rounded panel above the tray, and the result shows over the tray's top edge. The roll log is kept by a background page (`src/background`, see below);
 - Pool builder: tap to add dice, right-click to remove one. Touch screens have no right-click, so there the cross in the tray (see below) clears everything and you start again. Removing a single die or symbol by touch was considered and left out: tapping a die in the tray starts a throw, and a long press would be hard to discover. Upgrading and downgrading dice (for example from a story point) is not in the page. The rules were written and checked (an upgrade with nothing to swap adds a plain die, a downgrade with nothing to swap does nothing, upgrades go first) and then removed as unused. They are in the git history, in `src/dice/adjustPool.ts`.
 - Difficulty presets: Easy, Average, Hard, Daunting, Formidable.
 - Added symbols: under the dice in the dice bar, eight small buttons (success, failure, advantage, threat, triumph, despair, light pip, dark pip) add symbols to the roll by hand, such as a talent's automatic advantage. Tap to add, right-click to remove, up to 9 of each. They count together with the dice when the result is worked out (`src/dice/fixedSymbols.ts`, `summarizeRoll`), show as an "Added" line in the breakdown, belong to one roll: they stay while you roll the same thing again, and go when you change the dice, the difficulty or the symbols after a roll, or clear the pool. The reroll button on a log card loads a roll's added symbols along with its dice. The buttons tell screen readers how many are added. The roll message carries them too (checked on receipt: whole numbers from 0 to 9, and a message from an older version without them means none), so every player's log card works out the same result. A card shows them as a "+ ✓2 ▲1" chip after the dice and as an "Added" line in its breakdown.
@@ -74,7 +74,7 @@ character belongs in a separate extension (see "Not in version 1").
 
 ### Sound
 
-- Recorded dice, wood, leather and shake sounds: the "medium" set from Owlbear Rodeo's dice roller (https://github.com/owlbear-rodeo/dice, GPL-3.0; neither it nor Savage Worlds Dice says who made the recordings originally). Generated sounds play until the recordings load. A sound on/off toggle is in the sidebar.
+- Recorded dice, wood, leather and shake sounds: the "medium" set from Owlbear Rodeo's dice roller (https://github.com/owlbear-rodeo/dice, GPL-3.0; it does not say who made the recordings originally). Generated sounds play until the recordings load. A sound on/off toggle is in the sidebar.
 
 ## Not in version 1
 
@@ -102,7 +102,7 @@ Desktop first, phones usable (touch-friendly hold to roll; no 2D fallback yet).
 
 TypeScript (strict), React, Vite, Three.js (react-three-fiber), Rapier physics,
 Owlbear Rodeo SDK, Vitest for tests, ESLint and Prettier.
-Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on the GPL-3.0 Savage Worlds Dice roller, which is based on Owlbear's GPL-3.0 dice roller).
+Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on Owlbear's GPL-3.0 dice roller).
 
 ## Code standards
 
@@ -125,8 +125,7 @@ Static hosting (free tier). License: GPL-3.0 (changed from MIT because the proje
   load, the page says so in the tray and rolls without it: every die lands on a random face
   (`src/dice/rollPoolAtRandom.ts`) and the result is logged and shared like any other. Every
   page is wrapped in an error boundary (`src/ui/ErrorBoundary.tsx`) that shows a short message
-  with a Reload button instead of a blank window. Whether the official Owlbear dice or Savage
-  Worlds Dice do the same is unknown.
+  with a Reload button instead of a blank window. Whether the official Owlbear dice do the same is unknown.
 - A die can occasionally rest leaning against another die. Add a check that flags a
   die that is not lying flat, and offer to re-roll just that die.
 - The tray is wide, so on a narrow phone screen the camera needs to pull back.
@@ -136,21 +135,22 @@ Static hosting (free tier). License: GPL-3.0 (changed from MIT because the proje
   to the room. Replaying the dice movement for the other players was considered and left
   out (see "Not in version 1").
 
-## Based on Savage Worlds Dice (GPL-3.0), which is based on Owlbear's dice roller (GPL-3.0)
+## Based on Owlbear Rodeo's dice roller (GPL-3.0)
 
 Checked on 29 November 2026 against https://github.com/owlbear-rodeo/dice: the d6, d8 and d12 models, the tray model, its three
-textures and the HDR lighting file are byte-for-byte identical to Owlbear's files (and to the copies
-in Savage Worlds Dice). The 13 sounds decode to the same audio as Owlbear's "medium" set, and are now
-Owlbear's own files (about a third smaller than the copies we had). Savage Worlds Dice's history begins
-with commits by Owlbear's developer, which is why we call it a fork. Neither repository says who made
-the sounds, the HDR or the textures originally. `public/icon.svg` is our own.
+textures and the HDR lighting file are byte-for-byte identical to Owlbear's files, and the 13 sounds
+are Owlbear's own "medium" files. The throwing numbers (start height, launch speed, spin, the 1 to 10
+speed range and half a second of holding per step of speed), the 1/120 physics step, the tray
+measurements, the popover width formula and the "at rest" speed of 0.005 all appear in Owlbear's
+code. Owlbear does not say who made the sounds, the HDR or the textures originally.
+`public/icon.svg` is our own.
 
-The 3D look comes from https://github.com/ervwalter/swade-dice: the rounded d6, d8 and d12
+The 3D look comes from Owlbear's repository: the rounded d6, d8 and d12
 models, the wooden tray model and its textures, the lighting file, the physics settings for the
 tray and dice, and the collision shapes. Our code puts the Genesys symbols on the faces
 (`src/dice3d/ThrownDie.tsx`) and keeps the Genesys rules in `src/dice/`.
 
-Not brought over: its dice styles and its own roll history and sync. The roll log, the room sync,
+Not brought over: its other dice shapes and styles, and its own roll history and sync. The roll log, the room sync,
 the popovers and the story point pool are our own code. The sound recordings were brought over
 (see "Sound").
 

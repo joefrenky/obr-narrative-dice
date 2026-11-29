@@ -1,6 +1,6 @@
 /**
- * The 3D models for the three die shapes, taken from the Savage Worlds Dice
- * roller (https://github.com/ervwalter/swade-dice, GPL-3.0) and adapted here.
+ * The 3D models for the three die shapes, taken from Owlbear Rodeo's dice
+ * roller (https://github.com/owlbear-rodeo/dice, GPL-3.0) and adapted here.
  *
  * Each shape has:
  *   - a model file (rounded corners, so the dice look like real dice),

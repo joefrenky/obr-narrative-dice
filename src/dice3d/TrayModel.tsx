@@ -1,5 +1,5 @@
 /**
- * The dice tray you see (a wooden tray model from the Savage Worlds Dice
+ * The dice tray you see (a wooden tray model from Owlbear's dice
  * roller), and the invisible floor and walls that keep the dice inside it.
  */
 import { useGLTF, useTexture } from '@react-three/drei';
