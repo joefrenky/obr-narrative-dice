@@ -446,7 +446,7 @@ button:disabled {
 }
 
 /*
- * A soft shade over the whole tray while at least one die waits to be rolled, as in Savage Worlds Dice.
+ * A soft shade over the whole tray while at least one die waits to be rolled, as in Owlbear's dice roller.
  * It is darkest at the top edge and fades out towards the bottom, which makes the waiting
  * dice and the Roll button stand out. It fades away once the dice are thrown.
  */

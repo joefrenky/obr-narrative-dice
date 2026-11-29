@@ -1,6 +1,6 @@
 /**
- * One die in the tray. It is a rounded 3D die (the model from the Savage
- * Worlds Dice roller) with our own symbol drawn on each face, controlled by
+ * One die in the tray. It is a rounded 3D die (the model from Owlbear's
+ * dice roller) with our own symbol drawn on each face, controlled by
  * the physics engine.
  *
  * Once the die has stopped moving, it works out which face is on top and

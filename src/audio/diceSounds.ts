@@ -102,7 +102,7 @@ export function setDiceSoundOn(turnOn: boolean) {
 }
 
 /**
- * Recorded sounds from the Savage Worlds Dice roller (GPL-3.0, see the README for credit).
+ * Recorded sounds from Owlbear Rodeo's dice roller (GPL-3.0, see the README for credit).
  * Vite turns every file in the sounds folder into a web address. The file names are the
  * surface and a number, for example "wood-02.mp3", and "shake.mp3" for the shaking dice.
  */

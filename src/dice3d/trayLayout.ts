@@ -1,6 +1,6 @@
 /**
  * Measurements of the dice tray, in the units the 3D scene uses.
- * Tray measurements come from the Savage Worlds Dice roller's tray model,
+ * Tray measurements come from the tray model of Owlbear's dice roller,
  * which is a tall, narrow tray seen from straight above.
  *
  * "Width" runs left to right on screen. "Depth" runs from the bottom of the
@@ -19,7 +19,7 @@ export const TRAY_OUTER_HALF_DEPTH = 1.08;
 export const TRAY_VIEW_MARGIN = 0;
 
 /**
- * How wide the Owlbear popover should be for a given height, the way Savage Worlds Dice
+ * How wide the Owlbear popover should be for a given height, the way Owlbear's dice roller
  * does it: half the height, plus room for the dice bar. Owlbear decides the height, but an
  * extension may choose its width, so this keeps the tray area close to the shape of the tray.
  */

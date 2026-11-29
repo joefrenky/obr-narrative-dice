@@ -121,7 +121,7 @@ export function DiceTray({
           color="#222222"
         />
         <PreviewDice pool={previewPool} chargeStartedAt={chargeStartedAt} />
-        {/* Same physics settings as the Savage Worlds Dice roller: small, steady steps. */}
+        {/* Same physics settings as Owlbear's dice roller: small, steady steps. */}
         <Physics timeStep={1 / 120} interpolate={false} updateLoop="independent">
           <TrayModel />
           {thrownDice.map((thrownDie) => (

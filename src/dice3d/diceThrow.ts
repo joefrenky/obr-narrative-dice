@@ -34,7 +34,7 @@ const DICE_PER_ROW = 4;
 const STARTING_DICE_SPACING = 0.2;
 
 /**
- * How the dice are thrown. These numbers match the Savage Worlds Dice roller,
+ * How the dice are thrown. These numbers match Owlbear's dice roller,
  * so the dice fall, fly and tumble at the same pace.
  */
 
