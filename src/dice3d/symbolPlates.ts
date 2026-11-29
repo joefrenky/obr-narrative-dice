@@ -33,7 +33,7 @@ export function createSymbolPlates(dieKind: DieKind): SymbolPlate[] {
 
   return DIE_FACES[dieKind].map((face, faceIndex) => {
     // The center of a face is the same direction as the face's outward direction.
-    const faceNormal = (shapeModel.faceCenters[faceIndex] as Vector3).clone().normalize();
+    const faceNormal = shapeModel.faceCenters[faceIndex]!.clone().normalize();
     const distance = shapeModel.faceDistance + SYMBOL_LIFT;
     const turn = calculateSymbolTurn(shapeModel, faceIndex);
     return {

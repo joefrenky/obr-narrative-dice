@@ -59,8 +59,10 @@ function randomBetween(
 /**
  * Makes up a throw for every die in the pool.
  *
- * @param throwNumber Counts up with every throw, so that dice from different throws have different ids.
- * @param speedMultiplier How many times faster than normal the dice fly (1 is normal; holding the Roll button raises it).
+ * @param throwNumber Counts up with every throw, so that dice from different throws have different
+ *   ids.
+ * @param speedMultiplier How many times faster than normal the dice fly (1 is normal; holding the
+ *   Roll button raises it).
  */
 export function createDiceThrow(
   pool: DicePool,

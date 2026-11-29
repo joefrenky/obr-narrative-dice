@@ -35,7 +35,8 @@ export function StoryPointsApp() {
       <button
         type="button"
         className={hasPoints ? 'pool-side-button' : 'pool-side-button pool-side-button-empty'}
-        // A side with no tokens stays pressable (and readable by a screen reader), and does nothing.
+        // A side with no tokens stays pressable (and readable by a screen reader), and does
+        // nothing.
         aria-disabled={!hasPoints}
         onClick={() => spend(side)}
         aria-label={`${owner}: ${count} ${count === 1 ? 'point' : 'points'}. ${

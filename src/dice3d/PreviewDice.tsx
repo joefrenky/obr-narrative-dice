@@ -25,7 +25,9 @@ const CHARGED_WOBBLE_SPEED_MULTIPLIER = 3;
 const CHARGED_TURN_WOBBLE_SIZE = Math.PI / 35;
 const CHARGED_SLIDE_WOBBLE_SIZE = 0.0125;
 
-/** Moves a number part of the way from one value to another. Amount 0 gives `from`, 1 gives `to`. */
+/**
+ * Moves a number part of the way from one value to another. Amount 0 gives `from`, 1 gives `to`.
+ */
 function blend(from: number, to: number, amount: number): number {
   return from + (to - from) * amount;
 }

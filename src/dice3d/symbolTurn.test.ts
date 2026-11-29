@@ -13,13 +13,7 @@ import { calculateSymbolTurn } from './symbolTurn';
 function toPoints(coordinates: number[]): Vector3[] {
   const points: Vector3[] = [];
   for (let start = 0; start + 2 < coordinates.length; start += 3) {
-    points.push(
-      new Vector3(
-        coordinates[start] as number,
-        coordinates[start + 1] as number,
-        coordinates[start + 2] as number,
-      ),
-    );
+    points.push(new Vector3(coordinates[start], coordinates[start + 1], coordinates[start + 2]));
   }
   return points;
 }

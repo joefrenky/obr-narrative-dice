@@ -23,18 +23,23 @@ import {
 const SHAKE_SOUND_UPDATE_MILLISECONDS = 50;
 
 interface UseChargeToThrowOptions {
-  /** True when a press may start charging (the dice are not already rolling, and there are dice). */
+  /**
+   * True when a press may start charging (the dice are not already rolling, and there are dice).
+   */
   canCharge: boolean;
   /** Called when a press starts, before the dice begin to shake. */
   onChargeStart: () => void;
-  /** Called when the button is let go. The multiplier says how hard to throw (1 is a normal throw). */
+  /**
+   * Called when the button is let go. The multiplier says how hard to throw (1 is a normal throw).
+   */
   onThrow: (speedMultiplier: number) => void;
 }
 
 export function useChargeToThrow({ canCharge, onChargeStart, onThrow }: UseChargeToThrowOptions) {
   // While the button is held down, this is when it was pressed (from performance.now()).
   const [chargeStartedAt, setChargeStartedAt] = useState<number | null>(null);
-  // The same value for the handlers that must see it right away, and the timers for the shake sound.
+  // The same value for the handlers that must see it right away, and the timers for the shake
+  // sound.
   const chargeStartedAtRef = useRef<number | null>(null);
   const shakeSoundTimers = useRef<{ start: number; update: number } | null>(null);
 
@@ -79,12 +84,16 @@ export function useChargeToThrow({ canCharge, onChargeStart, onThrow }: UseCharg
     onThrow(calculateThrowSpeedMultiplier(heldSeconds));
   }
 
-  /** Pressing with the keyboard (Enter or Space) throws at normal speed. Mouse and touch are handled by holding. */
+  /**
+   * Pressing with the keyboard (Enter or Space) throws at normal speed. Mouse and touch are handled
+   * by holding.
+   */
   function throwFromKeyboard(event: MouseEvent) {
     if (event.detail === 0) onThrow(1);
   }
 
-  // Letting go anywhere else (or the touch being taken over, for example by scrolling) cancels the throw.
+  // Letting go anywhere else (or the touch being taken over, for example by scrolling) cancels the
+  // throw.
   useEffect(() => {
     window.addEventListener('pointerup', stopCharging);
     window.addEventListener('pointercancel', stopCharging);
@@ -108,3 +117,6 @@ export function useChargeToThrow({ canCharge, onChargeStart, onThrow }: UseCharg
     },
   };
 }
+
+/** The handlers to spread onto a button that charges and throws the dice. */
+export type ChargePressHandlers = ReturnType<typeof useChargeToThrow>['pressHandlers'];

@@ -105,8 +105,9 @@ export function TooltipLayer() {
 
     function handleFocusIn(event: FocusEvent) {
       const host = findTooltipHost(event.target);
-      // Only keyboard focus shows a tooltip. A click also focuses a button, and that is no reason to.
-      if (!host || !host.matches(':focus-visible')) return;
+      // Only keyboard focus shows a tooltip. A click also focuses a button, and that is no reason
+      // to.
+      if (!host?.matches(':focus-visible')) return;
       hide();
       show(host);
     }

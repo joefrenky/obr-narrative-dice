@@ -1,7 +1,8 @@
 /**
- * Eight small buttons in the dice bar, one under the other, for adding symbols to the roll by hand, such as the
- * automatic advantage a talent gives, or a light or dark pip. Tap one to add a symbol (the count shows next to the symbol),
- * right-click it to remove one. The symbols are counted together with the dice.
+ * Eight small buttons in the dice bar, one under the other, for adding symbols to the roll by hand,
+ * such as the automatic advantage a talent gives, or a light or dark pip. Tap one to add a symbol
+ * (the count shows next to the symbol), right-click it to remove one. The symbols are counted
+ * together with the dice.
  */
 import { SYMBOL_WORDS } from '../dice/describeResult';
 import { FIXED_SYMBOL_ORDER } from '../dice/fixedSymbols';

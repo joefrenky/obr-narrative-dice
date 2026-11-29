@@ -16,6 +16,7 @@ interface DieAppearance {
   symbolColor: string;
 }
 
+/** How every kind of die looks. */
 export const DIE_APPEARANCE: Record<DieKind, DieAppearance> = {
   boost: { label: 'Boost', bodyColor: '#3a8fe0', symbolColor: '#ffffff' },
   setback: { label: 'Setback', bodyColor: '#1c1c20', symbolColor: '#f2f2f2' },

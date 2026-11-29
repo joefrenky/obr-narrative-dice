@@ -41,7 +41,9 @@ const SETTINGS_POPOVER_GAP = 8;
 /** True once the pill has been opened (or is being opened), so it is only opened once. */
 let hasOpenedPoolPopover = false;
 
-/** Opens the pill the first time it is called. Says whether it worked, so the caller can try again. */
+/**
+ * Opens the pill the first time it is called. Says whether it worked, so the caller can try again.
+ */
 export async function openPoolPopoverOnce(): Promise<boolean> {
   if (hasOpenedPoolPopover) return true;
   hasOpenedPoolPopover = true;

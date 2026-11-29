@@ -11,20 +11,17 @@
 import { Quaternion, Vector3 } from 'three';
 import type { DieShapeModel } from './dieModels';
 
-/** A corner counts as being on a face when it is this close to the face's flat surface, in model units. */
+/**
+ * A corner counts as being on a face when it is this close to the face's flat surface, in model
+ * units.
+ */
 const CORNER_ON_FACE_TOLERANCE = 0.05;
 
 /** Splits a flat list of numbers (x, y, z, x, y, z, ...) into points. */
 function toPoints(coordinates: readonly number[]): Vector3[] {
   const points: Vector3[] = [];
   for (let start = 0; start + 2 < coordinates.length; start += 3) {
-    points.push(
-      new Vector3(
-        coordinates[start] as number,
-        coordinates[start + 1] as number,
-        coordinates[start + 2] as number,
-      ),
-    );
+    points.push(new Vector3(coordinates[start], coordinates[start + 1], coordinates[start + 2]));
   }
   return points;
 }
@@ -55,7 +52,7 @@ function findFaceUpDirection(
   }
 
   // Keep only the part of the direction that runs along the face.
-  const centerOfFace = shapeModel.faceCenters[faceIndex] as Vector3;
+  const centerOfFace = shapeModel.faceCenters[faceIndex]!;
   const alongFace = target.clone().sub(centerOfFace);
   alongFace.addScaledVector(normal, -alongFace.dot(normal));
   return alongFace.lengthSq() > 1e-9 ? alongFace.normalize() : new Vector3(0, 1, 0);
@@ -66,7 +63,7 @@ function findFaceUpDirection(
  * onto a face, facing outwards and lined up with the face.
  */
 export function calculateSymbolTurn(shapeModel: DieShapeModel, faceIndex: number): Quaternion {
-  const normal = (shapeModel.faceCenters[faceIndex] as Vector3).clone().normalize();
+  const normal = shapeModel.faceCenters[faceIndex]!.clone().normalize();
 
   // First, turn the picture to face outwards.
   const faceOutwards = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), normal);

@@ -1,4 +1,6 @@
-/** Checks the helpers that describe a roll: what is left after cancelling, and what each die showed. */
+/**
+ * Checks the helpers that describe a roll: what is left after cancelling, and what each die showed.
+ */
 import { describe, expect, it } from 'vitest';
 import {
   classifyDieFace,

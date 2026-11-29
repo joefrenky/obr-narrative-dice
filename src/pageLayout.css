@@ -1,0 +1,62 @@
+/*
+ * The page layout: one tall panel. The dice bar runs down the left, the difficulty chips across
+ * the top, and the tray fills the rest, with no gaps. The panels inside are styled in their own
+ * files (see App.css for the list).
+ */
+:root {
+  /* The color of the whole panel: the page, the dice bar and the chips band. */
+  --panel-color: #272a38;
+  color-scheme: dark;
+  /* Roboto is what Owlbear uses. It is loaded in fonts.ts, and the system font is the fallback. */
+  font-family: Roboto, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--panel-color);
+  color: #eee;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.page {
+  display: flex;
+  height: 100dvh;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--panel-color);
+  /* The window itself never scrolls. In a short window only the dice bar does. */
+  overflow: hidden;
+}
+
+.tray-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The dice bar and the tray fill the whole panel. */
+.tray-row {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Buttons and form controls do not pick up the page font by themselves, so they are told to. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

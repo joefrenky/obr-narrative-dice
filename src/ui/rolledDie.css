@@ -1,4 +1,7 @@
-/* A small rolled die: the shape fills the box and the symbols sit in the middle of it (see RolledDie.tsx). */
+/*
+ * A small rolled die: the shape fills the box and the symbols sit in the middle of it (see
+ * RolledDie.tsx).
+ */
 .rolled-die {
   position: relative;
   display: inline-block;

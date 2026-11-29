@@ -37,7 +37,10 @@ const STAR_POINTS = buildStarPoints();
 /** The three corners of the triangle pointing up (advantage). */
 const UP_TRIANGLE_POINTS = `${MIDDLE},${MIDDLE - RADIUS * 0.9} ${MIDDLE + RADIUS * 0.9},${MIDDLE + RADIUS * 0.7} ${MIDDLE - RADIUS * 0.9},${MIDDLE + RADIUS * 0.7}`;
 
-/** The three corners of the triangle pointing down (threat). It is the up triangle turned upside down. */
+/**
+ * The three corners of the triangle pointing down (threat). It is the up triangle turned upside
+ * down.
+ */
 const DOWN_TRIANGLE_POINTS = `${MIDDLE},${MIDDLE + RADIUS * 0.9} ${MIDDLE + RADIUS * 0.9},${MIDDLE - RADIUS * 0.7} ${MIDDLE - RADIUS * 0.9},${MIDDLE - RADIUS * 0.7}`;
 
 interface SymbolIconProps {

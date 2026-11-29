@@ -1,4 +1,6 @@
-/** Checks rolling without the 3D tray: how many dice, which faces, and that all faces can come up. */
+/**
+ * Checks rolling without the 3D tray: how many dice, which faces, and that all faces can come up.
+ */
 import { describe, expect, it } from 'vitest';
 import { createEmptyPool, DIE_FACES } from './dieFaces';
 import { createSeededRandomNumberGenerator } from './seededRandom';

@@ -13,7 +13,7 @@ export interface ScreenBox {
 }
 
 /** The size of something, in pixels. */
-export interface BoxSize {
+interface BoxSize {
   width: number;
   height: number;
 }

@@ -37,7 +37,9 @@ export interface SharedRoll {
   /** Symbols the roller added by hand, which count with the dice in the summary. */
   fixedSymbols: DieFace;
   summary: RollSummary;
-  /** True when the roller is a GM. The background page works this out, the sender cannot claim it. */
+  /**
+   * True when the roller is a GM. The background page works this out, the sender cannot claim it.
+   */
   isFromGameMaster: boolean;
   /** True for a private roll, which only shows in the roller's own log. */
   isPrivate: boolean;

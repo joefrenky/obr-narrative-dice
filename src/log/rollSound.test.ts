@@ -27,7 +27,7 @@ describe('shouldPlayRollSound', () => {
   });
 
   it('stays quiet for your own roll', () => {
-    const ownRoll = { ...OTHER_PLAYERS_ROLL, playerId: 'me' } as SharedRoll;
+    const ownRoll = { ...OTHER_PLAYERS_ROLL, playerId: 'me' };
     expect(shouldPlayRollSound({ ...SITUATION, latestRoll: ownRoll })).toBe(false);
   });
 
@@ -41,7 +41,7 @@ describe('shouldPlayRollSound', () => {
   });
 
   it('stays quiet for an old roll that was already in the log when the page loaded', () => {
-    const oldRoll = { ...OTHER_PLAYERS_ROLL, rolledAt: NOW - 60_000 } as SharedRoll;
+    const oldRoll = { ...OTHER_PLAYERS_ROLL, rolledAt: NOW - 60_000 };
     expect(shouldPlayRollSound({ ...SITUATION, latestRoll: oldRoll })).toBe(false);
   });
 

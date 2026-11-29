@@ -27,11 +27,17 @@ import {
 interface DiceTrayProps {
   /** The dice to show waiting in the tray before a roll. Empty while dice are being thrown. */
   previewPool: DicePool;
-  /** When the Roll button was pressed, or null when it is not held. The waiting dice shake while it is held. */
+  /**
+   * When the Roll button was pressed, or null when it is not held. The waiting dice shake while it
+   * is held.
+   */
   chargeStartedAt: number | null;
   /** The dice to show. Changing this list starts a new throw. */
   thrownDice: readonly ThrownDieSpec[];
-  /** Dice to point out once the throw is over, by die id: blank dice fade back, triumph and despair dice glow. */
+  /**
+   * Dice to point out once the throw is over, by die id: blank dice fade back, triumph and despair
+   * dice glow.
+   */
   dieHighlights: Readonly<Record<string, DieHighlight>>;
   /** Called once per throw, with one result per die, in the same order as `thrownDice`. */
   onAllDiceSettled: (rolls: SingleDieRoll[]) => void;

@@ -1,3 +1,4 @@
+/** Checks how a held press turns into a charge amount and a throw speed (see charge.ts). */
 import { describe, expect, it } from 'vitest';
 import { calculateChargeAmount, calculateThrowSpeedMultiplier } from './charge';
 

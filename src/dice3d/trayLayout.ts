@@ -11,7 +11,10 @@
 export const TRAY_INNER_HALF_WIDTH = 0.46;
 export const TRAY_INNER_HALF_DEPTH = 0.96;
 
-/** Half the width and half the depth of the whole tray including its wooden edge, used to fit it on screen. */
+/**
+ * Half the width and half the depth of the whole tray including its wooden edge, used to fit it on
+ * screen.
+ */
 export const TRAY_OUTER_HALF_WIDTH = 0.54;
 export const TRAY_OUTER_HALF_DEPTH = 1.08;
 
@@ -25,6 +28,7 @@ export const TRAY_VIEW_MARGIN = 0;
  */
 const POPOVER_WIDTH_ROOM_FOR_DICE_BAR = 60;
 
+/** The width the dice popover should have for a window this tall. */
 export function calculatePopoverWidth(windowHeight: number): number {
   return windowHeight / 2 + POPOVER_WIDTH_ROOM_FOR_DICE_BAR;
 }

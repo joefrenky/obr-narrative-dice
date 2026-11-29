@@ -1,4 +1,7 @@
-/** Puts the dice of a roll in the order they are shown everywhere: yellow, green, blue, red, purple, black. */
+/**
+ * Puts the dice of a roll in the order they are shown everywhere: yellow, green, blue, red, purple,
+ * black.
+ */
 import { DIE_KINDS_IN_ORDER } from './dieFaces';
 import type { SingleDieRoll } from './dieTypes';
 

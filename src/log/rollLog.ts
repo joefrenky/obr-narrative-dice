@@ -26,6 +26,7 @@ interface RollLog {
   subscribe: (listener: () => void) => () => void;
 }
 
+/** Makes an empty roll log. */
 export function createRollLog(): RollLog {
   let rolls: SharedRoll[] = [];
   const listeners = new Set<() => void>();

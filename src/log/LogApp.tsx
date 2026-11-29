@@ -84,7 +84,10 @@ export function LogApp() {
     void OBR.broadcast.sendMessage(LOG_CLEAR_CHANNEL, null, { destination: 'ALL' });
   }
 
-  /** Asks the dice popover (on this player's side only) to load the pool, with its added symbols, in the tray. */
+  /**
+   * Asks the dice popover (on this player's side only) to load the pool, with its added symbols, in
+   * the tray.
+   */
   function loadPool(toLoad: PoolToLoad) {
     void OBR.broadcast.sendMessage(LOAD_POOL_CHANNEL, toLoad, { destination: 'LOCAL' });
   }

@@ -115,7 +115,10 @@ export const DIE_FACES: Record<DieKind, readonly DieFace[]> = {
   ],
 };
 
-/** The order dice are shown and rolled in: helpful dice first, then the negative ones, then light and dark. */
+/**
+ * The order dice are shown and rolled in: helpful dice first, then the negative ones, then light
+ * and dark.
+ */
 export const DIE_KINDS_IN_ORDER: readonly DieKind[] = [
   'proficiency',
   'ability',

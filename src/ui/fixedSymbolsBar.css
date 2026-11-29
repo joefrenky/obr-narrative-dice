@@ -1,0 +1,39 @@
+/* The buttons for adding symbols by hand: one under the other, as wide as a die button. */
+.fixed-symbols {
+  gap: 0.2rem;
+  width: 2.8rem;
+  align-self: center;
+}
+
+/* A symbol with its count beside it once one has been added. */
+.fixed-symbol-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 1.65rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.4rem;
+  background: #ffffff14;
+  color: #fff;
+  cursor: pointer;
+}
+
+.fixed-symbol-button:hover:not(:disabled) {
+  background: #ffffff26;
+}
+
+.fixed-symbol-button:disabled {
+  cursor: default;
+}
+
+/* A symbol that has been added is a little brighter. */
+.fixed-symbol-active {
+  background: #ffffff33;
+}
+
+.fixed-symbol-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+}

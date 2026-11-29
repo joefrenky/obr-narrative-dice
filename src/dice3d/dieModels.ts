@@ -19,8 +19,10 @@ import d12ModelUrl from '../assets/d12.glb';
 /** The model is drawn this many times smaller than its own units. */
 export const MODEL_SCALE = 0.1;
 
+/** The three shapes the dice come in. Which kind of die has which shape is in SHAPE_OF_DIE_KIND. */
 export type DieShapeName = 'd6' | 'd8' | 'd12';
 
+/** Everything needed to draw one die shape and to know where its faces are. */
 export interface DieShapeModel {
   /** Where the model file is served from. */
   modelUrl: string;
@@ -141,6 +143,7 @@ const d12CornerCoordinates = [
   -0.223646, 0.94702, 0.6883, 0.585502, 0.947024, 0.425393,
 ];
 
+/** The model of each die shape. */
 export const DIE_SHAPE_MODELS: Record<DieShapeName, DieShapeModel> = {
   d6: {
     modelUrl: d6ModelUrl,
