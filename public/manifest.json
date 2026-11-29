@@ -9,7 +9,7 @@
   "background_url": "/background.html",
   "action": {
     "title": "Narrative Dice",
-    "icon": "/icon.svg",
+    "icon": "/icon-toolbar.svg",
     "popover": "/",
     "width": 410,
     "height": 700

@@ -148,7 +148,8 @@ are Owlbear's own "medium" files. The throwing numbers (start height, launch spe
 speed range and half a second of holding per step of speed), the 1/120 physics step, the tray
 measurements, the popover width formula and the "at rest" speed of 0.005 all appear in Owlbear's
 code. Owlbear does not say who made the sounds, the HDR or the textures originally.
-`public/icon.svg` is our own.
+`public/icon.svg` (green, for the store) and `public/icon-toolbar.svg` (white with the star cut out, for the
+toolbar button) are our own.
 
 The 3D look comes from Owlbear's repository: the rounded d6, d8 and d12
 models, the wooden tray model and its textures, the lighting file, the physics settings for the
