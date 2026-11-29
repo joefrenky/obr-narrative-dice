@@ -1,0 +1,46 @@
+/*
+ * The difficulty chips: a band across the top of the panel, above the tray. Only its top and
+ * bottom have padding.
+ */
+.chips-panel {
+  display: flex;
+  justify-content: center;
+  padding: 0.35rem 0;
+}
+
+.difficulty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+/* A chip shows its difficulty dice side by side; the row is narrow because it has no words. */
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 1.6rem;
+  height: 1.5rem;
+  padding: 0 0.2rem;
+  border: 1px solid #555;
+  border-radius: 999px;
+  background: #2a2a35;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip .die-icon {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.chip-zero {
+  font-size: 0.8rem;
+}
+
+.chip[aria-pressed='true'] {
+  background: #6a3fa3;
+  border-color: #a47be0;
+}

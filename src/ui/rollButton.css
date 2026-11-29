@@ -1,0 +1,87 @@
+/*
+ * The Roll button floats in the middle of the tray, above the dice waiting in it.
+ * It starts as a round button with an arrow, and widens to "ROLL" and the arrow
+ * (to the left and right, around its middle) while the pointer is anywhere over the
+ * tray, or the button is held down.
+ */
+.roll-button {
+  --roll-button-size: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--roll-button-size);
+  height: var(--roll-button-size);
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 999px;
+  background: #b99dfb;
+  color: #1d1b24;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #0006;
+  transition: padding 0.15s ease;
+}
+
+.roll-button-label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.15s ease,
+    opacity 0.15s ease,
+    margin 0.15s ease;
+}
+
+.tray:hover .roll-button-label,
+.roll-button:focus-visible .roll-button-label,
+.roll-button:active .roll-button-label,
+.tray-roll-button-charging .roll-button-label {
+  max-width: 4rem;
+  margin-right: 0.5rem;
+  opacity: 1;
+}
+
+.tray:hover .roll-button,
+.roll-button:focus-visible,
+.roll-button:active,
+.tray-roll-button-charging {
+  padding: 0 0.9rem;
+}
+
+.roll-button:active {
+  background: #a687f0;
+}
+
+.tray-roll-button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+/* While the Roll button is held, it shakes along with the dice. */
+.tray-roll-button-charging {
+  animation: roll-button-shake 0.08s linear infinite;
+}
+
+@keyframes roll-button-shake {
+  0% {
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(2deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+}

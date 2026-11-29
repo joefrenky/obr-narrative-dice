@@ -3,7 +3,7 @@
  * hit is, which surface a tag means, and that every surface has a recipe.
  */
 import { describe, expect, it } from 'vitest';
-import { calculateImpactVolume, getImpactSoundRecipe, readSoundSurface } from './diceSounds';
+import { calculateImpactVolume, getImpactSoundRecipe, readSoundSurface } from './impactSounds';
 
 describe('calculateImpactVolume', () => {
   it('is silent for a very soft hit', () => {

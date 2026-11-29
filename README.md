@@ -46,15 +46,17 @@ The build output is plain static files, so any static host works. On Cloudflare 
 All the dice rules live in `src/dice/`, and the 3D parts live in `src/dice3d/`. Each file has a
 comment at the top saying what it is for.
 
-| I want to...                                     | Edit this file                    |
-| ------------------------------------------------ | --------------------------------- |
-| Change the symbols on a die face                 | `dieFaces.ts`                     |
-| Change how successes, advantages etc. cancel out | `summarizeRoll.ts`                |
-| Change the sounds                                | `diceSounds.ts`, `assets/sounds/` |
-| Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`       |
-| Change what is sent between players              | `owlbear/rollMessage.ts`          |
-| Move the story point pill                        | `storyPoints/poolPopovers.ts`     |
-| Add or rename a kind of die                      | `dieTypes.ts`, then `dieFaces.ts` |
+| I want to...                                     | Edit this file                                       |
+| ------------------------------------------------ | ---------------------------------------------------- |
+| Change the symbols on a die face                 | `dieFaces.ts`                                        |
+| Change how successes, advantages etc. cancel out | `summarizeRoll.ts`                                   |
+| Change the sounds                                | `diceSounds.ts`, `impactSounds.ts`, `assets/sounds/` |
+| Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`                          |
+| Change what is sent between players              | `owlbear/rollMessage.ts`                             |
+| Move the story point pill                        | `storyPoints/poolPopovers.ts`                        |
+| Move the roll log                                | `background/logPopover.ts`                           |
+| Change how the dice page looks                   | `App.css` and the files it lists                     |
+| Add or rename a kind of die                      | `dieTypes.ts`, then `dieFaces.ts`                    |
 
 Every file has a matching `.test.ts` next to it. After a change, run `npm test`. If a test
 fails, either you broke something or the test describes the old rule and needs updating.

@@ -1,4 +1,7 @@
-/* The roll log (see LogPanel.tsx). The page behind it is see-through, so only the cards and buttons show. */
+/*
+ * The roll log (see LogPanel.tsx). The page behind it is see-through, so only the cards and buttons
+ * show.
+ */
 .log-panel {
   display: flex;
   flex-direction: column;
@@ -106,7 +109,9 @@
   border-radius: 50%;
 }
 
-/* Only this one cuts off what sticks out. The round button must not, or its badge would be cut off. */
+/*
+ * Only this one cuts off what sticks out. The round button must not, or its badge would be cut off.
+ */
 .log-clear-button {
   overflow: hidden;
 }

@@ -1,4 +1,7 @@
-/* The list of what each die showed (see RollBreakdown.tsx). The places that use it add the background. */
+/*
+ * The list of what each die showed (see RollBreakdown.tsx). The places that use it add the
+ * background.
+ */
 .roll-breakdown {
   display: flex;
   flex-direction: column;

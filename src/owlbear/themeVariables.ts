@@ -26,7 +26,8 @@ export function buildThemeVariables(theme: Theme): Record<string, string> {
     '--obr-overlay-strong': isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
     '--obr-hover': isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
 
-    // Our own colors for good and bad results, light enough to read on a dark theme and dark enough on a light one.
+    // Our own colors for good and bad results, light enough to read on a dark theme and dark enough
+    // on a light one.
     '--obr-success': isDark ? '#c9f5d2' : '#1b6b35',
     '--obr-failure': isDark ? '#f7c3bf' : '#a8281f',
   };

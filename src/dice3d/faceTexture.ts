@@ -89,7 +89,9 @@ function drawStar(
   fillOrOutline(context, isSolid);
 }
 
-/** Draws a pip: a disc in its own colors (pale or near-black), with an edge in the opposite shade. */
+/**
+ * Draws a pip: a disc in its own colors (pale or near-black), with an edge in the opposite shade.
+ */
 function drawPip(
   context: CanvasRenderingContext2D,
   centerX: number,

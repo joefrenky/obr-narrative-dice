@@ -20,14 +20,13 @@ import type { ThrownDieSpec } from './dice3d/diceThrow';
 import { findDieHighlights } from './dice3d/findDieHighlights';
 import { useChargeToThrow } from './dice3d/useChargeToThrow';
 import { isWebGlAvailable } from './dice3d/webGlSupport';
-import { AddedSymbolsNote } from './ui/AddedSymbolsNote';
 import { DiceBar } from './ui/DiceBar';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { FixedSymbolsBar } from './ui/FixedSymbolsBar';
 import { DifficultyChips } from './ui/DifficultyChips';
-import { RollArrowIcon } from './ui/icons';
 import { ResultDisplay } from './ui/ResultDisplay';
 import { SidebarToggles } from './ui/SidebarToggles';
+import { TrayControls } from './ui/TrayControls';
 import { TooltipLayer } from './ui/TooltipLayer';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
@@ -113,7 +112,9 @@ export function App() {
     setDieHighlights({});
   }
 
-  /** Hides or shows your next roll. Changing it clears the tray, like picking different dice does. */
+  /**
+   * Hides or shows your next roll. Changing it clears the tray, like picking different dice does.
+   */
   function toggleRollPrivate() {
     clearTray();
     setIsRollPrivate((wasPrivate) => !wasPrivate);
@@ -221,7 +222,10 @@ export function App() {
         </DiceBar>
 
         <div className="tray-column">
-          {/* The difficulty chips have their own panel above the tray, so the tray never goes under them. */}
+          {/*
+           * The difficulty chips have their own panel above the tray, so the tray never goes under
+           * them.
+           */}
           <div className="chips-panel">
             <DifficultyChips
               currentDifficultyDiceCount={pool.difficulty}
@@ -253,7 +257,10 @@ export function App() {
             {/* The shade only shows while dice or added symbols wait to be rolled. */}
             <div className={isSetupWaiting ? 'tray-shade' : 'tray-shade tray-shade-hidden'} />
 
-            {/* Press anywhere on the tray to start charging, and let go to throw. Hold longer to throw harder. */}
+            {/*
+             * Press anywhere on the tray to start charging, and let go to throw. Hold longer to
+             * throw harder.
+             */}
             <button
               type="button"
               className="tray-tap-area"
@@ -262,48 +269,16 @@ export function App() {
               aria-label="Roll dice"
             />
 
-            {/* The Roll button floats over the dice waiting in the tray. */}
-            {isPreviewing && totalDiceInPool > 0 && (
-              <button
-                type="button"
-                className={
-                  chargeStartedAt === null
-                    ? 'roll-button tray-roll-button'
-                    : 'roll-button tray-roll-button tray-roll-button-charging'
-                }
-                {...pressHandlers}
-                aria-label="Roll"
-                title="Hold to throw harder"
-              >
-                {/* Only the arrow shows until the pointer is over the button, then "Roll" slides out. */}
-                <span className="roll-button-label">Roll</span>
-                <RollArrowIcon />
-              </button>
-            )}
-
-            {/* Symbols alone cannot be rolled, so where the Roll button will appear a hint asks for a die. */}
-            {isPreviewing && totalDiceInPool === 0 && hasFixedSymbols(fixedSymbols) && (
-              <p className="tray-hint">Add a die to roll</p>
-            )}
-
-            {/* While the dice or added symbols wait, a cross clears them. It also lets touch screens remove symbols, which have no right-click. Once the dice are thrown it goes away, and the result has its own buttons. */}
-            {isSetupWaiting && (
-              <button
-                type="button"
-                className="clear-button"
-                onClick={clearEverything}
-                disabled={isRolling}
-                aria-label="Clear dice"
-                title="Clear"
-              >
-                ×
-              </button>
-            )}
-
-            {/* The symbols added by hand, under the cross. The result lists them once the dice are thrown. */}
-            {isSetupWaiting && hasFixedSymbols(fixedSymbols) && (
-              <AddedSymbolsNote fixedSymbols={fixedSymbols} />
-            )}
+            <TrayControls
+              isPreviewing={isPreviewing}
+              isRolling={isRolling}
+              isSetupWaiting={isSetupWaiting}
+              totalDiceInPool={totalDiceInPool}
+              fixedSymbols={fixedSymbols}
+              chargeStartedAt={chargeStartedAt}
+              pressHandlers={pressHandlers}
+              onClear={clearEverything}
+            />
 
             {/* The result sits at the top of the tray, over the dice. */}
             {summary && (

@@ -9,7 +9,9 @@ interface CanvasLike {
   getContext: (contextName: string) => unknown;
 }
 
-/** True if a WebGL 2 context can be made. Takes the canvas maker as a parameter so it can be tested. */
+/**
+ * True if a WebGL 2 context can be made. Takes the canvas maker as a parameter so it can be tested.
+ */
 export function isWebGlAvailable(
   createCanvas: () => CanvasLike = () => document.createElement('canvas'),
 ): boolean {

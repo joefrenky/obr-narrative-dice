@@ -1,4 +1,6 @@
-/** Checks where tooltips are put: above by default, below when needed, and always inside the window. */
+/**
+ * Checks where tooltips are put: above by default, below when needed, and always inside the window.
+ */
 import { describe, expect, it } from 'vitest';
 import { placeTooltip } from './tooltipPlacement';
 

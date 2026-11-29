@@ -45,7 +45,7 @@ function prepareModelTexture(textures: Texture[]) {
 /** The tray you see, stretched sideways by `widthStretch` (1 is the normal width). */
 function TrayLook({ widthStretch }: { widthStretch: number }) {
   const { nodes } = useGLTF(trayModelUrl);
-  const trayMesh = nodes['Cube'] as Mesh;
+  const trayMesh = nodes.Cube as Mesh;
   const [colorMap, roughnessMap, normalMap] = useTexture(
     [trayColorUrl, trayRoughnessUrl, trayNormalUrl],
     prepareModelTexture,

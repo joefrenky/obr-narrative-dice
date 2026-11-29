@@ -1,0 +1,103 @@
+/*
+ * The tray takes all the height the panel has. The camera fits the 3D tray to whatever shape
+ * this is. Everything that sits over the tray (the Roll button, the result, the hint) is
+ * positioned against it.
+ */
+.tray {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/*
+ * A soft shade over the whole tray while at least one die waits to be rolled, as in Owlbear's dice
+ * roller. It is darkest at the top edge and fades out towards the bottom, which makes the waiting
+ * dice and the Roll button stand out. It fades away once the dice are thrown.
+ */
+.tray-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 75%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 100%);
+  transition: opacity 0.3s ease;
+}
+
+.tray-shade-hidden {
+  opacity: 0;
+}
+
+/* A short note in the middle of the tray: while the 3D part loads, or when it cannot be used. */
+.tray-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: #ffffffa6;
+  font-size: 0.9rem;
+}
+
+/* An invisible button over the whole tray, so pressing anywhere charges a roll. */
+.tray-tap-area {
+  /* Holding with a finger must not scroll the page, select text or open a menu. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tray-tap-area:disabled {
+  cursor: default;
+}
+
+/* The clear button is a plain white cross at the top middle of the tray. */
+.clear-button {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Takes the place of the Roll button while only symbols are in the pool, in the same lettering. */
+.tray-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}

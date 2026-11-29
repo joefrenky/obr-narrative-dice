@@ -35,7 +35,8 @@ const DIE_PROFILES: Record<DieKind, readonly string[]> = {
   difficulty: ['-', 'F', 'FF', 'T', 'T', 'T', 'TT', 'FT'],
   proficiency: ['-', 'S', 'S', 'SS', 'SS', 'A', 'SA', 'SA', 'SA', 'AA', 'AA', 'TRIUMPH'],
   challenge: ['-', 'F', 'F', 'FF', 'FF', 'T', 'T', 'FT', 'FT', 'TT', 'TT', 'DESPAIR'],
-  // Faces 1 to 6 show one dark pip, 7 shows two dark, 8 and 9 show one light, 10 to 12 show two light.
+  // Faces 1 to 6 show one dark pip, 7 shows two dark, 8 and 9 show one light, 10 to 12 show two
+  // light.
   force: ['D', 'D', 'D', 'D', 'D', 'D', 'DD', 'L', 'L', 'LL', 'LL', 'LL'],
 };
 

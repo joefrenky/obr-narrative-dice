@@ -1,0 +1,140 @@
+/*
+ * The result sits at the top of the tray, over the dice. Only its buttons and headline take
+ * presses. Everything else lets them through to the tray underneath. It fades in once every
+ * die has settled.
+ */
+.result-display {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  right: 0.4rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  pointer-events: none;
+  animation: result-fade-in 0.35s ease-out;
+}
+
+/* A dark fade behind the result, so the text and symbols stand out from the dice and tray. */
+.result-display::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.4rem -0.4rem -1.8rem;
+  background: linear-gradient(to bottom, #000d 0%, #000a 55%, transparent 100%);
+  pointer-events: none;
+}
+
+@keyframes result-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-display {
+    animation: none;
+  }
+}
+
+/* Roll-again on the left, the headline in the middle, close on the right. */
+.result-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.result-icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 1px 3px #000a);
+}
+
+.result-icon-button:hover {
+  background: #ffffff22;
+}
+
+.result-headline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.4rem;
+  border: none;
+  background: none;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px #000c;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* A faint green or red tint. The word itself always says which it is. */
+.result-success {
+  color: #c9f5d2;
+}
+
+.result-failure {
+  color: #f7c3bf;
+}
+
+.result-private-icon {
+  display: flex;
+  opacity: 0.8;
+}
+
+/* The symbols left after cancelling, drawn like the symbols on the dice. */
+.result-symbols {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 1.6rem;
+  color: #fff;
+}
+
+.result-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  filter: drop-shadow(0 1px 3px #000a);
+}
+
+.result-symbol-count {
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-shadow: 0 1px 4px #000a;
+}
+
+.result-nothing {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* What each die rolled, opened by tapping the headline. */
+.result-breakdown {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.3rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.7rem;
+  background: #000b;
+  pointer-events: auto;
+}

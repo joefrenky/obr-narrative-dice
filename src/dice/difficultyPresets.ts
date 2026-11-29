@@ -9,6 +9,7 @@ interface DifficultyPreset {
   difficultyDiceCount: number;
 }
 
+/** The levels, from the easiest to the hardest. */
 export const DIFFICULTY_PRESETS: readonly DifficultyPreset[] = [
   { label: 'Simple', difficultyDiceCount: 0 },
   { label: 'Easy', difficultyDiceCount: 1 },

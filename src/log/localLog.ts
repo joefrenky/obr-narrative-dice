@@ -13,7 +13,9 @@ import { getLocalLogStorageKey } from '../owlbear/pluginId';
 /** Rolls older than this (in milliseconds) are dropped when the copy is read: 14 days. */
 export const LOCAL_LOG_EXPIRY_MILLISECONDS = 14 * 24 * 60 * 60 * 1000;
 
-/** What is saved: the same fields a roll message has, plus the two flags the message cannot carry. */
+/**
+ * What is saved: the same fields a roll message has, plus the two flags the message cannot carry.
+ */
 interface SavedLog {
   version: 1;
   /** Newest first. */
@@ -66,7 +68,10 @@ export function unpackLog(saved: unknown, nowInMilliseconds: number): SharedRoll
   return rolls;
 }
 
-/** Reads this browser's copy of the log for a room. Storage can be blocked or empty, which gives no rolls. */
+/**
+ * Reads this browser's copy of the log for a room. Storage can be blocked or empty, which gives no
+ * rolls.
+ */
 export function readLocalLog(roomId: string, nowInMilliseconds: number): SharedRoll[] {
   try {
     const savedText = window.localStorage.getItem(getLocalLogStorageKey(roomId));
@@ -76,7 +81,10 @@ export function readLocalLog(roomId: string, nowInMilliseconds: number): SharedR
   }
 }
 
-/** Saves the log in this browser. Not being able to save is fine: the log still works until the page closes. */
+/**
+ * Saves the log in this browser. Not being able to save is fine: the log still works until the page
+ * closes.
+ */
 export function writeLocalLog(roomId: string, rolls: readonly SharedRoll[]) {
   try {
     window.localStorage.setItem(getLocalLogStorageKey(roomId), JSON.stringify(packLog(rolls)));

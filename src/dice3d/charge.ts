@@ -22,7 +22,9 @@ export function calculateThrowSpeedMultiplier(heldSeconds: number): number {
   return Math.max(SLOWEST_THROW_MULTIPLIER, Math.min(FASTEST_THROW_MULTIPLIER, wantedMultiplier));
 }
 
-/** How charged the throw is: 0 when you just pressed, 1 when fully charged. Used for the shaking. */
+/**
+ * How charged the throw is: 0 when you just pressed, 1 when fully charged. Used for the shaking.
+ */
 export function calculateChargeAmount(heldSeconds: number): number {
   return Math.max(0, Math.min(1, heldSeconds / SECONDS_TO_FULL_CHARGE));
 }

@@ -10,7 +10,7 @@ import type { DieFace, RollSummary } from './dieTypes';
 export type ResultSymbol = keyof DieFace;
 
 /** A symbol and how many of it there are. */
-export interface SymbolCount {
+interface SymbolCount {
   symbol: ResultSymbol;
   count: number;
 }
@@ -50,8 +50,9 @@ export function describeSymbolCount({ symbol, count }: SymbolCount): string {
 }
 
 /**
- * The symbols left after cancelling, in display order: successes or failures, then
- * advantages or threats, then triumphs, then despairs, then light and dark. Symbols with a count of zero are left out.
+ * The symbols left after cancelling, in display order: successes or failures, then advantages or
+ * threats, then triumphs, then despairs, then light and dark. Symbols with a count of zero are left
+ * out.
  */
 export function listResultSymbols(summary: RollSummary): SymbolCount[] {
   const candidates: SymbolCount[] = [
@@ -71,7 +72,10 @@ export function listResultSymbols(summary: RollSummary): SymbolCount[] {
   return candidates.filter((candidate) => candidate.count > 0);
 }
 
-/** The symbols printed on one die face, one entry per kind of symbol. Blank faces give an empty list. */
+/**
+ * The symbols printed on one die face, one entry per kind of symbol. Blank faces give an empty
+ * list.
+ */
 export function listFaceSymbols(face: DieFace): SymbolCount[] {
   return FACE_SYMBOL_ORDER.map((symbol) => ({ symbol, count: face[symbol] })).filter(
     (symbolCount) => symbolCount.count > 0,
@@ -79,7 +83,7 @@ export function listFaceSymbols(face: DieFace): SymbolCount[] {
 }
 
 /** One piece of the result line, such as "1 Failure". */
-export interface ResultTextPart {
+interface ResultTextPart {
   text: string;
   /** True for the successes or failures, which the page colors green or red. */
   isOutcome: boolean;
@@ -121,7 +125,10 @@ export function classifyDieFace(face: DieFace): DieHighlight | null {
   return null;
 }
 
-/** The whole result in plain words, for screen readers. For example "Failure. 2 net failures, 1 net advantage." */
+/**
+ * The whole result in plain words, for screen readers. For example "Failure. 2 net failures, 1 net
+ * advantage."
+ */
 export function describeResult(summary: RollSummary): string {
   const headline = summary.isSuccessful ? 'Success' : 'Failure';
   const details = listResultSymbols(summary).map((symbolCount) => {

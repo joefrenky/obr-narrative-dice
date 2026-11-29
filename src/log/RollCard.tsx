@@ -81,7 +81,9 @@ export function RollCard({
       >
         <span className="roll-card-header">
           <span className="roll-card-name">{roll.playerName}</span>
-          {/* A private roll only shows in the roller's own log, so say that nobody else sees it. */}
+          {/*
+           * A private roll only shows in the roller's own log, so say that nobody else sees it.
+           */}
           {tag === 'private' && (
             <span className="roll-card-tag roll-card-tag-private">
               <EyeClosedIcon />
@@ -95,7 +97,10 @@ export function RollCard({
           </span>
         </span>
 
-        {/* The dice that were rolled, as they landed: yellow, green, blue, red, purple, black. Small cards draw them without symbols. */}
+        {/*
+         * The dice that were rolled, as they landed: yellow, green, blue, red, purple, black. Small
+         * cards draw them without symbols.
+         */}
         <span className="roll-card-dice" aria-hidden="true">
           {sortByDieKind(roll.rolls).map((dieRoll, dieNumber) => (
             <RolledDie

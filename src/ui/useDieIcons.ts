@@ -13,7 +13,8 @@ export function useDieIcons(): DieIconPictures | null {
   const [pictures, setPictures] = useState<DieIconPictures | null>(null);
 
   useEffect(() => {
-    // The drawing code uses the 3D library, so it is only loaded when the icons are first asked for.
+    // The drawing code uses the 3D library, so it is only loaded when the icons are first asked
+    // for.
     iconDrawingJob ??= import('../dice3d/renderDieIcons').then((module) => module.renderDieIcons());
     let isStillShown = true;
     iconDrawingJob.then(

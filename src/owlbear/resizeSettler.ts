@@ -4,7 +4,7 @@
  * a change only counts once two checks in a row agree.
  */
 
-export interface WindowSize {
+interface WindowSize {
   width: number;
   height: number;
 }

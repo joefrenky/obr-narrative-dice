@@ -13,6 +13,7 @@ export interface StoryPointPool {
   darkPoints: number;
 }
 
+/** The two sides of a token: light is spent by the players, dark by the GM. */
 export type PoolSide = 'light' | 'dark';
 
 /** Who each side belongs to, as shown on the pill and in the settings. */
@@ -30,6 +31,7 @@ export const POOL_SIDE_OWNERS_IN_SENTENCES: Record<
 /** Neither side holds more than this, which keeps the numbers short enough for the pill. */
 export const MOST_POINTS_PER_SIDE = 99;
 
+/** A pool with no tokens on either side. */
 export function createEmptyStoryPointPool(): StoryPointPool {
   return { lightPoints: 0, darkPoints: 0 };
 }

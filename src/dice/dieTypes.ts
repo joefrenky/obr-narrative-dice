@@ -53,9 +53,14 @@ export interface SingleDieRoll {
  */
 export type RandomNumberGenerator = () => number;
 
-/** The final outcome of a roll after successes and failures, and advantages and threats, cancel out. */
+/**
+ * The final outcome of a roll after successes and failures, and advantages and threats, cancel out.
+ */
 export interface RollSummary {
-  /** Successes minus failures. A triumph counts as a success and a despair as a failure. Can be negative. */
+  /**
+   * Successes minus failures. A triumph counts as a success and a despair as a failure. Can be
+   * negative.
+   */
   netSuccessCount: number;
   /** Advantages minus threats. Can be negative, which means net threat. */
   netAdvantageCount: number;

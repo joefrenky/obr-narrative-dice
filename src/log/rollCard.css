@@ -97,7 +97,10 @@
 
 .roll-card-reroll {
   position: absolute;
-  /* Centered on the header row: the card's top padding plus half the header's height, less half the button. */
+  /*
+   * Centered on the header row: the card's top padding plus half the header's height, less half the
+   * button.
+   */
   top: 0.55rem;
   right: 0.5rem;
   display: grid;

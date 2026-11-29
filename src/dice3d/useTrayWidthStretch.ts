@@ -5,6 +5,7 @@
 import { useThree } from '@react-three/fiber';
 import { calculateTrayWidthStretch } from './trayLayout';
 
+/** How much to stretch the tray sideways so it fills the canvas it is drawn in (1 is none). */
 export function useTrayWidthStretch(): number {
   const canvasSize = useThree((state) => state.size);
   return calculateTrayWidthStretch(canvasSize.width, canvasSize.height);

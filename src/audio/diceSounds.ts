@@ -1,63 +1,15 @@
 /**
- * Dice sounds. The recorded sounds (from Owlbear Rodeo's dice roller, see the README's sound credits)
- * play once they have loaded. Until then, and if they cannot be loaded, the sounds below play
- * instead: short bursts of noise made up on the spot with the browser's audio tools.
+ * Dice sounds. The recorded sounds (from Owlbear Rodeo's dice roller, see the README's sound
+ * credits) play once they have loaded. Until then, and if they cannot be loaded, the sounds below
+ * play instead: short bursts of noise made up on the spot with the browser's audio tools.
  *
- * Every time a die hits something we play a very short burst of filtered
- * noise. What it hits changes how it sounds (a dull thump on the tray floor,
- * a sharper knock on the wooden wall, a light click on another die), and how
- * hard it hits changes how loud it is.
+ * Every time a die hits something we play a very short burst of filtered noise. What it hits
+ * changes how it sounds (a dull thump on the tray floor, a sharper knock on the wooden wall, a
+ * light click on another die), and how hard it hits changes how loud it is. The numbers behind
+ * that are in impactSounds.ts.
  */
-
-/** What a die can hit. */
-type SoundSurface = 'dice' | 'wood' | 'leather';
-
-/** How one kind of hit sounds. */
-interface ImpactSoundRecipe {
-  /** The kind of filter shaping the noise. */
-  filterType: BiquadFilterType;
-  /** The filter's middle pitch in hertz: higher sounds sharper. */
-  filterHertz: number;
-  /** How narrow the filter is: higher rings more. */
-  filterSharpness: number;
-  /** How quickly the sound fades away, in seconds. */
-  fadeSeconds: number;
-  /** How loud this surface is compared with the others. */
-  loudness: number;
-}
-
-const IMPACT_SOUND_RECIPES: Record<SoundSurface, ImpactSoundRecipe> = {
-  // The leather floor: a dull, short thump.
-  leather: {
-    filterType: 'lowpass',
-    filterHertz: 700,
-    filterSharpness: 0.8,
-    fadeSeconds: 0.07,
-    loudness: 0.7,
-  },
-  // The wooden wall: a sharper, ringing knock.
-  wood: {
-    filterType: 'bandpass',
-    filterHertz: 1500,
-    filterSharpness: 4,
-    fadeSeconds: 0.09,
-    loudness: 0.9,
-  },
-  // Another die: a light click.
-  dice: {
-    filterType: 'bandpass',
-    filterHertz: 3200,
-    filterSharpness: 3,
-    fadeSeconds: 0.05,
-    loudness: 0.6,
-  },
-};
-
-/** Hits slower than this are too soft to bother making a sound for. */
-const QUIETEST_IMPACT_SPEED = 0.12;
-
-/** Hits this fast or faster play at full volume. */
-const LOUDEST_IMPACT_SPEED = 2;
+import { calculateImpactVolume, getImpactSoundRecipe } from './impactSounds';
+import type { SoundSurface } from './impactSounds';
 
 /** The least time between two sounds, in seconds, so a pile of dice does not turn into a buzz. */
 const SECONDS_BETWEEN_SOUNDS = 0.04;
@@ -67,29 +19,6 @@ const NOISE_SECONDS = 0.5;
 
 /** How loud the sounds are overall. */
 const MASTER_VOLUME = 0.5;
-
-/** How loud a hit is, from 0 (silent) to 1 (full), for how fast the die was moving when it hit. */
-export function calculateImpactVolume(impactSpeed: number): number {
-  if (impactSpeed < QUIETEST_IMPACT_SPEED) return 0;
-  return Math.min(impactSpeed / LOUDEST_IMPACT_SPEED, 1);
-}
-
-/** Gets the recipe for a surface. */
-export function getImpactSoundRecipe(surface: SoundSurface): ImpactSoundRecipe {
-  return IMPACT_SOUND_RECIPES[surface];
-}
-
-/**
- * Works out what a die hit from the tag its body carries.
- * Anything unknown counts as the soft floor.
- */
-export function readSoundSurface(bodyTag: unknown): SoundSurface {
-  if (typeof bodyTag === 'object' && bodyTag !== null && 'material' in bodyTag) {
-    const material = (bodyTag as { material: unknown }).material;
-    if (material === 'dice' || material === 'wood' || material === 'leather') return material;
-  }
-  return 'leather';
-}
 
 let audioContext: AudioContext | null = null;
 let noiseBuffer: AudioBuffer | null = null;
@@ -106,11 +35,11 @@ export function setDiceSoundOn(turnOn: boolean) {
  * Vite turns every file in the sounds folder into a web address. The file names are the
  * surface and a number, for example "wood-02.mp3", and "shake.mp3" for the shaking dice.
  */
-const SOUND_FILE_ADDRESSES = import.meta.glob('../assets/sounds/*.mp3', {
+const SOUND_FILE_ADDRESSES = import.meta.glob<string>('../assets/sounds/*.mp3', {
   query: '?url',
   import: 'default',
   eager: true,
-}) as Record<string, string>;
+});
 
 /** The recorded impact sounds for each surface, once they have loaded. */
 const recordedImpactSounds: Record<SoundSurface, AudioBuffer[]> = {
@@ -123,7 +52,9 @@ const nextRecordingNumber: Record<SoundSurface, number> = { dice: 0, wood: 0, le
 let recordedShakeSound: AudioBuffer | null = null;
 let hasStartedLoadingRecordings = false;
 
-/** Loads and decodes the recorded sounds. Until they are ready, the generated sounds play instead. */
+/**
+ * Loads and decodes the recorded sounds. Until they are ready, the generated sounds play instead.
+ */
 function loadRecordedSounds(context: AudioContext) {
   if (hasStartedLoadingRecordings) return;
   hasStartedLoadingRecordings = true;
