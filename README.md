@@ -3,7 +3,7 @@
 A 3D narrative dice roller, shared roll log and story point pool for
 [Owlbear Rodeo](https://owlbear.rodeo). Unofficial, made for Genesys-compatible games.
 Not affiliated with Fantasy Flight Games or Edge Studio. The dice symbols are original drawings.
-The 3D dice, tray, lighting and sounds come from Savage Worlds Dice (see License and credits below).
+The 3D dice, tray, lighting and sounds come from Owlbear Rodeo's open-source dice roller, through Savage Worlds Dice (see License and credits below).
 
 **Status: early development.** The dice rules, the 3D dice page, the shared roll log and the story point pool work.
 An initiative tracker is not part of this extension. It is meant to be a separate one, since it works
@@ -70,15 +70,17 @@ fails, either you broke something or the test describes the old rule and needs u
 GPL-3.0. See [LICENSE](LICENSE).
 
 This project is based on [Savage Worlds Dice](https://github.com/ervwalter/swade-dice)
-by ervwalter (GPL-3.0). Its 3D dice models, tray, lighting, throwing physics and sounds are
-adapted here for the Genesys narrative dice. Changes are listed in the git history.
+by ervwalter (GPL-3.0), which is itself based on the open-source
+[Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice) (GPL-3.0, copyright 2023 Owlbear Rodeo). The 3D dice models,
+tray, textures, lighting and sounds are Owlbear's files, and the throwing physics is adapted from
+their code, here for the Genesys narrative dice. Changes are listed in the git history.
 
 ## Sound credits
 
 The dice impact sounds (dice, wood and leather) and the dice shake sound in `src/assets/sounds/`
-are the recordings from [Savage Worlds Dice](https://github.com/ervwalter/swade-dice) by Erv Walter,
-used under that project's GPL-3.0 license. If you know where those recordings originally came
-from, please tell us so this credit can be made exact.
+are the "medium" recordings from the [Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice), used under its GPL-3.0
+license. Savage Worlds Dice uses the same recordings. Neither project says who made them. If you
+know where they originally came from, please tell us so this credit can be made exact.
 The generated sounds in `src/audio/diceSounds.ts` play while the recordings load.
 
 ## Font credits

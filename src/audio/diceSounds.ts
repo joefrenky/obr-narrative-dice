@@ -1,5 +1,5 @@
 /**
- * Dice sounds. The recorded sounds (from Savage Worlds Dice, see the README's sound credits)
+ * Dice sounds. The recorded sounds (from Owlbear Rodeo's dice roller, see the README's sound credits)
  * play once they have loaded. Until then, and if they cannot be loaded, the sounds below play
  * instead: short bursts of noise made up on the spot with the browser's audio tools.
  *

@@ -15,7 +15,7 @@ character belongs in a separate extension (see "Not in version 1").
 ### Dice and rolling
 
 - 3D dice tumble in a toolbar popover and are synced live for everyone in the room (the dice page, tray, preview and hold-to-charge throw work now; each finished roll is shared with the room, but other players do not yet watch the dice tumble).
-- The look, physics and throw are ported from Savage Worlds Dice. The dice faces show our own symbols.
+- The look, physics and throw are ported from Savage Worlds Dice, which is based on Owlbear Rodeo's open-source dice roller (https://github.com/owlbear-rodeo/dice). The dice faces show our own symbols.
 - Hold the Roll button to charge: the waiting dice shake and the throw gets harder (up to 10 times faster).
 - Standard Genesys colors (ability green, proficiency yellow, boost blue,
   difficulty purple, challenge red, setback black). Symbols are our own drawings.
@@ -74,7 +74,7 @@ character belongs in a separate extension (see "Not in version 1").
 
 ### Sound
 
-- Recorded dice, wood, leather and shake sounds from Savage Worlds Dice (GPL-3.0; the original source of the recordings is not stated there, so ask the author). Generated sounds play until the recordings load. A sound on/off toggle is in the sidebar.
+- Recorded dice, wood, leather and shake sounds: the "medium" set from Owlbear Rodeo's dice roller (https://github.com/owlbear-rodeo/dice, GPL-3.0; neither it nor Savage Worlds Dice says who made the recordings originally). Generated sounds play until the recordings load. A sound on/off toggle is in the sidebar.
 
 ## Not in version 1
 
@@ -102,7 +102,7 @@ Desktop first, phones usable (touch-friendly hold to roll; no 2D fallback yet).
 
 TypeScript (strict), React, Vite, Three.js (react-three-fiber), Rapier physics,
 Owlbear Rodeo SDK, Vitest for tests, ESLint and Prettier.
-Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on the GPL-3.0 Savage Worlds Dice roller).
+Static hosting (free tier). License: GPL-3.0 (changed from MIT because the project is now based on the GPL-3.0 Savage Worlds Dice roller, which is based on Owlbear's GPL-3.0 dice roller).
 
 ## Code standards
 
@@ -136,7 +136,14 @@ Static hosting (free tier). License: GPL-3.0 (changed from MIT because the proje
   to the room. Replaying the dice movement for the other players was considered and left
   out (see "Not in version 1").
 
-## Based on Savage Worlds Dice (GPL-3.0)
+## Based on Savage Worlds Dice (GPL-3.0), which is based on Owlbear's dice roller (GPL-3.0)
+
+Checked on 29 November 2026 against https://github.com/owlbear-rodeo/dice: the d6, d8 and d12 models, the tray model, its three
+textures and the HDR lighting file are byte-for-byte identical to Owlbear's files (and to the copies
+in Savage Worlds Dice). The 13 sounds decode to the same audio as Owlbear's "medium" set, and are now
+Owlbear's own files (about a third smaller than the copies we had). Savage Worlds Dice's history begins
+with commits by Owlbear's developer, which is why we call it a fork. Neither repository says who made
+the sounds, the HDR or the textures originally. `public/icon.svg` is our own.
 
 The 3D look comes from https://github.com/ervwalter/swade-dice: the rounded d6, d8 and d12
 models, the wooden tray model and its textures, the lighting file, the physics settings for the
@@ -152,8 +159,8 @@ files are not served there. Run it locally with `npm run dev`.
 
 ## Sounds, private rolls and settled dice
 
-- Sounds: the recordings from Savage Worlds Dice play once loaded, and sounds made up in code
-  (`src/audio/diceSounds.ts`) play until then and if loading fails. The recordings' original
-  source is still to be confirmed with the author (see "Sound" above).
+- Sounds: the recordings from Owlbear's dice roller play once loaded, and sounds made up in code
+  (`src/audio/diceSounds.ts`) play until then and if loading fails. Who made the recordings
+  originally is not stated by Owlbear (see "Sound" above).
 - The eye switch makes rolls private: only you see them, in the tray and in your own log.
 - A die is frozen in place once its result is read, so nothing can turn it afterwards.
