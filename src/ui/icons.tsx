@@ -30,7 +30,7 @@ export function EyeClosedIcon() {
 /** Two arrows chasing each other around a die: roll again. */
 export function RerollIcon() {
   return (
-    <svg {...ICON_PROPS} width={28} height={28}>
+    <svg {...ICON_PROPS} width={22} height={22}>
       <path d="M20 12a8 8 0 0 0-14-5.3L4 9" />
       <path d="M4 4v5h5" />
       <path d="M4 12a8 8 0 0 0 14 5.3L20 15" />
@@ -43,7 +43,7 @@ export function RerollIcon() {
 /** A cross: close or clear. */
 export function CloseIcon() {
   return (
-    <svg {...ICON_PROPS} width={26} height={26} strokeWidth={2.2}>
+    <svg {...ICON_PROPS} width={22} height={22} strokeWidth={2.2}>
       <path d="M5 5l14 14M19 5L5 19" />
     </svg>
   );
