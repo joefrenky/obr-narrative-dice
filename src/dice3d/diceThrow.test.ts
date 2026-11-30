@@ -67,4 +67,29 @@ describe('createDiceThrow', () => {
       expect(fastDie?.position).toEqual(normalDie.position);
     });
   });
+
+  it('does not start the same dice in the same places every throw', () => {
+    const pool = { ...createEmptyPool(), ability: 3, difficulty: 3 };
+    const startsOfThrow = (seed: number) =>
+      createDiceThrow(pool, 1, createSeededRandomNumberGenerator(seed)).map(
+        (thrownDie) => thrownDie.position,
+      );
+    expect(startsOfThrow(1)).not.toEqual(startsOfThrow(2));
+  });
+
+  it('keeps neighboring dice from starting inside each other', () => {
+    const pool = { ...createEmptyPool(), ability: 8, difficulty: 6, boost: 4, setback: 4 };
+    for (let seed = 1; seed <= 20; seed++) {
+      const starts = createDiceThrow(pool, 1, createSeededRandomNumberGenerator(seed)).map(
+        (thrownDie) => thrownDie.position,
+      );
+      starts.forEach((start, dieNumber) => {
+        for (const other of starts.slice(dieNumber + 1)) {
+          const distance = Math.hypot(start[0] - other[0], start[2] - other[2]);
+          // The dice start at different heights, so this is only a rough check on the grid.
+          expect(distance).toBeGreaterThan(0.1);
+        }
+      });
+    }
+  });
 });
