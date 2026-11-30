@@ -107,3 +107,10 @@ export function DieModel({ dieKind, highlight = null }: DieModelProps) {
     </group>
   );
 }
+
+// Load all three shapes as soon as this file loads. A shape that is first needed later makes the
+// whole tray disappear until its file has arrived, which showed as a blink when the first die of
+// a new shape was added.
+for (const shapeModel of Object.values(DIE_SHAPE_MODELS)) {
+  useGLTF.preload(shapeModel.modelUrl);
+}
