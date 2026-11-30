@@ -288,7 +288,7 @@ export function App() {
                 fixedSymbols={fixedSymbols}
                 isPrivate={isRollPrivate}
                 onRollAgain={() => rollPoolInTray(1)}
-                onClose={clearEverything}
+                onClear={clearEverything}
               />
             )}
           </section>

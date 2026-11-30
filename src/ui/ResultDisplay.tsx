@@ -1,7 +1,7 @@
 /**
  * The result of a roll, shown at the top of the tray once every die has settled.
  *
- *   [roll again]      Success      [close]
+ *   [roll again]      Success      [clear]
  *              ✓ 2   ▲ 1   ★ 1
  *
  * The headline says success or failure, and the row under it shows the symbols that are
@@ -26,7 +26,7 @@ interface ResultDisplayProps {
   isPrivate: boolean;
   onRollAgain: () => void;
   /** Takes the result away and clears the tray back to its empty state. */
-  onClose: () => void;
+  onClear: () => void;
 }
 
 export function ResultDisplay({
@@ -35,7 +35,7 @@ export function ResultDisplay({
   fixedSymbols,
   isPrivate,
   onRollAgain,
-  onClose,
+  onClear,
 }: ResultDisplayProps) {
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
   const symbolsLeft = listResultSymbols(summary);
@@ -75,9 +75,9 @@ export function ResultDisplay({
         <button
           type="button"
           className="result-icon-button"
-          onClick={onClose}
-          aria-label="Close result"
-          title="Close"
+          onClick={onClear}
+          aria-label="Clear dice"
+          title="Clear"
         >
           <CloseIcon />
         </button>
@@ -91,7 +91,7 @@ export function ResultDisplay({
             className="result-symbol"
             title={describeSymbolCount({ symbol, count })}
           >
-            <SymbolIcon symbol={symbol} size={24} />
+            <SymbolIcon symbol={symbol} size={20} />
             <span className="result-symbol-count">{count}</span>
           </span>
         ))}
