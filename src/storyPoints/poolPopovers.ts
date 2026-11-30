@@ -11,6 +11,7 @@
  * console.
  */
 import OBR from '@owlbear-rodeo/sdk';
+import { placeInBottomRightCorner } from '../owlbear/cornerPlacement';
 import { POOL_POPOVER_ID, POOL_SETTINGS_POPOVER_ID } from '../owlbear/pluginId';
 
 /** Wide enough for the pill with the GM's three dots and the "could not save" mark. */
@@ -49,26 +50,19 @@ export async function openPoolPopoverOnce(): Promise<boolean> {
   hasOpenedPoolPopover = true;
 
   try {
-    const [viewportWidth, viewportHeight] = await Promise.all([
-      OBR.viewport.getWidth(),
-      OBR.viewport.getHeight(),
-    ]);
+    const { settings } = await placeInBottomRightCorner(
+      POOL_POPOVER_RIGHT_MARGIN,
+      POOL_POPOVER_BOTTOM_MARGIN,
+    );
     await OBR.popover.open({
       id: POOL_POPOVER_ID,
       url: '/pool.html',
       width: POOL_POPOVER_WIDTH,
       height: POOL_POPOVER_HEIGHT,
-      anchorReference: 'POSITION',
-      anchorPosition: {
-        left: viewportWidth - POOL_POPOVER_RIGHT_MARGIN,
-        top: viewportHeight - POOL_POPOVER_BOTTOM_MARGIN,
-      },
-      // The bottom edge is fixed to the corner, so the popover grows upwards.
-      transformOrigin: { horizontal: 'RIGHT', vertical: 'BOTTOM' },
+      ...settings,
       // No panel behind the pill, and a click on the map does not close it.
       hidePaper: true,
       disableClickAway: true,
-      marginThreshold: 0,
     });
     return true;
   } catch (error) {
@@ -93,27 +87,22 @@ export async function movePoolPopoverToCorner() {
   await openPoolPopoverOnce();
 }
 
-/** Opens the settings window just above the pill. A click anywhere else closes it. */
+/**
+ * Opens the settings window just above the pill. A click anywhere else closes it. With no scene it
+ * sits a little further in from the right (see cornerPlacement.ts).
+ */
 export async function openPoolSettingsPopover() {
   try {
-    const [viewportWidth, viewportHeight] = await Promise.all([
-      OBR.viewport.getWidth(),
-      OBR.viewport.getHeight(),
-    ]);
+    const { settings } = await placeInBottomRightCorner(
+      POOL_POPOVER_RIGHT_MARGIN,
+      POOL_POPOVER_BOTTOM_MARGIN + POOL_POPOVER_HEIGHT + SETTINGS_POPOVER_GAP,
+    );
     await OBR.popover.open({
       id: POOL_SETTINGS_POPOVER_ID,
       url: '/pool-settings.html',
       width: SETTINGS_POPOVER_WIDTH,
       height: SETTINGS_POPOVER_STARTING_HEIGHT,
-      anchorReference: 'POSITION',
-      anchorPosition: {
-        left: viewportWidth - POOL_POPOVER_RIGHT_MARGIN,
-        top:
-          viewportHeight -
-          (POOL_POPOVER_BOTTOM_MARGIN + POOL_POPOVER_HEIGHT + SETTINGS_POPOVER_GAP),
-      },
-      transformOrigin: { horizontal: 'RIGHT', vertical: 'BOTTOM' },
-      marginThreshold: 0,
+      ...settings,
     });
   } catch (error) {
     console.error('[Narrative Dice] Could not open the story point settings:', error);
