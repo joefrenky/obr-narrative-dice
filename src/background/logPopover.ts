@@ -7,6 +7,7 @@
  * no screen.
  */
 import OBR from '@owlbear-rodeo/sdk';
+import { placeInBottomRightCorner } from '../owlbear/cornerPlacement';
 import { LOG_POPOVER_ID } from '../owlbear/pluginId';
 import { POOL_POPOVER_BOTTOM_MARGIN, POOL_POPOVER_HEIGHT } from '../storyPoints/poolPopovers';
 
@@ -57,28 +58,26 @@ export async function openLogPopoverOnce(): Promise<boolean> {
   hasOpenedLogPopover = true;
 
   try {
-    const [viewportWidth, viewportHeight] = await Promise.all([
-      OBR.viewport.getWidth(),
-      OBR.viewport.getHeight(),
-    ]);
+    const { settings, windowHeight } = await placeInBottomRightCorner(
+      LOG_POPOVER_RIGHT_MARGIN,
+      LOG_POPOVER_BOTTOM_MARGIN,
+    );
     // Taller than the space above its corner, Owlbear would push the log down over the story point
-    // pill, so the log page is told how tall it may be and shortens its list of older rolls.
-    const maxHeight = Math.max(1, viewportHeight - LOG_POPOVER_BOTTOM_MARGIN - LOG_POPOVER_TOP_GAP);
+    // pill, so the log page is told how tall it may be and shortens its list of older rolls. With
+    // no scene the window's height is not known, so there is no limit.
+    const maxHeight =
+      windowHeight === null
+        ? null
+        : Math.max(1, windowHeight - LOG_POPOVER_BOTTOM_MARGIN - LOG_POPOVER_TOP_GAP);
     await OBR.popover.open({
       id: LOG_POPOVER_ID,
-      url: `/log.html?maxHeight=${maxHeight}`,
+      url: maxHeight === null ? '/log.html' : `/log.html?maxHeight=${maxHeight}`,
       width: LOG_POPOVER_WIDTH,
-      height: Math.min(logPopoverHeight, maxHeight),
-      anchorReference: 'POSITION',
-      anchorPosition: {
-        left: viewportWidth - LOG_POPOVER_RIGHT_MARGIN,
-        top: viewportHeight - LOG_POPOVER_BOTTOM_MARGIN,
-      },
-      transformOrigin: { horizontal: 'RIGHT', vertical: 'BOTTOM' },
+      height: maxHeight === null ? logPopoverHeight : Math.min(logPopoverHeight, maxHeight),
+      ...settings,
       // No panel behind the cards, and a click on the map does not close it.
       hidePaper: true,
       disableClickAway: true,
-      marginThreshold: 0,
     });
     return true;
   } catch (error) {

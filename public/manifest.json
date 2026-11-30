@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "manifest_version": 1,
   "author": "Frank József",
-  "description": "3D narrative dice for Genesys-compatible games, with automatic symbol calculation, shared roll history, and a Story Point tracker.",
+  "description": "3D narrative dice with automatic symbol calculation, shared roll history, and a Story Point tracker.",
   "homepage_url": "https://github.com/",
   "icon": "/icon.svg",
   "background_url": "/background.html",

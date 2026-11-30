@@ -178,6 +178,14 @@ function keepCornerPopoversInPlace() {
   // The story point pill is always on screen, even before the first roll.
   void openAfterStartup(openPoolPopoverOnce);
 
+  // With no scene the corner popovers sit a little further in. When a scene is opened, they are
+  // placed again at their exact spots.
+  OBR.scene.onReadyChange((isReady) => {
+    if (!isReady) return;
+    void movePoolPopoverToCorner();
+    void moveLogPopoverToCorner();
+  });
+
   // Both corner popovers keep the spot they were opened at, so they move when the window is
   // resized.
   watchViewportSize(() => {
