@@ -29,6 +29,7 @@ import { SidebarToggles } from './ui/SidebarToggles';
 import { TrayControls } from './ui/TrayControls';
 import { TooltipLayer } from './ui/TooltipLayer';
 import { useFitWindowToHeight } from './owlbear/useFitWindowToHeight';
+import { useOwlbearTheme } from './owlbear/useOwlbearTheme';
 import { useOwlbearPlayer } from './owlbear/useOwlbearPlayer';
 import { usePoolToLoad } from './owlbear/usePoolToLoad';
 import { useShareRoll } from './owlbear/useShareRoll';
@@ -74,6 +75,9 @@ export function App() {
   // Who you are in Owlbear, and sending your finished rolls to everyone in the room.
   const { isInOwlbear, player } = useOwlbearPlayer();
   const shareRoll = useShareRoll(isInOwlbear);
+
+  // The dice bar and the band above the tray follow Owlbear's theme, dark or light.
+  useOwlbearTheme(isInOwlbear);
 
   // Keeps the tray filling the Owlbear window by sizing the window's width to match its height.
   useFitWindowToHeight(isInOwlbear);

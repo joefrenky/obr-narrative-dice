@@ -24,9 +24,9 @@
   min-width: 1.6rem;
   height: 1.5rem;
   padding: 0 0.2rem;
-  border: 1px solid #555;
+  border: 1px solid color-mix(in srgb, var(--obr-text, #fff) 30%, transparent);
   border-radius: 999px;
-  background: #2a2a35;
+  background: color-mix(in srgb, var(--obr-text, #fff) 8%, transparent);
   color: inherit;
   cursor: pointer;
 }
