@@ -4,7 +4,7 @@
   "manifest_version": 1,
   "author": "Frank József",
   "description": "3D narrative dice with automatic symbol calculation, shared roll history, and a Story Point tracker.",
-  "homepage_url": "https://github.com/",
+  "homepage_url": "https://github.com/joefrenky/narrative-dice-obr",
   "icon": "/icon.svg",
   "background_url": "/background.html",
   "action": {
