@@ -11,6 +11,7 @@ import { DotsIcon } from '../ui/icons';
 import { useIsGameMaster } from '../owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
 import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
+import { useReloadAfterSleep } from '../owlbear/useReloadAfterSleep';
 import { PointIcon } from './PointIcon';
 import { openPoolSettingsPopover } from './poolPopovers';
 import { POOL_SIDE_OWNERS } from './storyPoints';
@@ -24,6 +25,7 @@ const RECEIVER_OF_SPENT_POINT: Record<PoolSide, string> = { light: 'the GM', dar
 export function StoryPointsApp() {
   const { isInOwlbear } = useOwlbearPlayer();
   useOwlbearTheme(isInOwlbear);
+  useReloadAfterSleep(isInOwlbear);
   const isGameMaster = useIsGameMaster(isInOwlbear);
   const { pool, couldNotSave, spend } = useStoryPointPool(isInOwlbear);
 
