@@ -17,10 +17,10 @@
   border: none;
   border-radius: 50%;
   background: none;
-  color: #ccc;
+  color: var(--obr-text-secondary, #ccc);
   cursor: pointer;
 }
 
 .toggle-button:hover:not(:disabled) {
-  background: #ffffff1a;
+  background: color-mix(in srgb, var(--obr-text, #fff) 10%, transparent);
 }

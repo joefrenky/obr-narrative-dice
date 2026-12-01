@@ -5,7 +5,7 @@
  */
 :root {
   /* The color of the whole panel: the page, the dice bar and the chips band. */
-  --panel-color: #272a38;
+  --panel-color: var(--obr-paper, #272a38);
   color-scheme: dark;
   /* Roboto is what Owlbear uses. It is loaded in fonts.ts, and the system font is the fallback. */
   font-family: Roboto, system-ui, sans-serif;
@@ -14,7 +14,7 @@
 body {
   margin: 0;
   background: var(--panel-color);
-  color: #eee;
+  color: var(--obr-text, #eee);
 }
 
 html,

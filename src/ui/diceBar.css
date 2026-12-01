@@ -7,7 +7,7 @@
   /* When the window is too short for every button, the bar scrolls on its own. */
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #ffffff33 transparent;
+  scrollbar-color: color-mix(in srgb, var(--obr-text, #fff) 20%, transparent) transparent;
 }
 
 /* A thin line separates the groups of dice, and the tools below them. */
@@ -20,7 +20,7 @@
 .dice-bar-group + .dice-bar-group,
 .sidebar-toggles {
   padding-top: 0.5rem;
-  border-top: 1px solid #ffffff22;
+  border-top: 1px solid color-mix(in srgb, var(--obr-text, #fff) 13%, transparent);
 }
 
 /* A die button is just the die drawing, with a count badge in the corner. */

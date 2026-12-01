@@ -15,13 +15,13 @@
   padding: 0;
   border: none;
   border-radius: 0.4rem;
-  background: #ffffff14;
-  color: #fff;
+  background: color-mix(in srgb, var(--obr-text, #fff) 8%, transparent);
+  color: var(--obr-text, #fff);
   cursor: pointer;
 }
 
 .fixed-symbol-button:hover:not(:disabled) {
-  background: #ffffff26;
+  background: color-mix(in srgb, var(--obr-text, #fff) 15%, transparent);
 }
 
 .fixed-symbol-button:disabled {
@@ -30,7 +30,7 @@
 
 /* A symbol that has been added is a little brighter. */
 .fixed-symbol-active {
-  background: #ffffff33;
+  background: color-mix(in srgb, var(--obr-text, #fff) 20%, transparent);
 }
 
 .fixed-symbol-count {
