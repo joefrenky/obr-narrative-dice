@@ -18,8 +18,6 @@ interface RollLog {
    * Call it once, before anything else uses the log.
    */
   load: (savedRolls: readonly SharedRoll[]) => void;
-  /** Removes every roll made at or before the given time. Nobody is told if there were none. */
-  clearBefore: (timeInMilliseconds: number) => void;
   /** Empties the log. Nobody is told if it was already empty. */
   clear: () => void;
   /** Calls the listener after every change. Returns a function that stops listening. */
@@ -44,13 +42,6 @@ export function createRollLog(): RollLog {
 
     load(savedRolls) {
       rolls = [...savedRolls];
-    },
-
-    clearBefore(timeInMilliseconds) {
-      const remainingRolls = rolls.filter((roll) => roll.rolledAt > timeInMilliseconds);
-      if (remainingRolls.length === rolls.length) return;
-      rolls = remainingRolls;
-      listeners.forEach((listener) => listener());
     },
 
     clear() {

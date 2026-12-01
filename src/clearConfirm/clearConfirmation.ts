@@ -15,7 +15,7 @@ import { CLEAR_CONFIRM_MODAL_ID } from '../owlbear/pluginId';
 const DIALOG_WIDTH = 320;
 const DIALOG_HEIGHT = 190;
 
-/** Shows the dialog. Clearing happens only if the person presses "Clear all" in it. */
+/** Shows the dialog. Clearing happens only if the person presses "Clear log" in it. */
 export async function openClearConfirmation() {
   try {
     await OBR.modal.open({

@@ -13,7 +13,6 @@ import {
   LOAD_POOL_CHANNEL,
 } from '../owlbear/pluginId';
 import { openClearConfirmation } from '../clearConfirm/clearConfirmation';
-import { useIsGameMaster } from '../owlbear/useIsGameMaster';
 import { useOwlbearPlayer } from '../owlbear/useOwlbearPlayer';
 import { useOwlbearTheme } from '../owlbear/useOwlbearTheme';
 import { LogPanel } from './LogPanel';
@@ -49,7 +48,6 @@ export function LogApp() {
   const { isInOwlbear, player } = useOwlbearPlayer();
   // The colors follow Owlbear's theme.
   useOwlbearTheme(isInOwlbear);
-  const isGameMaster = useIsGameMaster(isInOwlbear);
   const rolls = useRollLog(isInOwlbear);
   const [maxHeight] = useState(readMaxLogHeight);
 
@@ -79,7 +77,7 @@ export function LogApp() {
     setIsOpen(!isOpen);
   }
 
-  /** Asks first. The dialog sends the clear message only if "Clear all" is pressed in it. */
+  /** Asks first. The dialog sends the clear message only if "Clear log" is pressed in it. */
   function askToClearLog() {
     void openClearConfirmation();
   }
@@ -101,7 +99,6 @@ export function LogApp() {
         isOpen={isOpen}
         maxHeight={maxHeight}
         unseenCount={unseenCount}
-        canClear={isGameMaster}
         onToggleOpen={toggleOpen}
         onClear={askToClearLog}
         onLoadPool={loadPool}

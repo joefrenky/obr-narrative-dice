@@ -116,7 +116,7 @@
   overflow: hidden;
 }
 
-/* The text and the cross of "Clear all", styled like Owlbear's own buttons. */
+/* The text and the cross of "Clear log", styled like Owlbear's own buttons. */
 .log-clear-label {
   margin: 0 4px 0 0;
   font-family: Roboto, Helvetica, Arial, sans-serif;
@@ -147,8 +147,7 @@
 
 /*
  * The count of new rolls, on the corner of the round button. It stops at the button's right
- * edge, because for a player (who has no "Clear all" beside it) that edge is the edge of the
- * popover, which cuts off anything that sticks out.
+ * edge, so it does not reach over the "Clear log" button beside it.
  */
 .log-unseen-badge {
   position: absolute;
