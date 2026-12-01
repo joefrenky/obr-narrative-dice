@@ -23,12 +23,6 @@ export function getLocalLogStorageKey(roomId: string): string {
 }
 
 /**
- * The key in the room's metadata that holds the time the GM last cleared the log. Every page
- * hides rolls from before that time, so a player who was offline does not bring old rolls back.
- */
-export const LOG_CLEARED_AT_METADATA_KEY = getPluginId('log-cleared-at');
-
-/**
  * The key in the room's metadata that holds the story point pool (the light and dark tokens
  * the table shares). It is only a few bytes, since the whole room's metadata is limited to 16 kB.
  */
@@ -55,8 +49,8 @@ export const LOG_STATE_CHANNEL = getPluginId('log-state');
 export const LOG_HEIGHT_CHANNEL = getPluginId('log-height');
 
 /**
- * A GM sends this to everyone to empty the roll log. Each background page checks that the sender
- * really is a GM.
+ * The clear dialog sends this to the same player's background page to empty that player's own roll
+ * log. It never goes to anyone else, so clearing one log does not touch another.
  */
 export const LOG_CLEAR_CHANNEL = getPluginId('log-clear');
 
@@ -84,7 +78,7 @@ export const POOL_TO_LOAD_REQUEST_CHANNEL = getPluginId('pool-to-load-request');
  */
 export const LOG_POPOVER_ID = getPluginId('log-popover');
 
-/** The id of the modal that asks "clear the roll log?" before the GM's Clear all goes through. */
+/** The id of the modal that asks "clear the roll log?" before the log is cleared. */
 export const CLEAR_CONFIRM_MODAL_ID = getPluginId('clear-confirm-modal');
 
 /**

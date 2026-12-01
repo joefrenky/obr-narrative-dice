@@ -16,7 +16,6 @@ import { readPoolToLoad } from '../dice/readPoolToLoad';
 import type { PoolToLoad } from '../dice/readPoolToLoad';
 import {
   LOG_CLEAR_CHANNEL,
-  LOG_CLEARED_AT_METADATA_KEY,
   LOG_HEIGHT_CHANNEL,
   LOG_REQUEST_CHANNEL,
   LOG_STATE_CHANNEL,
@@ -69,24 +68,6 @@ async function addReceivedRoll(roll: SharedRoll, senderConnectionId: string, isP
   void openLogPopoverOnce();
 }
 
-/**
- * Hides the rolls from before the time the GM last cleared the log, if there is one. This is
- * what makes Clear all reach a player who was not online when it happened.
- */
-function applyClearedAt(roomMetadata: Record<string, unknown>) {
-  const clearedAt = roomMetadata[LOG_CLEARED_AT_METADATA_KEY];
-  if (typeof clearedAt === 'number' && Number.isFinite(clearedAt)) rollLog.clearBefore(clearedAt);
-}
-
-/** Writes the time of a clear in the room, so everyone who is offline now clears it on return. */
-async function saveClearedAt() {
-  try {
-    await OBR.room.setMetadata({ [LOG_CLEARED_AT_METADATA_KEY]: Date.now() });
-  } catch (error) {
-    console.error('[Narrative Dice] Could not save the time the log was cleared:', error);
-  }
-}
-
 /** Loads this browser's own copy of the log, and saves every change back to it. */
 function keepLogSavedInThisBrowser() {
   const roomId = OBR.room.id;
@@ -124,35 +105,19 @@ function listenForLogPage() {
 }
 
 /**
- * Only a GM can empty the log, and it is emptied for everyone who is online. The GM's own page
- * also writes the time in the room, so everyone who is offline now clears it when they return.
+ * Empties this player's own log when the clear dialog asks. The message only ever comes from this
+ * player's own pages, so there is nothing to check, and no one else's log is touched.
  */
 function listenForClearRequests() {
-  OBR.broadcast.onMessage(LOG_CLEAR_CHANNEL, (event) => {
-    void isSentByGameMaster(event.connectionId).then(async (isGameMaster) => {
-      if (!isGameMaster) return;
-      rollLog.clear();
-      void closeLogPopoverAfterClear();
-      if (await isOwnConnection(event.connectionId)) await saveClearedAt();
-    });
+  OBR.broadcast.onMessage(LOG_CLEAR_CHANNEL, () => {
+    rollLog.clear();
+    void closeLogPopoverAfterClear();
   });
 }
 
-/**
- * Hides the rolls from before the last clear, now and whenever the GM clears again. Once that
- * is done, a log that still has rolls comes back on screen after a reload.
- */
-function keepClearedAtInSync() {
-  void OBR.room
-    .getMetadata()
-    .then(applyClearedAt)
-    .catch((error: unknown) => {
-      console.error('[Narrative Dice] Could not read when the log was last cleared:', error);
-    })
-    .then(() => {
-      if (rollLog.getRolls().length > 0) void openAfterStartup(openLogPopoverOnce);
-    });
-  OBR.room.onMetadataChange(applyClearedAt);
+/** After a reload, brings the log back on screen if the saved copy still has rolls in it. */
+function reopenLogIfItHasRolls() {
+  if (rollLog.getRolls().length > 0) void openAfterStartup(openLogPopoverOnce);
 }
 
 /**
@@ -202,7 +167,7 @@ OBR.onReady(() => {
   listenForRolls();
   listenForLogPage();
   listenForClearRequests();
-  keepClearedAtInSync();
+  reopenLogIfItHasRolls();
   listenForRerollRequests();
   keepCornerPopoversInPlace();
 

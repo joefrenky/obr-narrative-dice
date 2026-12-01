@@ -31,8 +31,6 @@ interface LogPanelProps {
   maxHeight?: number;
   /** How many rolls came in since the log was closed. Only shown while it is closed. */
   unseenCount: number;
-  /** True when the person may empty the log (only a GM may). */
-  canClear: boolean;
   onToggleOpen: () => void;
   onClear: () => void;
   onLoadPool: (toLoad: PoolToLoad) => void;
@@ -44,7 +42,6 @@ export function LogPanel({
   isOpen,
   maxHeight,
   unseenCount,
-  canClear,
   onToggleOpen,
   onClear,
   onLoadPool,
@@ -123,12 +120,10 @@ export function LogPanel({
           )}
         </button>
 
-        {canClear && (
-          <button type="button" className="log-clear-button" onClick={onClear}>
-            <span className="log-clear-label">Clear all</span>
-            <SolidCloseIcon />
-          </button>
-        )}
+        <button type="button" className="log-clear-button" onClick={onClear}>
+          <span className="log-clear-label">Clear log</span>
+          <SolidCloseIcon />
+        </button>
       </div>
     </div>
   );
