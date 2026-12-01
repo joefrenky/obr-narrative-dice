@@ -27,17 +27,28 @@ export function useStoryPointPool(isInOwlbear: boolean) {
     if (!isInOwlbear) return;
     let hasEnded = false;
 
-    void OBR.room.getMetadata().then((metadata) => {
-      if (!hasEnded) setPool(readStoryPointPool(metadata[STORY_POINTS_METADATA_KEY]));
-    });
+    /** Shows the pool that is saved in the room right now. */
+    function loadSavedPool() {
+      void OBR.room.getMetadata().then((metadata) => {
+        if (!hasEnded) setPool(readStoryPointPool(metadata[STORY_POINTS_METADATA_KEY]));
+      });
+    }
+    loadSavedPool();
     // Changes made by anyone, this page included, come back through here.
     const stopListening = OBR.room.onMetadataChange((metadata) => {
       setPool(readStoryPointPool(metadata[STORY_POINTS_METADATA_KEY]));
     });
+    // A phone stops a page while it is in the background or the screen is locked, so changes made
+    // in that time never arrive. Reading the pool again when the page is back catches up.
+    function loadSavedPoolWhenVisible() {
+      if (document.visibilityState === 'visible') loadSavedPool();
+    }
+    document.addEventListener('visibilitychange', loadSavedPoolWhenVisible);
 
     return () => {
       hasEnded = true;
       stopListening();
+      document.removeEventListener('visibilitychange', loadSavedPoolWhenVisible);
     };
   }, [isInOwlbear]);
 
