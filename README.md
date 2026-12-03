@@ -214,7 +214,7 @@ The 3D dice need some graphics power. Close other heavy tabs, and try turning of
 extensions that change web pages.
 
 **Something else is wrong.**
-Please [open an issue](https://github.com/joefrenky/narrative-dice-obr/issues) with your browser,
+Please [open an issue](https://github.com/joefrenky/obr-narrative-dice/issues) with your browser,
 your device, and what you did.
 
 ## Known limits
@@ -236,7 +236,7 @@ not in the store.
 
 ## Support
 
-- Bugs and ideas: [GitHub Issues](https://github.com/joefrenky/narrative-dice-obr/issues)
+- Bugs and ideas: [GitHub Issues](https://github.com/joefrenky/obr-narrative-dice/issues)
 
 ## For developers
 

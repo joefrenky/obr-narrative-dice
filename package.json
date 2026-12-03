@@ -1,5 +1,5 @@
 {
-  "name": "narrative-dice-obr",
+  "name": "obr-narrative-dice",
   "version": "1.0.0",
   "description": "3D narrative dice for Genesys-compatible games, with automatic symbol calculation, shared roll history, and a Story Point tracker.",
   "license": "GPL-3.0",
