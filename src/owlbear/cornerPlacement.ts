@@ -15,7 +15,7 @@ type PlacementSettings = Pick<
   'anchorReference' | 'anchorPosition' | 'anchorOrigin' | 'transformOrigin' | 'marginThreshold'
 >;
 
-export interface CornerPlacement {
+interface CornerPlacement {
   settings: PlacementSettings;
   /** The height of the window, or null when Owlbear cannot say (no scene is open). */
   windowHeight: number | null;

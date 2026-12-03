@@ -13,10 +13,13 @@ interface RollSoundSituation {
   ownPlayerId: string;
   /** Sounds only play while the log is open. */
   isLogOpen: boolean;
+  /** True when the sound switch in the dice popover is on. */
   isSoundOn: boolean;
+  /** The current time, passed in so tests can choose it. */
   nowInMilliseconds: number;
 }
 
+/** True when the newest roll is new, someone else's, recent, and the sound is allowed. */
 export function shouldPlayRollSound({
   latestRoll,
   previousRollId,
