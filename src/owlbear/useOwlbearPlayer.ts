@@ -21,6 +21,7 @@ interface OwlbearPlayerInfo {
   player: RollingPlayer;
 }
 
+/** Gives the current player, kept up to date when they change their name or color. */
 export function useOwlbearPlayer(): OwlbearPlayerInfo {
   const [isInOwlbear, setIsInOwlbear] = useState(false);
   const [player, setPlayer] = useState<RollingPlayer>(STAND_IN_PLAYER);

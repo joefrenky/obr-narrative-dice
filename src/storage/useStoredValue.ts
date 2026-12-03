@@ -15,6 +15,10 @@ export function readStoredValue<Value>(storageKey: string, startingValue: Value)
   }
 }
 
+/**
+ * Gives the saved value and a function that changes and saves it, like useState does.
+ * The saved value is read once, when the page loads.
+ */
 export function useStoredValue<Value>(
   storageKey: string,
   startingValue: Value,

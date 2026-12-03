@@ -12,6 +12,7 @@ import { calculatePopoverWidth } from '../dice3d/trayLayout';
 /** Resizing is passed on to Owlbear at most this often, in milliseconds. */
 const MILLISECONDS_BETWEEN_RESIZES = 100;
 
+/** @param isInOwlbear Whether the page runs inside Owlbear. When it does not, nothing happens. */
 export function useFitWindowToHeight(isInOwlbear: boolean) {
   useEffect(() => {
     if (!isInOwlbear) return;

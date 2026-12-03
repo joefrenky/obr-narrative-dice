@@ -35,6 +35,10 @@ interface UseChargeToThrowOptions {
   onThrow: (speedMultiplier: number) => void;
 }
 
+/**
+ * Gives the handlers for a throw button, and when the current press started (null while the
+ * button is not held), so the page can show the charge.
+ */
 export function useChargeToThrow({ canCharge, onChargeStart, onThrow }: UseChargeToThrowOptions) {
   // While the button is held down, this is when it was pressed (from performance.now()).
   const [chargeStartedAt, setChargeStartedAt] = useState<number | null>(null);
