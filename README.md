@@ -27,7 +27,7 @@ light and dark tokens. It is free and open source.
 15. [For developers](#for-developers)
 16. [License and credits](#license-and-credits)
 
-## Adding it to your room
+## Installing the extension
 
 Every player who wants to roll needs the extension added to their own Owlbear Rodeo profile, and
 the room needs to have it switched on.
