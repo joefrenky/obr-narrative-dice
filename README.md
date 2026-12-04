@@ -1,29 +1,29 @@
 # Narrative 3D Dice Roller for Owlbear Rodeo
 
-Bring custom narrative dice pools straight to your Owlbear Rodeo games! Built specifically for narrative tabletop systems like **Genesys** and **Star Wars: Edge of the Empire / Age of Rebellion / Force and Destiny**, this extension gives you physical 3D rolling, automatic cancellation, shared roll history, and a dedicated Destiny/Story point pool right inside your virtual tabletop.
+A narrative dice roller for Owlbear Rodeo, made for **Genesys** and **Star Wars: Edge of the Empire / Age of Rebellion / Force and Destiny**. It rolls 3D dice, cancels the symbols for you, keeps a shared roll log, and tracks the Destiny or Story Point pool.
 
-Built on the open-source physics engine of Owlbear Rodeo's native 3D dice roller, it feels natural, keeps everyone on the same page, and eliminates the need for separate Discord dice bots or web tabs.
+It is based on the open-source 3D dice roller from Owlbear Rodeo, so it rolls and sounds like the built-in one.
 
 ---
 
 ## Key Features
 
-- **Physically Simulated 3D Dice**: Real-time 3D physics rolls powered directly inside Owlbear Rodeo.
-- **Universal Custom Symbols**: Clean, high-contrast custom symbols mapped 1:1 to narrative dice mechanics. The symbols were drawn for this project instead of copied from any publisher's artwork, so the same dice are meant to work for both Genesys and Star Wars RPG games without using official artwork.
-- **Instant Result Cancellation**: Automatically evaluates and calculates net Successes vs. Failures, Advantage vs. Threat, Triumphs, Despairs, and Light/Dark Force pips.
-- **Granular Breakdown**: Click any result to view a complete breakdown showing every single die and modifier rolled.
-- **Difficulty Presets**: Add standard difficulty dice (Simple, Easy, Average, Hard, Daunting, Formidable) with a single click.
-- **Modifier Symbols**: Add flat static symbols (Success, Advantage, Threat, Failure, Triumph, Despair, Light/Dark) directly into the pool.
-- **Roll Log & History**: Roll cards from every player at the table, complete with player badges, raw dice faces, timestamps, and expandable details. Each browser keeps its own copy of the log for 14 days, so a reload does not empty it.
-- **Private GM/Player Rolls**: Toggle private rolling to keep secret skill checks, adversary rolls, or stealth checks hidden from everyone else's log.
-- **Story / Destiny Point Tracker**: A persistent pool tracker to flip Destiny or Story Points back and forth between Players and GM with a click.
-- **GM Pool Configuration**: Built-in controls for the GM to add or remove points on either side, or reset both pools to 0 at session start.
+- **3D dice**: The dice are thrown with physics and roll across the tray in Owlbear Rodeo.
+- **Custom symbols**: One symbol for each narrative dice result. The symbols were drawn for this project instead of copied from any publisher's artwork, so the same dice are meant to work for both Genesys and Star Wars RPG games without using official artwork.
+- **Automatic cancellation**: Works out the net Successes against Failures, Advantage against Threat, Triumphs, Despairs, and Light and Dark pips.
+- **Breakdown**: Click a result to see every die and added symbol that was rolled.
+- **Difficulty presets**: Add the difficulty dice for Simple, Easy, Average, Hard, Daunting or Formidable with one click.
+- **Added symbols**: Put single symbols (Success, Advantage, Threat, Failure, Triumph, Despair, Light or Dark) into the pool.
+- **Roll log**: A card for every roll at the table, with the player, the dice faces, the time, and details you can open. Each browser keeps its own copy of the log for 14 days, so a reload does not empty it.
+- **Private rolls**: Switch to private rolling and the roll shows only in your own log.
+- **Story / Destiny Points**: A pool that stays between sessions. Click a point to flip it between the players and the GM.
+- **GM controls**: The GM can add or remove points on either side, or reset both pools to 0.
 
 ---
 
 ## Installation & Activation
 
-Installing the extension into Owlbear Rodeo takes under a minute using custom manifest installation:
+You add the extension to Owlbear Rodeo with its manifest link:
 
 ### Step 1: Open the Extensions Menu
 
@@ -157,7 +157,7 @@ When a roll is made privately, it is tagged with a distinct dashed **Private** b
 
 ### 5. Story / Destiny Point Tracker
 
-Docked in the bottom-right corner of the screen next to the Roll Log, the Story Point panel keeps token tracking effortless without cluttering the map:
+Docked in the bottom-right corner of the screen next to the Roll Log, the Story Point panel shows the pool without taking much room on the map:
 
 ![Story Points Panel](docs/images/story-points-pill.png)
 
@@ -181,18 +181,18 @@ Clicking the `...` menu opens the Story Point settings dialog:
 
 ## Symbol Legend & Equivalence
 
-To ensure universal compatibility across systems without infringing on trademarks, the extension uses clean geometric symbols:
+The extension uses its own simple shapes for the symbols:
 
-| Symbol Name   | Genesys Equivalent | Star Wars FFG Equivalent | Effect                                           |
-| :------------ | :----------------- | :----------------------- | :----------------------------------------------- |
-| **Success**   | Success            | Success                  | Cancels Failure; determines task completion      |
-| **Failure**   | Failure            | Failure                  | Cancels Success                                  |
-| **Advantage** | Advantage          | Advantage                | Cancels Threat; fuels positive side-effects      |
-| **Threat**    | Threat             | Threat                   | Cancels Advantage; triggers complications        |
-| **Triumph**   | Triumph            | Triumph                  | Counts as 1 Success + critical/narrative benefit |
-| **Despair**   | Despair            | Despair                  | Counts as 1 Failure + catastrophic mishap        |
-| **Light Pip** | Story / Player Pip | Light Side Force Pip     | Generates positive/light resource                |
-| **Dark Pip**  | Dark / GM Pip      | Dark Side Force Pip      | Generates negative/dark resource                 |
+|                              Symbol                               | Genesys Equivalent | Star Wars FFG Equivalent | Effect                                           |
+| :---------------------------------------------------------------: | :----------------- | :----------------------- | :----------------------------------------------- |
+|   <img src="docs/symbols/success.svg" width="28" alt="Success">   | Success            | Success                  | Cancels Failure; determines task completion      |
+|   <img src="docs/symbols/failure.svg" width="28" alt="Failure">   | Failure            | Failure                  | Cancels Success                                  |
+| <img src="docs/symbols/advantage.svg" width="28" alt="Advantage"> | Advantage          | Advantage                | Cancels Threat; fuels positive side-effects      |
+|    <img src="docs/symbols/threat.svg" width="28" alt="Threat">    | Threat             | Threat                   | Cancels Advantage; triggers complications        |
+|   <img src="docs/symbols/triumph.svg" width="28" alt="Triumph">   | Triumph            | Triumph                  | Counts as 1 Success + critical/narrative benefit |
+|   <img src="docs/symbols/despair.svg" width="28" alt="Despair">   | Despair            | Despair                  | Counts as 1 Failure + catastrophic mishap        |
+| <img src="docs/symbols/light-pip.svg" width="28" alt="Light Pip"> | Story / Player Pip | Light Side Force Pip     | Generates positive/light resource                |
+|  <img src="docs/symbols/dark-pip.svg" width="28" alt="Dark Pip">  | Dark / GM Pip      | Dark Side Force Pip      | Generates negative/dark resource                 |
 
 ---
 
@@ -222,7 +222,7 @@ Click the eye icon at the bottom of the tray to enable Private Mode before rolli
 
 ## Development & Contributing
 
-Want to contribute, fix a bug, or tweak the 3D physics? Contributions are warmly welcomed!
+Pull requests and bug fixes are welcome.
 
 ### Prerequisites
 
