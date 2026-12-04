@@ -1,292 +1,288 @@
-# Narrative Dice for Owlbear Rodeo
+# Narrative 3D Dice Roller for Owlbear Rodeo
 
-3D narrative dice for [Owlbear Rodeo](https://owlbear.rodeo), made for Genesys-compatible games.
-Roll your pool, and the successes, advantages, triumphs and despairs are counted for you.
-Everyone at the table sees the roll in a shared log, and a Story Point pool keeps track of the
-light and dark tokens. It is free and open source.
+Bring custom narrative dice pools straight to your Owlbear Rodeo games! Built specifically for narrative tabletop systems like **Genesys** and **Star Wars: Edge of the Empire / Age of Rebellion / Force and Destiny**, this extension gives you physical 3D rolling, automatic cancellation, shared roll history, and a dedicated Destiny/Story point pool right inside your virtual tabletop.
 
-> Not affiliated with, endorsed by or sponsored by Fantasy Flight Games, Edge Studio or Owlbear
-> Rodeo. The dice symbols are original drawings.
+Built on the open-source physics engine of Owlbear Rodeo's native 3D dice roller, it feels natural, keeps everyone on the same page, and eliminates the need for separate Discord dice bots or web tabs.
 
-## Contents
+---
 
-1. [Adding it to your room](#adding-it-to-your-room)
-2. [Quick start: players](#quick-start-players)
-3. [Quick start: the GM](#quick-start-the-gm)
-4. [A tour of the screen](#a-tour-of-the-screen)
-5. [Rolling dice](#rolling-dice)
-6. [Reading a result](#reading-a-result)
-7. [Private rolls](#private-rolls)
-8. [The roll log](#the-roll-log)
-9. [The Story Point pool](#the-story-point-pool)
-10. [Phones and tablets](#phones-and-tablets)
-11. [Troubleshooting](#troubleshooting)
-12. [Known limits](#known-limits)
-13. [Made with AI help](#made-with-ai-help)
-14. [Support](#support)
-15. [For developers](#for-developers)
-16. [License and credits](#license-and-credits)
+## Key Features
 
-## Installing the extension
+- **Physically Simulated 3D Dice**: Real-time 3D physics rolls powered directly inside Owlbear Rodeo.
+- **Universal Custom Symbols**: Clean, high-contrast custom symbols mapped 1:1 to narrative dice mechanics. The symbols were drawn for this project instead of copied from any publisher's artwork, so the same dice are meant to work for both Genesys and Star Wars RPG games without using official artwork.
+- **Instant Result Cancellation**: Automatically evaluates and calculates net Successes vs. Failures, Advantage vs. Threat, Triumphs, Despairs, and Light/Dark Force pips.
+- **Granular Breakdown**: Click any result to view a complete breakdown showing every single die and modifier rolled.
+- **Difficulty Presets**: Add standard difficulty dice (Simple, Easy, Average, Hard, Daunting, Formidable) with a single click.
+- **Modifier Symbols**: Add flat static symbols (Success, Advantage, Threat, Failure, Triumph, Despair, Light/Dark) directly into the pool.
+- **Roll Log & History**: Roll cards from every player at the table, complete with player badges, raw dice faces, timestamps, and expandable details. Each browser keeps its own copy of the log for 14 days, so a reload does not empty it.
+- **Private GM/Player Rolls**: Toggle private rolling to keep secret skill checks, adversary rolls, or stealth checks hidden from everyone else's log.
+- **Story / Destiny Point Tracker**: A persistent pool tracker to flip Destiny or Story Points back and forth between Players and GM with a click.
+- **GM Pool Configuration**: Built-in controls for the GM to add or remove points on either side, or reset both pools to 0 at session start.
 
-Every player who wants to roll needs the extension added to their own Owlbear Rodeo profile, and
-the room needs to have it switched on.
+---
 
-1. In Owlbear Rodeo, open your profile menu and choose **Add Extension**.
-2. Paste this link and confirm:
+## Installation & Activation
 
-   ```
-   https://narrative-dice.slatediceaction.com/manifest.json
-   ```
+Installing the extension into Owlbear Rodeo takes under a minute using custom manifest installation:
 
-3. Open your room's settings (or tick the extension when you create a new room) and switch
-   **Narrative Dice** on.
-4. Open the room. The Narrative Dice button appears in the toolbar.
+### Step 1: Open the Extensions Menu
 
-Because it is added by link and not from the official store, Owlbear Rodeo may show a note that
-the extension is not verified. That is expected.
+In the bottom-left corner of your room, click the **Three Dots Menu** (`...`) [1] and select **Extensions** [2].
 
-## Quick start: players
+![Install Step 1](docs/images/install-step-1.png)
 
-So the game starts in five minutes and you have never used it:
+### Step 2: Add a Custom Extension
 
-1. Click the **Narrative Dice** button in the toolbar. The dice tray opens.
-2. Click the coloured dice you need: a green ability die for each rank of the characteristic and
-   skill, a yellow proficiency die for each rank you upgraded, a blue boost die for each helpful
-   bit of the scene.
-3. Click one of the difficulty chips (hover to see **Easy**, **Average**, **Hard** and so on) to
-   set the purple difficulty dice. Add black setback dice by hand.
-4. Press **Roll**. The dice are thrown, and the result is shown on top of the tray.
-5. Everyone in the room sees your roll in the log.
+In the Extensions modal, click the **`+` (Add Custom Extension)** button located in the top-right corner next to the search bar.
 
-That is all you need to play. The rest of this page explains the extras.
+![Install Step 2](docs/images/install-step-2.png)
 
-## Quick start: the GM
+### Step 3: Enter the Manifest URL
 
-You roll the same way as the players. Three things are yours:
+Paste the manifest URL [1] into the **Install Link** input field:
 
-1. **The dark side of the Story Point pool.** It is the small bar in the bottom right corner. Press
-   the dark side to spend a GM point. See [The Story Point pool](#the-story-point-pool).
-2. **The three dots on the pool.** They open a window where you set how many points each side
-   has, or reset both to 0.
-3. **A GM tag.** Your rolls in the log carry a small GM tag, so players can tell them apart.
-
-## A tour of the screen
-
-1. **The dice bar.** One button per kind of die. Click to add a die to the tray. Right-click to
-   remove one.
-2. **The difficulty chips.** Shortcuts that add the right number of purple difficulty dice.
-3. **The added symbols bar.** For symbols that do not come from a die, such as the automatic
-   advantage from a talent or a piece of gear.
-4. **The tray.** Where the 3D dice are thrown.
-5. **The Roll and Clear buttons.** Roll throws the dice. Clear empties the tray.
-6. **The side switches.** The eye makes your rolls private. The speaker turns the dice sounds on
-   and off.
-7. **The result display.** Appears on top of the tray after a roll.
-8. **The roll log.** A panel in the bottom right corner with every roll at the table.
-9. **The Story Point pool.** A small bar under the roll log.
-
-## Rolling dice
-
-### The dice
-
-| Colour | Die            | What it is for                 |
-| ------ | -------------- | ------------------------------ |
-| Blue   | Boost          | Helpful circumstances          |
-| Black  | Setback        | Hindering circumstances        |
-| Green  | Ability        | Your characteristic and skill  |
-| Purple | Difficulty     | How hard the task is           |
-| Yellow | Proficiency    | An upgraded ability die        |
-| Red    | Challenge      | An upgraded difficulty die     |
-| Grey   | Light and dark | Force rolls (only counts pips) |
-
-Click a die button to add one die. Hover over a button to see its name. The tray shows how many
-dice of each kind you have.
-
-### Difficulty chips
-
-Each chip shows the purple dice it adds, and its name appears when you hover over it: **Simple**
-(no dice), **Easy** (1), **Average** (2), **Hard** (3), **Daunting** (4) and **Formidable** (5).
-Pressing a chip sets the number of difficulty dice to that amount, and the chip for the current
-count is highlighted.
-
-### Added symbols
-
-Some talents and items add symbols to a roll without any die. The added symbols bar lets you put
-up to nine of each symbol into the roll: successes, failures, advantages, threats, triumphs,
-despairs, and the light and dark pips. Left-click adds one, right-click removes one. They are
-counted together with the dice, and a small note on the result says that symbols were added by
-hand.
-
-### Throwing
-
-Press **Roll** to throw the dice. Hold the button down to throw harder, and let go to throw. A
-weak throw rolls the dice gently, and a strong one sends them across the tray. Dice start in
-different places each time, so every throw looks a little different.
-
-### Roll again and clear
-
-After a roll, the result display has two buttons: **Roll again** throws the same pool once more,
-and **Clear** empties the tray so you can start a new pool.
-
-## Reading a result
-
-The result display shows the outcome in words, such as **Success** or **Failure**, and the symbols
-that are left after everything cancels out:
-
-- Successes and failures cancel each other. A triumph counts as a success, and a despair counts
-  as a failure. A tie is a failure.
-- Advantages and threats cancel each other.
-- Triumphs and despairs are always shown. They never cancel each other.
-- Light and dark pips are only counted. A roll made only of light and dark dice has no success or
-  failure.
-
-To see every die, press the button to show what each die rolled. It lists the face of each die so
-you can check the count.
-
-## Private rolls
-
-Press the **eye** switch to make your rolls private. A private roll is thrown on your own screen
-and appears only in your own log, with a **Private** tag. Nobody else sees it. Press the eye again
-to roll in public.
-
-## The roll log
-
-Every public roll at the table is added to the log: who rolled, how long ago, the dice, and the
-result. Rolls from the GM carry a **GM** tag, and your own private rolls carry a **Private** tag.
-
-- **Load this pool.** Press this on any card to put the same dice in your tray. Handy for "I'll do
-  what she just did."
-- **Sound.** A quiet sound plays when another player's roll arrives while the log is open. It
-  follows the speaker switch.
-- **Clear log.** The **Clear log** button empties your own log after you confirm. It only affects
-  you. Nobody else's log changes, and it cannot be undone.
-- **How long it stays.** Each browser keeps its own copy of the log for 14 days, so a reload does
-  not empty it.
-
-Because each player keeps their own log, the logs can differ if a player was away or offline.
-That is normal.
-
-## The Story Point pool
-
-The pool is shared by the whole table. It is the small bar in the bottom right corner, under the
-roll log. It holds tokens that have two sides: the **light side** belongs to the players and the
-**dark side** belongs to the GM.
-
-- **Spend a point.** Press your side. One token is spent and flips to the other side. A player
-  spends a light point, and the GM gets a dark one. The GM spends a dark point, and the players
-  get a light one.
-- **Undo.** Press the other side to flip a token back.
-- **Setting it up (GM).** Press the three dots to open the settings window. Add or remove points
-  for each side, or press **Reset both to 0**. Each side holds up to 99.
-- **Everyone sees the same numbers.** A change is saved in the room, so all players see it. If a
-  change could not be saved, the pill shows a warning.
-
-## Phones and tablets
-
-The extension works on phones and tablets, in light and dark theme. Two things to know:
-
-- On a small screen the Story Point pill sits in the corner and can cover the GM's asset tray.
-  The GM can collapse the tray to reach the pill.
-- If the screen locks or the browser goes to the background, rolls and Story Point changes made
-  meanwhile can be missed. See [Known limits](#known-limits).
-
-## Troubleshooting
-
-**The dice button is not in the toolbar.**
-Check that the extension is switched on in the room's settings, and that you added it to your own
-profile. Reload the room page.
-
-**I do not see other players' rolls, or the Story Point numbers are out of date.**
-This happens after a phone or tablet sleeps. Reload the whole Owlbear Rodeo page, not just the
-extension. This is a limit of how Owlbear Rodeo delivers messages. Dice+ behaves the same way.
-
-**The Story Point pill covers something.**
-It sits in the bottom right corner. On phones and tablets the GM can collapse the asset tray.
-Without a scene the panels sit a little further from the edge, because Owlbear Rodeo has no
-screen size to place them by until a scene is open.
-
-**I cleared my log by mistake.**
-It cannot be brought back. Clearing only affects your own log.
-
-**The dice are very slow or the page stutters.**
-The 3D dice need some graphics power. Close other heavy tabs, and try turning off browser
-extensions that change web pages.
-
-**Something else is wrong.**
-Please [open an issue](https://github.com/joefrenky/obr-narrative-dice/issues) with your browser,
-your device, and what you did.
-
-## Known limits
-
-- **Sleeping phones and tablets** miss rolls and Story Point changes until the Owlbear Rodeo page
-  is reloaded. Owlbear Rodeo's own copy of the room data goes stale while the device sleeps.
-- **The Story Point pill** can overlap the GM's asset tray on tablets and phones.
-- **Without a scene** the pill and the log sit a little further from the right edge.
-- **Logs are per player.** They are not synchronised, so each player's log shows what that
-  browser received.
-
-## Made with AI help
-
-This extension was built with the help of an AI coding assistant, Claude by Anthropic. The author
-decided what it should do, tested it on desktops, phones and tablets, and takes responsibility for
-it. Commits made with the assistant's help say so in their messages. Owlbear Rodeo's extension
-store does not accept AI-assisted extensions, which is why this one is installed by link and is
-not in the store.
-
-## Support
-
-- Bugs and ideas: [GitHub Issues](https://github.com/joefrenky/obr-narrative-dice/issues)
-
-## For developers
-
-You need Node.js 22.13 or newer. If you use nvm, run `nvm use` in the project folder.
-
-```bash
-npm install        # install dependencies
-npm run dev        # start the development server
-npm run check      # typecheck, lint, formatting check and tests, all in one
-npm run build      # build the static files in dist/
+```text
+https://narrative-dice.slatediceaction.com/manifest.json
 ```
 
-To try a local build, run `npm run dev` and add `http://localhost:5173/manifest.json` as the
-extension link in Owlbear Rodeo. The build output is plain static files, so any static host
-works. `public/_headers` lets Owlbear Rodeo load the files from your site.
+Once the card details load, click **ADD** [2].
 
-All the dice rules live in `src/dice/`, and the 3D parts live in `src/dice3d/`. Each file starts
-with a comment saying what it is for, and every file has a matching `.test.ts` next to it.
+![Install Step 3](docs/images/install-step-3.png)
 
-| I want to...                                     | Edit this file                                       |
-| ------------------------------------------------ | ---------------------------------------------------- |
-| Change the symbols on a die face                 | `dieFaces.ts`                                        |
-| Change how successes, advantages etc. cancel out | `summarizeRoll.ts`                                   |
-| Change the sounds                                | `diceSounds.ts`, `impactSounds.ts`, `assets/sounds/` |
-| Change how hard and how far dice are thrown      | `diceThrow.ts`, `charge.ts`                          |
-| Change what is sent between players              | `owlbear/rollMessage.ts`                             |
-| Move the story point pill                        | `storyPoints/poolPopovers.ts`                        |
-| Move the roll log                                | `background/logPopover.ts`                           |
-| Add or rename a kind of die                      | `dieTypes.ts`, then `dieFaces.ts`                    |
+### Step 4: Enable the Extension in Your Room
 
-See [DESIGN.md](DESIGN.md) for how the pieces fit together. Names are plain words, every file and
-function has a plain-language comment, and Prettier and ESLint check the code. Run
-`npm run check` before committing.
+Make sure the toggle switch on the **Narrative Dice** extension card is turned **ON** (purple).
 
-## License and credits
+![Install Step 4](docs/images/install-step-4.png)
 
-GPL-3.0. See [LICENSE](LICENSE).
+Once activated, the custom star-die roller icon will appear in your room's top action bar!
 
-This project is based on the open-source
-[Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice) (GPL-3.0, copyright 2023
-Owlbear Rodeo). The 3D dice models, tray, textures, lighting and sounds are Owlbear's files, and
-the throwing physics is adapted from their code, here for the narrative dice. Changes are listed
-in the git history.
+---
 
-**Sounds.** The dice impact sounds (dice, wood and leather) and the dice shake sound in
-`src/assets/sounds/` are the "medium" recordings from the Owlbear Rodeo dice roller, used under
-its GPL-3.0 license. It does not say who made them. If you know where they came from, please tell
-us so this credit can be made exact. The generated sounds in `src/audio/diceSounds.ts` play while
-the recordings load.
+## Visual Walkthrough & Usage Guide
 
-**Font.** The extension uses the Roboto font, the same one Owlbear Rodeo uses, through the
-[`@fontsource/roboto`](https://fontsource.org/fonts/roboto) package, under the SIL Open Font
-License 1.1.
+### 1. Opening the Tray & Building Your Pool
+
+Click the custom star-die icon on your top action bar to toggle the 3D dice tray.
+
+![Dice Roller Icon](docs/images/dice-roller-icon.png)
+
+Inside the tray sidebar:
+
+- **Left-Click** any die or symbol to add it to your rolling pool.
+- **Right-Click** any die or symbol to remove one instance from the pool.
+- **Clear Pool**: Click the **X** button at the top to clear the entire tray.
+- **Difficulty Presets**: Click any purple preset icon along the top to immediately populate 0 to 5 Difficulty dice.
+
+![Dice Roller Interface](docs/images/dice-roller.jpg)
+
+**Numbered Guide:**
+
+1. **Dice Selector**: Proficiency, Ability, Boost, Challenge, Difficulty, Setback, and Force dice.
+2. **Difficulty Presets**: Quick-select 0 to 5 Difficulty dice in one click.
+3. **Static Modifiers**: Flat narrative symbols that factor into the net result.
+4. **Roll Trigger**: Click the arrow to roll your 3D pool. Or press and hold it to shake the dice, and let go to throw them. The longer you hold, the harder the throw.
+
+---
+
+### 2. Rolling Controls & Private Mode
+
+At the bottom of the tray sidebar, you have toggles for roll visibility and roll sound:
+
+![Dice Roller Controls](docs/images/dice-roller-controls.jpg)
+
+1. **Roll Visibility (Eye Icon)**: Toggle between **Public** (broadcast to table) and **Private** (only you see it, not even the GM).
+2. **Sound Effects (Speaker Icon)**: Toggle 3D dice collision audio on or off.
+
+---
+
+### 3. Evaluating Results
+
+Once the dice settle, an overlay displays the final net result:
+
+![Dice Roller Result](docs/images/dice-roller-result.jpg)
+
+1. **Net Result**: Shows the overall outcome (Success or Failure) with the canceled symbol totals under it, for example 2 Success, 1 Threat and 1 Triumph.
+2. **Reroll / Roll Again**: Shake and reroll the exact same pool.
+3. **Dismiss Overlay**: Close the overlay to clear the tray.
+
+#### Detailed Result Breakdown
+
+Click directly on the net result text banner to open the full breakdown overlay:
+
+![Expanded Result Breakdown](docs/images/dice-roller-result-expanded.jpg)
+
+This lists every die by name and color, alongside the exact face rolled, proving exactly how the canceled result was calculated.
+
+---
+
+### 4. Roll Log & Table Feed
+
+Located in the bottom-right corner of the canvas, the Roll Log records all rolls in chronological order:
+
+![Open Roll Log](docs/images/roll-log-open.png)
+
+1. **Collapse / Expand Toggle**: Minimize the roll log to save screen space.
+2. **Clear Log**: Clear your personal roll log feed (does not affect other players).
+
+#### Collapsed State
+
+When collapsed, the log takes up minimal canvas space while keeping the clear button handy:
+
+![Collapsed Roll Log](docs/images/roll-log-closed.jpg)
+
+#### Roll Card Details
+
+Each card displays who rolled, how long ago, what dice were rolled, and the net narrative outcome:
+
+![Roll Log Card](docs/images/roll-log-card.png)
+
+1. **Net Outcome**: Total calculated symbols.
+2. **Player Identity**: Player name and avatar color badge.
+3. **Timestamp & Reroll**: Relative time of roll and a quick-reroll shortcut.
+
+#### Expand Card for Full Breakdown
+
+Clicking any card in the log expands it to inspect the raw roll breakdown at any time:
+
+![Expanded Roll Log Card](docs/images/roll-log-card-expanded.png)
+
+#### Private Rolls in Log
+
+When a roll is made privately, it is tagged with a distinct dashed **Private** badge and shows only in your own log. Nobody else sees it, the GM included:
+
+![Private Roll Card](docs/images/roll-log-card-private.png)
+
+---
+
+### 5. Story / Destiny Point Tracker
+
+Docked in the bottom-right corner of the screen next to the Roll Log, the Story Point panel keeps token tracking effortless without cluttering the map:
+
+![Story Points Panel](docs/images/story-points-pill.png)
+
+**Numbered Guide:**
+
+1. **Light / Dark Pools (Tokens)**: Displays the live tally for Players (Light) and GM (Dark). Clicking a token flips it to the opposing pool in real time.
+2. **Settings Menu (`...`)**: Accessible to the GM to add or remove points or reset the pool.
+
+#### GM Pool Configuration
+
+Clicking the `...` menu opens the Story Point settings dialog:
+
+![Story Points Settings](docs/images/story-points-settings.png)
+
+**Numbered Guide:**
+
+1. **Reset both to 0**: Quickly clears all points to start fresh.
+2. **Increment / Decrement (`+` / `-`)**: Add or remove individual Player and GM points to match initial session setup or player count changes.
+
+---
+
+## Symbol Legend & Equivalence
+
+To ensure universal compatibility across systems without infringing on trademarks, the extension uses clean geometric symbols:
+
+| Symbol Name   | Genesys Equivalent | Star Wars FFG Equivalent | Effect                                           |
+| :------------ | :----------------- | :----------------------- | :----------------------------------------------- |
+| **Success**   | Success            | Success                  | Cancels Failure; determines task completion      |
+| **Failure**   | Failure            | Failure                  | Cancels Success                                  |
+| **Advantage** | Advantage          | Advantage                | Cancels Threat; fuels positive side-effects      |
+| **Threat**    | Threat             | Threat                   | Cancels Advantage; triggers complications        |
+| **Triumph**   | Triumph            | Triumph                  | Counts as 1 Success + critical/narrative benefit |
+| **Despair**   | Despair            | Despair                  | Counts as 1 Failure + catastrophic mishap        |
+| **Light Pip** | Story / Player Pip | Light Side Force Pip     | Generates positive/light resource                |
+| **Dark Pip**  | Dark / GM Pip      | Dark Side Force Pip      | Generates negative/dark resource                 |
+
+---
+
+## FAQ & Troubleshooting
+
+#### Why don't the dice roll when I only pick symbols?
+
+Because the physics simulation relies on rolling physical 3D dice in the tray, every pool must contain **at least one die**. Static modifiers (like flat Advantage or Success symbols) are added to the roll calculations, but they cannot be rolled alone.
+
+#### Why can't I edit the Story Point total or see the `...` menu?
+
+Only the **Game Master (Room Owner)** can use that menu to add or remove points or reset both pools to zero. Players can still flip points between the two pools during play.
+
+#### Why is a phone or tablet missing rolls or showing the wrong Story Points?
+
+When a phone or tablet goes to sleep, Owlbear Rodeo stops receiving updates in the background. Rolls made in the meantime do not show up in that player's log afterwards, and the Story Point pool can show old numbers. Reload the Owlbear Rodeo page and the pool catches up. Keep the screen awake during a session to avoid it.
+
+#### Does clicking "Clear Log" wipe it for everyone at the table?
+
+No. Clearing the log is **local to your personal screen**. It cleans up your canvas view without removing the roll history for the GM or other players.
+
+#### How do private rolls work?
+
+Click the eye icon at the bottom of the tray to enable Private Mode before rolling. The resulting entry in the Roll Log shows only in your own log. Nobody else sees it, the GM included.
+
+---
+
+## Development & Contributing
+
+Want to contribute, fix a bug, or tweak the 3D physics? Contributions are warmly welcomed!
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 22.13 or newer
+- `npm` (it comes with Node.js)
+
+### Local Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/joefrenky/obr-narrative-dice.git
+   cd obr-narrative-dice
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the local development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Load the local extension in Owlbear Rodeo:
+   - In Owlbear Rodeo's Extension settings, add your local dev manifest (typically `http://localhost:5173/manifest.json`).
+
+### Building for Production
+
+To build static production-ready assets:
+
+```bash
+npm run build
+```
+
+### Checking Your Changes
+
+Run `npm run check` before you open a pull request. It runs the type check, ESLint, the Prettier format check and the tests.
+
+---
+
+## Bug Reports & Feature Requests
+
+Encountered an issue or have an idea to make running games smoother?
+Open an issue on the [GitHub Issues](https://github.com/joefrenky/obr-narrative-dice/issues) page with:
+
+- Steps to reproduce
+- Owlbear Rodeo version and browser/device info
+- Screenshots or console logs if applicable
+
+---
+
+## License & Attribution
+
+- **License**: Released under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+- **Attribution**: Based on the open-source [Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice) (GPL-3.0, copyright 2023 Owlbear Rodeo). The 3D dice models, tray, textures, lighting and sounds are Owlbear's files, and the throwing physics is adapted from their code, here for the narrative dice. Changes are listed in the git history.
+- **Sounds**: The dice impact sounds (dice, wood and leather) and the dice shake sound in `src/assets/sounds/` are the "medium" recordings from the Owlbear Rodeo dice roller, used under its GPL-3.0 license. It does not say who made them. If you know where they came from, please open an issue so this credit can be made exact.
+- **Font**: Roboto, the same font Owlbear Rodeo uses, through the [`@fontsource/roboto`](https://fontsource.org/fonts/roboto) package, under the SIL Open Font License 1.1.
+- **Made with AI help**: This extension was built with the help of an AI coding assistant, Claude by Anthropic. The author decided what it should do, tested it, and takes responsibility for it. Commits made with the assistant's help say so in their messages. Owlbear Rodeo's extension store does not accept AI-assisted extensions, which is why this one is installed by link and is not in the store.
+- **Disclaimer**: This fan-made extension is independent and not affiliated with, endorsed by, or sponsored by Owlbear Rodeo, Fantasy Flight Games, Edge Studio, or Asmodee.
