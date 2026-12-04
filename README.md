@@ -1,5 +1,7 @@
 # Narrative 3D Dice Roller for Owlbear Rodeo
 
+Version 1.0.0
+
 A narrative dice roller for Owlbear Rodeo, made for **Genesys** and **Star Wars: Edge of the Empire / Age of Rebellion / Force and Destiny**. It rolls 3D dice, cancels the symbols for you, keeps a shared roll log, and tracks the Destiny or Story Point pool.
 
 It is based on the open-source 3D dice roller from Owlbear Rodeo, so it rolls and sounds like the built-in one.
@@ -11,6 +13,11 @@ It is based on the open-source 3D dice roller from Owlbear Rodeo, so it rolls an
 1. [Key Features](#key-features)
 2. [Installation & Activation](#installation--activation)
 3. [Visual Walkthrough & Usage Guide](#visual-walkthrough--usage-guide)
+   - [1. Opening the Tray & Building Your Dice Pool](#1-opening-the-tray--building-your-dice-pool)
+   - [2. Rolling Controls & Private Mode](#2-rolling-controls--private-mode)
+   - [3. Evaluating Results](#3-evaluating-results)
+   - [4. Roll Log & Table Feed](#4-roll-log--table-feed)
+   - [5. Story / Destiny Point Tracker](#5-story--destiny-point-tracker)
 4. [Symbol Legend & Equivalence](#symbol-legend--equivalence)
 5. [FAQ & Troubleshooting](#faq--troubleshooting)
 6. [Bug Reports & Feature Requests](#bug-reports--feature-requests)
@@ -85,14 +92,14 @@ Inside the tray sidebar:
 - **Left-Click** any die or symbol to add it to your dice pool.
 - **Right-Click** any die or symbol to remove one instance from the dice pool.
 - **Clear Pool**: Click the **X** button at the top to clear the entire tray.
-- **Difficulty Presets**: Click any purple preset icon along the top to immediately populate 0 to 5 Difficulty dice.
+- **Difficulty Presets**: Click one of the purple presets along the top to set the Difficulty dice: Simple = 0, Easy = 1, Average = 2, Hard = 3, Daunting = 4, Formidable = 5.
 
 ![Dice Roller Interface](docs/images/dice-roller.jpg)
 
 **Numbered Guide:**
 
 1. **Dice Selector**: Proficiency, Ability, Boost, Challenge, Difficulty, Setback, and Force dice.
-2. **Difficulty Presets**: Quick-select 0 to 5 Difficulty dice in one click.
+2. **Difficulty Presets**: Quick-select Simple (0) up to Formidable (5) Difficulty dice in one click.
 3. **Added Symbols**: Single narrative symbols that count toward the net result.
 4. **Roll Trigger**: Click the arrow to roll your dice pool. Or press and hold it to shake the dice, and let go to throw them. The longer you hold, the harder the throw.
 
@@ -104,7 +111,9 @@ At the bottom of the tray sidebar, you have toggles for roll visibility and roll
 
 ![Dice Roller Controls](docs/images/dice-roller-controls.jpg)
 
-1. **Roll Visibility (Eye Icon)**: Toggle between **Public** (broadcast to table) and **Private** (only you see it, not even the GM).
+**Numbered Guide:**
+
+1. **Roll Visibility (Eye Icon)**: Toggle between **Public** (open eye, shown to the whole table) and **Private** (closed eye, only you see it, not even the GM).
 2. **Sound Effects (Speaker Icon)**: Toggle 3D dice collision audio on or off.
 
 ---
@@ -114,6 +123,8 @@ At the bottom of the tray sidebar, you have toggles for roll visibility and roll
 Once the dice settle, an overlay displays the final net result:
 
 ![Dice Roller Result](docs/images/dice-roller-result.jpg)
+
+**Numbered Guide:**
 
 1. **Net Result**: Shows the overall outcome (Success or Failure) with the canceled symbol totals under it, for example 2 Success, 1 Threat and 1 Triumph.
 2. **Reroll / Roll Again**: Shake and reroll the exact same dice pool.
@@ -131,9 +142,11 @@ This lists every die by name and color, alongside the exact face rolled, proving
 
 ### 4. Roll Log & Table Feed
 
-Located in the bottom-right corner of the canvas, the Roll Log records all rolls in chronological order:
+Located in the bottom-right corner of the canvas, the Roll Log shows every roll at the table, newest first:
 
 ![Open Roll Log](docs/images/roll-log-open.png)
+
+**Numbered Guide:**
 
 1. **Collapse / Expand Toggle**: Minimize the roll log to save screen space.
 2. **Clear Log**: Clear your personal roll log feed (does not affect other players).
@@ -149,6 +162,8 @@ When collapsed, the log takes up minimal canvas space while keeping the clear bu
 Each card displays who rolled, how long ago, what dice were rolled, and the net result:
 
 ![Roll Log Card](docs/images/roll-log-card.png)
+
+**Numbered Guide:**
 
 1. **Net Result**: The total of the canceled symbols.
 2. **Player Identity**: Player name and avatar color badge.
@@ -211,23 +226,23 @@ The extension uses its own simple shapes for the symbols:
 
 ## FAQ & Troubleshooting
 
-#### Why don't the dice roll when I only pick symbols?
+### Why don't the dice roll when I only pick symbols?
 
-Eevery dice pool must contain **at least one die**. Added symbols (like a single Advantage or Success) count toward the result, but they cannot be rolled alone.
+Add at least one die. Symbols alone can't be rolled. Added symbols (like a single Advantage or Success) count toward the result once the dice pool has a die in it.
 
-#### Why can't I edit the Story Point total or see the `...` menu?
+### Why can't I edit the Story Point total or see the `...` menu?
 
 Only the **Game Master (Room Owner)** can use that menu to add or remove points or reset both sides to zero. Players can still flip points between the two sides during play.
 
-#### Why is a phone or tablet missing rolls or showing the wrong Story Points?
+### Why is a phone or tablet missing rolls or showing the wrong Story Points?
 
 When a phone or tablet goes to sleep, Owlbear Rodeo stops receiving updates in the background. Rolls made in the meantime do not show up in that player's log afterwards, and the Story Point pool can show old numbers. Reload the Owlbear Rodeo page and the pool catches up. Keep the screen awake during a session to avoid it.
 
-#### Does clicking "Clear Log" wipe it for everyone at the table?
+### Does clicking "Clear Log" wipe it for everyone at the table?
 
 No. Clearing the log is **local to your personal screen**. It cleans up your canvas view without removing the roll history for the GM or other players.
 
-#### How do private rolls work?
+### How do private rolls work?
 
 Click the eye icon at the bottom of the tray to enable Private Mode before rolling. The resulting entry in the Roll Log shows only in your own log. Nobody else sees it, the GM included.
 
@@ -294,8 +309,8 @@ Run `npm run check` before you open a pull request. It runs the type check, ESLi
 ## License & Attribution
 
 - **License**: Released under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
-- **Attribution**: Based on the open-source [Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice) (GPL-3.0, copyright 2023 Owlbear Rodeo). The 3D dice models, tray, textures, lighting and sounds are Owlbear's files, and the throwing physics is adapted from their code, here for the narrative dice. Changes are listed in the git history.
-- **Sounds**: The dice impact sounds (dice, wood and leather) and the dice shake sound in `src/assets/sounds/` are the "medium" recordings from the Owlbear Rodeo dice roller, used under its GPL-3.0 license. It does not say who made them. If you know where they came from, please open an issue so this credit can be made exact.
+- **Attribution**: Based on the open-source [Owlbear Rodeo dice roller](https://github.com/owlbear-rodeo/dice) (GPL-3.0, copyright 2023 Owlbear Rodeo). The 3D dice models, tray, textures, lighting and sounds are Owlbear's files, and the throwing physics is adapted from their code, here for the narrative dice.
+- **Sounds**: The dice impact sounds and the dice shake sound in `src/assets/sounds/` are the "medium" recordings from the Owlbear Rodeo dice roller, used under its GPL-3.0 license.
 - **Font**: Roboto, the same font Owlbear Rodeo uses, through the [`@fontsource/roboto`](https://fontsource.org/fonts/roboto) package, under the SIL Open Font License 1.1.
 - **Made with AI help**: This extension was built with the help of an AI coding assistant, Claude by Anthropic. The author decided what it should do, tested it, and takes responsibility for it. Commits made with the assistant's help say so in their messages. Owlbear Rodeo's extension store does not accept AI-assisted extensions, which is why this one is installed by link and is not in the store.
-- **Disclaimer**: This fan-made extension is independent and not affiliated with, endorsed by, or sponsored by Owlbear Rodeo, Fantasy Flight Games, Edge Studio, or Asmodee.
+- **Disclaimer**: This fan-made extension is independent and not affiliated with, endorsed by, or sponsored by Owlbear Rodeo, Fantasy Flight Games or Edge Studio.
