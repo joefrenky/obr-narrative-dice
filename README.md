@@ -6,24 +6,37 @@ It is based on the open-source 3D dice roller from Owlbear Rodeo, so it rolls an
 
 ---
 
+## Contents
+
+1. [Key Features](#key-features)
+2. [Installation & Activation](#installation--activation)
+3. [Visual Walkthrough & Usage Guide](#visual-walkthrough--usage-guide)
+4. [Symbol Legend & Equivalence](#symbol-legend--equivalence)
+5. [FAQ & Troubleshooting](#faq--troubleshooting)
+6. [Bug Reports & Feature Requests](#bug-reports--feature-requests)
+7. [Development & Contributing](#development--contributing)
+8. [License & Attribution](#license--attribution)
+
+---
+
 ## Key Features
 
 - **3D dice**: The dice are thrown with physics and roll across the tray in Owlbear Rodeo.
-- **Custom symbols**: One symbol for each narrative dice result. The symbols were drawn for this project instead of copied from any publisher's artwork, so the same dice are meant to work for both Genesys and Star Wars RPG games without using official artwork.
-- **Automatic cancellation**: Works out the net Successes against Failures, Advantage against Threat, Triumphs, Despairs, and Light and Dark pips.
-- **Breakdown**: Click a result to see every die and added symbol that was rolled.
-- **Difficulty presets**: Add the difficulty dice for Simple, Easy, Average, Hard, Daunting or Formidable with one click.
-- **Added symbols**: Put single symbols (Success, Advantage, Threat, Failure, Triumph, Despair, Light or Dark) into the pool.
-- **Roll log**: A card for every roll at the table, with the player, the dice faces, the time, and details you can open. Each browser keeps its own copy of the log for 14 days, so a reload does not empty it.
-- **Private rolls**: Switch to private rolling and the roll shows only in your own log.
-- **Story / Destiny Points**: A pool that stays between sessions. Click a point to flip it between the players and the GM.
-- **GM controls**: The GM can add or remove points on either side, or reset both pools to 0.
+- **Custom symbols**: Each narrative dice result has its own symbol. The symbols were drawn for this project instead of copied from any publisher's artwork, so the same dice are meant to work for both Genesys and Star Wars RPG games without using official artwork.
+- **Automatic cancellation**: The net Successes against Failures, Advantage against Threat, Triumphs, Despairs, and Light and Dark pips are worked out for you.
+- **Breakdown**: A click on a result shows every die and added symbol that was rolled.
+- **Difficulty presets**: One click adds the difficulty dice for Simple, Easy, Average, Hard, Daunting or Formidable.
+- **Added symbols**: Single symbols (Success, Advantage, Threat, Failure, Triumph, Despair, Light or Dark) can be put into the dice pool.
+- **Roll log**: Every roll at the table gets a card with the player, the dice faces, the time, and details you can open. Each browser keeps its own copy of the log for 14 days, so a reload does not empty it.
+- **Private rolls**: A private roll shows only in your own log.
+- **Story / Destiny Points**: The Story Point pool stays between sessions, and a click flips a point between the players and the GM.
+- **GM controls**: The GM can add or remove points on either side, or reset both sides to 0.
 
 ---
 
 ## Installation & Activation
 
-You add the extension to Owlbear Rodeo with its manifest link:
+Adding the extension takes four steps and uses its manifest link.
 
 ### Step 1: Open the Extensions Menu
 
@@ -61,7 +74,7 @@ Once activated, the custom star-die roller icon will appear in your room's top a
 
 ## Visual Walkthrough & Usage Guide
 
-### 1. Opening the Tray & Building Your Pool
+### 1. Opening the Tray & Building Your Dice Pool
 
 Click the custom star-die icon on your top action bar to toggle the 3D dice tray.
 
@@ -69,8 +82,8 @@ Click the custom star-die icon on your top action bar to toggle the 3D dice tray
 
 Inside the tray sidebar:
 
-- **Left-Click** any die or symbol to add it to your rolling pool.
-- **Right-Click** any die or symbol to remove one instance from the pool.
+- **Left-Click** any die or symbol to add it to your dice pool.
+- **Right-Click** any die or symbol to remove one instance from the dice pool.
 - **Clear Pool**: Click the **X** button at the top to clear the entire tray.
 - **Difficulty Presets**: Click any purple preset icon along the top to immediately populate 0 to 5 Difficulty dice.
 
@@ -80,8 +93,8 @@ Inside the tray sidebar:
 
 1. **Dice Selector**: Proficiency, Ability, Boost, Challenge, Difficulty, Setback, and Force dice.
 2. **Difficulty Presets**: Quick-select 0 to 5 Difficulty dice in one click.
-3. **Static Modifiers**: Flat narrative symbols that factor into the net result.
-4. **Roll Trigger**: Click the arrow to roll your 3D pool. Or press and hold it to shake the dice, and let go to throw them. The longer you hold, the harder the throw.
+3. **Added Symbols**: Single narrative symbols that count toward the net result.
+4. **Roll Trigger**: Click the arrow to roll your dice pool. Or press and hold it to shake the dice, and let go to throw them. The longer you hold, the harder the throw.
 
 ---
 
@@ -103,7 +116,7 @@ Once the dice settle, an overlay displays the final net result:
 ![Dice Roller Result](docs/images/dice-roller-result.jpg)
 
 1. **Net Result**: Shows the overall outcome (Success or Failure) with the canceled symbol totals under it, for example 2 Success, 1 Threat and 1 Triumph.
-2. **Reroll / Roll Again**: Shake and reroll the exact same pool.
+2. **Reroll / Roll Again**: Shake and reroll the exact same dice pool.
 3. **Dismiss Overlay**: Close the overlay to clear the tray.
 
 #### Detailed Result Breakdown
@@ -133,11 +146,11 @@ When collapsed, the log takes up minimal canvas space while keeping the clear bu
 
 #### Roll Card Details
 
-Each card displays who rolled, how long ago, what dice were rolled, and the net narrative outcome:
+Each card displays who rolled, how long ago, what dice were rolled, and the net result:
 
 ![Roll Log Card](docs/images/roll-log-card.png)
 
-1. **Net Outcome**: Total calculated symbols.
+1. **Net Result**: The total of the canceled symbols.
 2. **Player Identity**: Player name and avatar color badge.
 3. **Timestamp & Reroll**: Relative time of roll and a quick-reroll shortcut.
 
@@ -157,16 +170,16 @@ When a roll is made privately, it is tagged with a distinct dashed **Private** b
 
 ### 5. Story / Destiny Point Tracker
 
-Docked in the bottom-right corner of the screen next to the Roll Log, the Story Point panel shows the pool without taking much room on the map:
+Docked in the bottom-right corner of the screen next to the Roll Log, the Story Point panel shows the Story Point pool without taking much room on the map:
 
 ![Story Points Panel](docs/images/story-points-pill.png)
 
 **Numbered Guide:**
 
-1. **Light / Dark Pools (Tokens)**: Displays the live tally for Players (Light) and GM (Dark). Clicking a token flips it to the opposing pool in real time.
-2. **Settings Menu (`...`)**: Accessible to the GM to add or remove points or reset the pool.
+1. **Light / Dark Tokens**: Displays the live tally for Players (Light) and GM (Dark). Clicking a token flips it to the other side in real time.
+2. **Settings Menu (`...`)**: Accessible to the GM to add or remove points or reset the Story Point pool.
 
-#### GM Pool Configuration
+#### GM Settings
 
 Clicking the `...` menu opens the Story Point settings dialog:
 
@@ -175,7 +188,7 @@ Clicking the `...` menu opens the Story Point settings dialog:
 **Numbered Guide:**
 
 1. **Reset both to 0**: Quickly clears all points to start fresh.
-2. **Increment / Decrement (`+` / `-`)**: Add or remove individual Player and GM points to match initial session setup or player count changes.
+2. **Add / Remove (`+` / `-`)**: Add or remove individual Player and GM points to match initial session setup or player count changes.
 
 ---
 
@@ -200,11 +213,11 @@ The extension uses its own simple shapes for the symbols:
 
 #### Why don't the dice roll when I only pick symbols?
 
-Because the physics simulation relies on rolling physical 3D dice in the tray, every pool must contain **at least one die**. Static modifiers (like flat Advantage or Success symbols) are added to the roll calculations, but they cannot be rolled alone.
+Eevery dice pool must contain **at least one die**. Added symbols (like a single Advantage or Success) count toward the result, but they cannot be rolled alone.
 
 #### Why can't I edit the Story Point total or see the `...` menu?
 
-Only the **Game Master (Room Owner)** can use that menu to add or remove points or reset both pools to zero. Players can still flip points between the two pools during play.
+Only the **Game Master (Room Owner)** can use that menu to add or remove points or reset both sides to zero. Players can still flip points between the two sides during play.
 
 #### Why is a phone or tablet missing rolls or showing the wrong Story Points?
 
@@ -220,6 +233,17 @@ Click the eye icon at the bottom of the tray to enable Private Mode before rolli
 
 ---
 
+## Bug Reports & Feature Requests
+
+Encountered an issue or have an idea to make running games smoother?
+Open an issue on the [GitHub Issues](https://github.com/joefrenky/obr-narrative-dice/issues) page with:
+
+- Steps to reproduce
+- Owlbear Rodeo version and browser/device info
+- Screenshots or console logs if applicable
+
+---
+
 ## Development & Contributing
 
 Pull requests and bug fixes are welcome.
@@ -227,7 +251,7 @@ Pull requests and bug fixes are welcome.
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) 22.13 or newer
-- `npm` (it comes with Node.js)
+- `npm`
 
 ### Local Setup
 
@@ -264,17 +288,6 @@ npm run build
 ### Checking Your Changes
 
 Run `npm run check` before you open a pull request. It runs the type check, ESLint, the Prettier format check and the tests.
-
----
-
-## Bug Reports & Feature Requests
-
-Encountered an issue or have an idea to make running games smoother?
-Open an issue on the [GitHub Issues](https://github.com/joefrenky/obr-narrative-dice/issues) page with:
-
-- Steps to reproduce
-- Owlbear Rodeo version and browser/device info
-- Screenshots or console logs if applicable
 
 ---
 
