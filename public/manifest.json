@@ -2,7 +2,7 @@
   "name": "Narrative Dice",
   "version": "1.0.0",
   "manifest_version": 1,
-  "author": "Frank József",
+  "author": "Slate, Dice, Action!",
   "description": "3D narrative dice with automatic symbol calculation, shared roll history, and a Story Point tracker.",
   "homepage_url": "https://github.com/joefrenky/obr-narrative-dice",
   "icon": "/icon.svg",
